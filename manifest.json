@@ -1,7 +1,7 @@
 {
-  "name": "Mitratop Kuota",
-  "short_name": "Mitratop",
-  "description": "Aplikasi PPOB dan top up digital Mitratop Kuota",
+  "name": "Mitratop kuota",
+  "short_name": "Mitratop kuota",
+  "description": "Aplikasi PPOB dan top up digital Mitratop kuota",
   "start_url": "./?utm_source=pwa",
   "scope": "./",
   "display": "standalone",
