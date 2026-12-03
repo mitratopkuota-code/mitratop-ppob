@@ -12,13 +12,13 @@
     {
       "src": "https://i.ibb.co.com/LwjBysW/IMG-20261113-203444.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2211/2211093.png",
+      "src": "https://i.ibb.co.com/LwjBysW/IMG-20261113-203444.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
