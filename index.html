@@ -639,7 +639,7 @@
   </style>
 
   <script>
-    const GS_URL = "https://script.google.com/macros/s/AKfycby-oNCWsixpwz_ZpklzFZl8JInLk3jrs8p2lxL6NvgxHsjj-A4VbvpO5NHVCkDOKOpn/exec";
+    const GS_URL = "https://script.google.com/macros/s/AKfycbwEhRg8QmVDnxsyRdYNYtJXMbvx5VQj8YHqVmDRIrP3l_rkGJ5r36dcPVngwuO0Cruq/exec";
     const SW_URL = "./sw.js";
   </script>
 </head>
@@ -663,7 +663,7 @@
       <form id="form-login-member" onsubmit="submitLoginMember(event)">
         <div class="ppob-field-group">
           <label for="login-no-hp">Nomor HP Terdaftar</label>
-          <input type="text" inputmode="numeric" id="login-no-hp" class="ppob-input-control" placeholder="Contoh: 081234567890" required>
+          <input type="text" inputmode="numeric" id="login-no-hp" class="ppob-input-control" placeholder="Contoh: 082239015878" required>
         </div>
         <div class="ppob-field-group">
           <label for="login-pin">PIN / Kata Sandi</label>
@@ -679,7 +679,7 @@
         </div>
         <div class="ppob-field-group">
           <label for="reg-no-hp">Nomor HP Aktif</label>
-          <input type="text" inputmode="numeric" id="reg-no-hp" class="ppob-input-control" placeholder="Contoh: 081234567890" required>
+          <input type="text" inputmode="numeric" id="reg-no-hp" class="ppob-input-control" placeholder="Contoh: 082239015878" required>
         </div>
         <div class="ppob-field-group">
           <label for="reg-pin">Buat PIN / Kata Sandi</label>
@@ -889,17 +889,99 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <script>
-    const SESSION_KEY = "mitra_ppob_session_v1";
+    const SESSION_KEY = "mitra_ppob_session_v2";
     let currentMember = null;
     let ppobProducts = [];
     let activeCategory = "Pulsa";
     let activeSubFilter = "All Operator";
     let detectedProvider = "";
     let lightDim = false;
+    let jsonpSeq = 0;
 
     function formatRupiah(val) {
       const num = Number(String(val || 0).replace(/[^0-9]/g, "")) || 0;
       return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    function callJsonp(paramsObj, timeoutMs) {
+      return new Promise((resolve, reject) => {
+        const cbName = "__mtqSwCb_" + Date.now() + "_" + (++jsonpSeq);
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error("Waktu habis menghubungi Google Apps Script."));
+        }, timeoutMs || 20000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (scriptEl && scriptEl.parentNode) {
+            scriptEl.parentNode.removeChild(scriptEl);
+          }
+        }
+
+        window[cbName] = function(data) {
+          cleanup();
+          resolve(data);
+        };
+
+        const qs = new URLSearchParams();
+        Object.keys(paramsObj || {}).forEach(k => {
+          if (paramsObj[k] !== undefined && paramsObj[k] !== null) {
+            qs.set(k, String(paramsObj[k]));
+          }
+        });
+        qs.set("callback", cbName);
+
+        const scriptEl = document.createElement("script");
+        scriptEl.src = GS_URL + "?" + qs.toString();
+        scriptEl.async = true;
+        scriptEl.onerror = function() {
+          cleanup();
+          reject(new Error("Gagal memuat skrip dari Google Apps Script."));
+        };
+        document.body.appendChild(scriptEl);
+      });
+    }
+
+    async function requestGS(paramsObj) {
+      try {
+        const qs = new URLSearchParams();
+        Object.keys(paramsObj || {}).forEach(k => {
+          if (paramsObj[k] !== undefined && paramsObj[k] !== null) {
+            qs.set(k, String(paramsObj[k]));
+          }
+        });
+        const res = await fetch(GS_URL + "?" + qs.toString(), {
+          method: "GET",
+          redirect: "follow"
+        });
+        const text = await res.text();
+        return JSON.parse(text);
+      } catch (err) {
+        return await callJsonp(paramsObj, 20000);
+      }
+    }
+
+    function normalizeMember(raw) {
+      if (!raw) return null;
+      return Object.assign({}, raw, {
+        phone: String(raw.phone || raw.no_hp || "").trim(),
+        no_hp: String(raw.no_hp || raw.phone || "").trim(),
+        nama: raw.nama || "Member",
+        level: raw.level || "Harga normal",
+        saldo: Number(raw.saldo || 0),
+        poin: Number(raw.poin || 0)
+      });
+    }
+
+    function normalizeProduct(raw) {
+      return {
+        kode: String(raw.kode || raw.kode_produk || "").trim(),
+        nama: String(raw.nama || raw.produk || "").trim(),
+        kategori: String(raw.kategori || "").trim(),
+        keterangan: String(raw.keterangan || "").trim(),
+        harga: Number(raw.harga || 0)
+      };
     }
 
     function gantiTabAuth(mode) {
@@ -911,7 +993,9 @@
     }
 
     function tampilkanBerandaMember(member) {
-      currentMember = member || {};
+      currentMember = normalizeMember(member);
+      if (!currentMember) return;
+
       try {
         localStorage.setItem(SESSION_KEY, JSON.stringify(currentMember));
       } catch (e) {}
@@ -934,6 +1018,17 @@
       document.getElementById("ppob-auth-gate").style.display = "flex";
     }
 
+    async function refreshMemberSaldo() {
+      const hp = (currentMember && (currentMember.phone || currentMember.no_hp)) || "";
+      if (!hp) return;
+      try {
+        const data = await requestGS({ action: "profile", phone: hp, no_hp: hp });
+        if (data && data.ok && data.member) {
+          tampilkanBerandaMember(data.member);
+        }
+      } catch (e) {}
+    }
+
     async function submitLoginMember(e) {
       e.preventDefault();
       const noHp = (document.getElementById("login-no-hp").value || "").trim();
@@ -941,11 +1036,7 @@
 
       Swal.fire({ title: "Memeriksa Akun...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
-        const res = await fetch(GS_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "login", no_hp: noHp, pin: pin })
-        });
-        const data = await res.json();
+        const data = await requestGS({ action: "login", phone: noHp, no_hp: noHp, pin: pin });
         if (data && data.ok && data.member) {
           Swal.close();
           tampilkanBerandaMember(data.member);
@@ -953,7 +1044,7 @@
           Swal.fire({
             icon: "error",
             title: "Gagal Masuk",
-            text: (data && data.message) || "Nomor HP atau PIN tidak sesuai.",
+            text: (data && (data.error || data.message)) || "Nomor HP atau PIN tidak sesuai.",
             confirmButtonColor: "#2563eb"
           });
         }
@@ -961,7 +1052,7 @@
         Swal.fire({
           icon: "error",
           title: "Koneksi Gagal",
-          text: "Tidak dapat terhubung ke Google Apps Script.",
+          text: err.message || "Tidak dapat terhubung ke Google Apps Script.",
           confirmButtonColor: "#2563eb"
         });
       }
@@ -975,11 +1066,7 @@
 
       Swal.fire({ title: "Mendaftarkan Akun...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
-        const res = await fetch(GS_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "register", nama: nama, no_hp: noHp, pin: pin })
-        });
-        const data = await res.json();
+        const data = await requestGS({ action: "register", nama: nama, phone: noHp, no_hp: noHp, pin: pin });
         if (data && data.ok && data.member) {
           Swal.close();
           tampilkanBerandaMember(data.member);
@@ -987,7 +1074,7 @@
           Swal.fire({
             icon: "error",
             title: "Gagal Daftar",
-            text: (data && data.message) || "Pendaftaran tidak dapat diproses.",
+            text: (data && (data.error || data.message)) || "Pendaftaran tidak dapat diproses.",
             confirmButtonColor: "#2563eb"
           });
         }
@@ -995,7 +1082,7 @@
         Swal.fire({
           icon: "error",
           title: "Koneksi Gagal",
-          text: "Tidak dapat terhubung ke Google Apps Script.",
+          text: err.message || "Tidak dapat terhubung ke Google Apps Script.",
           confirmButtonColor: "#2563eb"
         });
       }
@@ -1031,10 +1118,9 @@
     async function ambilProdukGS() {
       if (ppobProducts.length > 0) return ppobProducts;
       try {
-        const res = await fetch(GS_URL + "?action=products");
-        const data = await res.json();
+        const data = await requestGS({ action: "products" });
         if (data && data.ok && Array.isArray(data.products)) {
-          ppobProducts = data.products;
+          ppobProducts = data.products.map(normalizeProduct);
         }
       } catch (e) {}
       return ppobProducts;
@@ -1082,7 +1168,8 @@
       let list = ppobProducts.filter(p => {
         const k = String(p.kategori || "").toLowerCase();
         const n = String(p.nama || "").toLowerCase();
-        return k.includes(katLower) || n.includes(katLower);
+        const ket = String(p.keterangan || "").toLowerCase();
+        return k.includes(katLower) || n.includes(katLower) || ket.includes(katLower);
       });
 
       const filterKey = detectedProvider || (activeSubFilter.toLowerCase().startsWith("all") || activeSubFilter.toLowerCase() === "semua" ? "" : activeSubFilter);
@@ -1090,7 +1177,8 @@
         const keyLower = filterKey.toLowerCase();
         const filtered = list.filter(p =>
           String(p.nama || "").toLowerCase().includes(keyLower) ||
-          String(p.kode || "").toLowerCase().includes(keyLower)
+          String(p.kode || "").toLowerCase().includes(keyLower) ||
+          String(p.keterangan || "").toLowerCase().includes(keyLower)
         );
         if (filtered.length > 0) list = filtered;
       }
@@ -1101,7 +1189,7 @@
         return;
       }
 
-      list.forEach(p => {
+      list.slice(0, 120).forEach(p => {
         const card = document.createElement("div");
         card.className = "ppob-product-card";
         card.innerHTML = `
@@ -1150,12 +1238,13 @@
     }
 
     async function cekStatusAkunMember(noHp) {
+      if (!noHp) return { ok: false, registered: false, message: "Nomor HP member kosong." };
       try {
-        const res = await fetch(GS_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "check_member", no_hp: noHp })
-        });
-        return await res.json();
+        const data = await requestGS({ action: "profile", phone: noHp, no_hp: noHp });
+        if (data && data.ok && data.member) {
+          return { ok: true, registered: true, member: normalizeMember(data.member) };
+        }
+        return { ok: false, registered: false, message: (data && (data.error || data.message)) || "Akun belum terdaftar." };
       } catch (e) {
         return { ok: false, registered: false, message: "Gagal memeriksa status akun." };
       }
@@ -1175,7 +1264,7 @@
         return;
       }
 
-      const memberHp = (currentMember && currentMember.no_hp) ? String(currentMember.no_hp).trim() : "";
+      const memberHp = (currentMember && (currentMember.phone || currentMember.no_hp)) ? String(currentMember.phone || currentMember.no_hp).trim() : "";
 
       Swal.fire({
         title: "Mengecek Status Akun...",
@@ -1213,6 +1302,8 @@
       }
 
       const infoMember = statusAkun.member || currentMember || {};
+      tampilkanBerandaMember(infoMember);
+
       const confirm = await Swal.fire({
         title: "Akun Terdaftar — Konfirmasi Pesanan",
         html: `<div style="font-size:12.5px;text-align:left;">
@@ -1233,27 +1324,22 @@
 
       Swal.fire({ title: "Memproses Pesanan...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
-        const res = await fetch(GS_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "order",
-            no_hp: memberHp,
-            kodeProduk: kodeProduk,
-            tujuan: tujuan
-          })
+        const data = await requestGS({
+          action: "buy_product",
+          phone: memberHp,
+          no_hp: memberHp,
+          kode_produk: kodeProduk,
+          kodeProduk: kodeProduk,
+          tujuan: tujuan,
+          harga: harga
         });
-        const data = await res.json();
-        if (data && data.member && data.member.saldo !== undefined) {
-          currentMember.saldo = data.member.saldo;
-          document.getElementById("kobodeveloper_saldo").textContent = formatRupiah(data.member.saldo);
-        } else if (data && data.order && data.order.sisa_saldo !== undefined) {
-          currentMember.saldo = data.order.sisa_saldo;
-          document.getElementById("kobodeveloper_saldo").textContent = formatRupiah(data.order.sisa_saldo);
-        }
+
+        await refreshMemberSaldo();
+
         Swal.fire({
-          icon: data.ok ? "success" : "error",
-          title: data.ok ? "Berhasil" : "Gagal",
-          text: data.message || "Permintaan diproses.",
+          icon: data && data.ok ? "success" : "error",
+          title: data && data.ok ? "Berhasil" : "Gagal",
+          text: (data && (data.message || data.error || data.raw_response)) || "Permintaan diproses.",
           confirmButtonColor: "#2563eb"
         });
       } catch (e) {
@@ -1263,14 +1349,71 @@
 
     async function bukaAksiGS(aksi) {
       if (aksi === "beranda") return;
-      const hp = (currentMember && currentMember.no_hp) ? currentMember.no_hp : "";
+      const hp = (currentMember && (currentMember.phone || currentMember.no_hp)) || "";
+
+      if (aksi === "deposit") {
+        const inputDep = await Swal.fire({
+          title: "Buat Tiket Deposit",
+          html: `
+            <input id="swal-dep-nominal" type="number" class="swal2-input" placeholder="Nominal (contoh: 50000)" min="1000">
+            <select id="swal-dep-metode" class="swal2-select">
+              <option value="QRIS">QRIS</option>
+              <option value="TRANSFER_BANK">Transfer Bank</option>
+              <option value="EWALLET">E-Wallet</option>
+            </select>
+          `,
+          showCancelButton: true,
+          confirmButtonText: "Buat Tiket",
+          confirmButtonColor: "#2563eb",
+          preConfirm: () => {
+            const nominal = Number(document.getElementById("swal-dep-nominal").value || 0);
+            const metode = document.getElementById("swal-dep-metode").value;
+            if (!nominal || nominal < 1000) {
+              Swal.showValidationMessage("Masukkan nominal minimal Rp 1.000");
+              return false;
+            }
+            return { nominal, metode };
+          }
+        });
+        if (!inputDep.isConfirmed) return;
+
+        try {
+          const data = await requestGS({
+            action: "create_deposit",
+            phone: hp,
+            no_hp: hp,
+            nominal: inputDep.value.nominal,
+            metode: inputDep.value.metode
+          });
+          if (data && data.ok && data.deposit) {
+            const d = data.deposit;
+            Swal.fire({
+              icon: "success",
+              title: "Tiket Deposit Dibuat",
+              html: `<div style="font-size:12.5px;text-align:left;">
+                <div><b>ID Deposit:</b> ${d.dep_id}</div>
+                <div><b>Nominal:</b> ${formatRupiah(d.nominal)}</div>
+                <div><b>Kode Unik:</b> ${d.kode_unik}</div>
+                <div><b>Total Bayar:</b> ${formatRupiah(d.total_bayar)}</div>
+                <div><b>Status:</b> ${d.status}</div>
+              </div>`,
+              confirmButtonColor: "#2563eb"
+            });
+          } else {
+            Swal.fire({ icon: "error", title: "Gagal", text: (data && data.error) || "Gagal membuat deposit.", confirmButtonColor: "#2563eb" });
+          }
+        } catch (err) {
+          Swal.fire({ icon: "error", title: "Error", text: err.message, confirmButtonColor: "#2563eb" });
+        }
+        return;
+      }
+
       try {
-        const res = await fetch(GS_URL + "?action=" + encodeURIComponent(aksi) + "&no_hp=" + encodeURIComponent(hp));
-        const data = await res.json();
+        const data = await requestGS({ action: aksi, phone: hp, no_hp: hp });
         Swal.fire({
           icon: "info",
           title: aksi.toUpperCase(),
-          text: data.message || "Terhubung ke Google Apps Script.",
+          text: (data && (data.message || data.error)) || "Terhubung ke Google Apps Script.",
           confirmButtonColor: "#2563eb"
         });
       } catch (e) {
@@ -1295,8 +1438,9 @@
         const saved = localStorage.getItem(SESSION_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed && parsed.no_hp) {
+          if (parsed && (parsed.phone || parsed.no_hp)) {
             tampilkanBerandaMember(parsed);
+            refreshMemberSaldo();
           }
         }
       } catch (e) {}
