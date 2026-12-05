@@ -4,8 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#2563eb">
-  <title>Mitratop Kuota PWA</title>
+  <title>Mitratop Kuota</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -15,11 +14,16 @@
 
     :root {
       --my-color: #2563eb;
+      --bg-main: #dbeafe;
       --active-banner-bg: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 55%, #93c5fd 100%);
+      --active-banner-card: #ffffff;
       --active-banner-chip: #f1f5f9;
       --text-main: #0f172a;
       --card-bg: #ffffff;
+      --card-text: #1e293b;
       --sub-text: #475569;
+      --box-topup-bg: #f1f5f9;
+      --transition-smooth: all 0.25s ease;
     }
 
     * {
@@ -32,7 +36,7 @@
       background: var(--active-banner-bg);
       color: var(--text-main);
       margin: 0;
-      padding: 0 0 40px 0;
+      padding: 0 0 36px 0;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -40,121 +44,445 @@
     #auto-dimmer-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0);
+      background-color: rgba(0, 0, 0, 0);
       pointer-events: none;
       z-index: 99999;
-      transition: background-color 0.25s ease;
+      transition: background-color 0.3s ease;
     }
 
-    .pwa-header {
-      position: sticky;
+    .fixed-header {
+      position: fixed;
       top: 0;
-      z-index: 1000;
+      left: 0;
+      width: 100%;
       background: var(--my-color);
-      color: #ffffff;
-      padding: 12px 14px;
-      border-bottom-left-radius: 26px;
-      border-bottom-right-radius: 26px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.15);
+      z-index: 10000;
+      padding: 12px 14px 14px 14px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
     }
 
-    .pwa-pill-btn {
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11px;
+    .branding h5 {
+      margin: 4px 6px;
+      font-size: 15.5px;
       font-weight: 700;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .membership-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-left: 6px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .membership-badge i.fa-crown {
+      color: #fef08a;
+      margin-right: 4px;
+    }
+
+    .btn-light-toggle {
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .header-kobodeveloper-x1 {
+      background: var(--my-color);
+      padding-top: 84px;
+      padding-bottom: 16px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.12);
+    }
+
+    .kobodeveloper-box-topup {
+      background: var(--box-topup-bg);
+      border-radius: 16px;
+      margin-top: 8px;
+      padding: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .saldo-poin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .kobodeveloper-sal {
+      background: #ffffff;
+      padding: 8px 9px;
+      border-radius: 11px;
+      display: block;
+      text-decoration: none;
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+
+    .iconsal img {
+      width: 16px;
+      height: 16px;
+    }
+
+    .textsal h5 {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--sub-text);
+      margin: 0 0 0 5px;
+    }
+
+    .btn-info-poin {
+      background: transparent;
+      border: none;
+      color: var(--sub-text);
+      font-size: 12px;
+      padding: 0;
       cursor: pointer;
     }
 
-    .pwa-card {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 12px;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
-      margin-top: 12px;
+    #kobodeveloper_saldo,
+    #kobodeveloper_poin {
+      font-size: 12.5px;
+      color: var(--card-text);
+      margin: 5px 0 0 0;
+      font-weight: 800;
     }
 
-    .pwa-shell {
+    .kobodeveloper-grid4 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .button {
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: var(--card-bg);
+      border-radius: 11px;
+      padding: 7px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .button img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .button p {
+      font-size: 10px;
+      margin: 0;
+      color: var(--card-text);
+      font-weight: 700;
+    }
+
+    .section-shell {
+      width: 100%;
+      margin-top: 12px;
+      padding: 9px;
+      background: var(--active-banner-bg);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .section-shell-inner {
       background: var(--active-banner-chip);
       border-radius: 16px;
+      padding: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .kobodeveloper-grid3 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
       padding: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-    }
-
-    .stat-box {
       background: #ffffff;
-      border-radius: 14px;
-      padding: 10px;
       border: 1px solid #e2e8f0;
+      border-radius: 16px;
     }
 
-    .stat-label {
-      font-size: 10px;
-      color: var(--sub-text);
+    .agen-plain-btn {
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      padding: 8px 4px;
+      cursor: pointer;
+    }
+
+    .agen-plain-btn p {
+      font-size: 10.5px;
+      margin: 0;
+      color: var(--text-main);
       font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .large-banner-shell {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--active-banner-bg);
+      border-radius: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .large-banner-content {
+      padding: 14px 14px 18px 14px;
+    }
+
+    .kobodeveloper-capt {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 8px 4px;
+    }
+
+    .kobodeveloper-list2 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px 4px;
+      padding: 6px 2px;
+    }
+
+    .button2 {
+      border: none;
+      background: transparent;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      padding: 1px;
+    }
+
+    .menu-icon-box {
+      width: 48px;
+      height: 48px;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 12px -3px rgba(15, 23, 42, 0.08);
+      transition: var(--transition-smooth);
+    }
+
+    .button2:hover .menu-icon-box {
+      transform: translateY(-2px);
+      border-color: var(--my-color);
+    }
+
+    .menu-icon-box img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .button2 p {
+      font-size: 10px;
+      margin: 5px 0 0 0;
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .kobodeveloper-bantuan {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      overflow: hidden;
+    }
+
+    .ticker-wrap {
+      overflow: hidden;
+      width: 100%;
+      white-space: nowrap;
+    }
+
+    .ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerSlide 22s linear infinite;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    @keyframes tickerSlide {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    .bottom-banner-cover {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--active-banner-bg);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 10px 0 12px 0;
+    }
+
+    .bottom-layer-shell {
+      background: var(--active-banner-chip);
+      border-radius: 18px;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .secure {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .header-scure {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shield-img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .header-scure h5 {
+      font-size: 12px;
+      font-weight: 800;
       margin: 0;
     }
 
-    .stat-value {
-      font-size: 14px;
-      font-weight: 800;
-      margin: 4px 0 0 0;
-      color: var(--text-main);
+    .header-scure p {
+      font-size: 9.5px;
+      margin: 0;
+      color: var(--sub-text);
     }
 
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+    .bottom-secure {
+      display: flex;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
-    .quick-btn {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 9px 6px;
+    .bottom-secure div {
       text-align: center;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--text-main);
+      width: 100%;
+      background: #ffffff;
+      padding: 7px 6px;
+      border-radius: 11px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .bottom-secure p {
+      font-size: 9.5px;
+      font-weight: 600;
+      margin: 2px 0 0 0;
+      color: var(--sub-text);
+    }
+
+    .bottom-secure img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .referral-banner-stage {
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .referral-banner-slide {
+      display: none;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 24px;
+    }
+
+    .referral-banner-slide.active {
+      display: block;
+    }
+
+    .offcanvas {
+      z-index: 105000 !important;
+      background: #ffffff !important;
+    }
+
+    .offcanvas-bottom {
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      max-height: 80vh !important;
+    }
+
+    .subkategori-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .subkategori-grid > button {
+      width: calc(33.333% - 7px);
+    }
+
+    .subkategori-btn {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 16px;
+      width: 100%;
+      height: 96px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       cursor: pointer;
     }
 
-    .quick-btn i {
-      display: block;
-      font-size: 16px;
-      margin-bottom: 4px;
-      color: var(--my-color);
+    .subkategori-btn img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
     }
 
-    .list-item-row {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 7px;
-      font-size: 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .list-item-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .gangguan-row {
-      background: #fef2f2;
-      border-color: #fecaca;
+    .subkategori-btn p {
+      font-size: 10.5px;
+      margin: 0;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
     }
   </style>
 </head>
@@ -162,651 +490,873 @@
 <body>
   <div id="auto-dimmer-overlay"></div>
 
-  <header class="pwa-header d-flex justify-content-between align-items-center">
-    <div>
-      <div style="font-size: 14px; font-weight: 800;">
-        Hai, <span id="pwa_nama">Member</span>
-      </div>
-      <div style="font-size: 10.5px; opacity: 0.92;">
-        No. HP: <span id="pwa_phone">-</span> · <span id="pwa_status_akun">Belum Login</span>
-      </div>
+  <div class="fixed-header d-flex align-items-center justify-content-between">
+    <div class="branding">
+      <h5>Hai, <span id="user_nama">Member</span>
+        <span class="membership-badge" onclick="tampilPanduanLevel()">
+          <i class="fa-solid fa-crown"></i> <span id="user_level">Agen</span>
+        </span>
+      </h5>
     </div>
-    <div class="d-flex align-items-center gap-1">
-      <button type="button" class="pwa-pill-btn" onclick="toggleHematRequest()" id="btnHematPwa">
-        <i class="fa-solid fa-bolt"></i>
-        <span id="txtHematPwa">Hemat ON (0/40)</span>
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="btn-light-toggle" onclick="toggleManualLight()" title="Ubah Mode Kecerahan">
+        <i class="fa-solid fa-sun" id="lightToggleIcon"></i>
       </button>
-      <button type="button" class="pwa-pill-btn" onclick="sinkronkanSemuaData(true)" title="Refresh Hemat Request">
-        <i class="fa-solid fa-rotate"></i>
-      </button>
-      <button type="button" class="pwa-pill-btn" onclick="toggleBrightness()" title="Mode Cahaya">
-        <i class="fa-solid fa-sun" id="iconBrightness"></i>
+      <button type="button" class="btn-light-toggle" onclick="bukaModalAkun()" title="Akun Member">
+        <i class="fa-solid fa-user"></i>
       </button>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <!-- SALDO & AKUN -->
-    <section class="pwa-card">
-      <div class="pwa-shell">
-        <div class="row g-2">
-          <div class="col-6">
-            <div class="stat-box">
-              <p class="stat-label">SALDO MEMBER</p>
-              <p class="stat-value" id="pwa_saldo">Rp 0</p>
+  <div class="header-kobodeveloper-x1">
+    <div class="container pt-1">
+      <div class="kobodeveloper-box-topup" style="margin-top: 0;">
+        <div class="saldo-poin-grid">
+          <a href="javascript:void(0);" onclick="bukaModalDeposit();" class="kobodeveloper-sal">
+            <div class="d-flex align-items-center">
+              <div class="iconsal">
+                <img src="https://cdn-icons-png.flaticon.com/128/2211/2211093.png" alt="Saldo">
+              </div>
+              <div class="textsal">
+                <h5>Total Saldo Kamu</h5>
+              </div>
+            </div>
+            <p id="kobodeveloper_saldo">Rp 0</p>
+          </a>
+
+          <div class="kobodeveloper-sal">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center">
+                <div class="iconsal">
+                  <img src="https://cdn-icons-png.flaticon.com/128/4625/4625155.png" alt="Poin">
+                </div>
+                <div class="textsal">
+                  <h5>Poin Agen Kamu</h5>
+                </div>
+              </div>
+              <button type="button" class="btn-info-poin" onclick="tampilPanduanPoin()" title="Panduan Poin">
+                <i class="fa-solid fa-circle-question"></i>
+              </button>
+            </div>
+            <p id="kobodeveloper_poin">Rp 0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="kobodeveloper-box-topup">
+        <div class="kobodeveloper-grid4">
+          <button type="button" class="button" onclick="bukaModalDeposit();">
+            <img src="https://cdn-icons-png.flaticon.com/128/7753/7753891.png" alt="Top Up">
+            <p>Top Up</p>
+          </button>
+
+          <button type="button" class="button" onclick="bukaBantuanWa();">
+            <i class="fa-brands fa-whatsapp" style="color: #16a34a; font-size: 15px;"></i>
+            <p>Bantuan</p>
+          </button>
+
+          <button type="button" class="button" onclick="bukaModalOrder();">
+            <img src="https://cdn-icons-png.flaticon.com/128/2489/2489756.png" alt="Order">
+            <p>Order</p>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section-shell">
+      <div class="section-shell-inner">
+        <div class="kobodeveloper-grid3">
+          <button type="button" class="agen-plain-btn" onclick="bukaModalAgen();"><p>+Agen</p></button>
+          <button type="button" class="agen-plain-btn" onclick="bukaModalTransfer();"><p>+saldo</p></button>
+          <button type="button" class="agen-plain-btn" onclick="tampilPanduanLevel();"><p>Level</p></button>
+          <button type="button" class="agen-plain-btn" onclick="bukaModalDeposit('QRIS');"><p>QRIS</p></button>
+          <button type="button" class="agen-plain-btn" onclick="bukaModalDeposit('TRANSFER');"><p>Bank</p></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="large-banner-shell">
+    <div class="container large-banner-content">
+      <div class="referral-banner-stage">
+        <img src="https://i.ibb.co.com/rK84ZpMM/1796118982412.jpg" alt="Banner 1" class="referral-banner-slide active">
+        <img src="https://i.ibb.co.com/XHJS6X5/1796119079923.jpg" alt="Banner 2" class="referral-banner-slide">
+        <img src="https://i.ibb.co.com/Jwg06DKt/1796119285399.jpg" alt="Banner 3" class="referral-banner-slide">
+      </div>
+    </div>
+  </div>
+
+  <div class="large-banner-shell">
+    <div class="container large-banner-content">
+      <p class="kobodeveloper-capt">Isi Ulang & Pembayaran</p>
+      <div class="kobodeveloper-list2">
+        <button type="button" class="button2" onclick="bukaCatalogModal('pulsa', 'Pulsa')">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/522d4840ae76458342.png" alt="Pulsa"></div>
+          <p>Pulsa</p>
+        </button>
+
+        <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasPaketData">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png" alt="Paket Data"></div>
+          <p>Paket Data</p>
+        </button>
+
+        <button type="button" class="button2" onclick="bukaCatalogModal('pln', 'Token PLN')">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/f866dd7116b4781553.png" alt="Token PLN"></div>
+          <p>Token PLN</p>
+        </button>
+
+        <button type="button" class="button2" onclick="bukaCatalogModal('sms', 'Telp & SMS')">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/dcedd8191c61585825.png" alt="Telp & SMS"></div>
+          <p>Telp & SMS</p>
+        </button>
+
+        <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasEwallet">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/fc02cf0eea38190896.png" alt="E-Wallet"></div>
+          <p>E-Wallet</p>
+        </button>
+
+        <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasGame">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/6014fc87aa79717843.png" alt="Game"></div>
+          <p>Game</p>
+        </button>
+
+        <button type="button" class="button2" onclick="bukaCatalogModal('masa aktif', 'Masa Aktif')">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/e6a7438e4ac1375554.png" alt="Masa Aktif"></div>
+          <p>Masa Aktif</p>
+        </button>
+
+        <button type="button" class="button2" onclick="bukaCatalogModal('e-toll', 'E-Toll')">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/a23928bc00bf347925.png" alt="E-Toll"></div>
+          <p>E-Toll</p>
+        </button>
+
+        <button type="button" class="button2" onclick="bukaCatalogModal('voucher', 'Voucher')">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/39de5cea521a541662.png" alt="Voucher"></div>
+          <p>Voucher</p>
+        </button>
+
+        <button type="button" class="button2" onclick="bukaCatalogModal('tv', 'TV')">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/70cd7fe74824611434.png" alt="TV"></div>
+          <p>TV</p>
+        </button>
+
+        <button type="button" class="button2" onclick="bukaCatalogModal('wifi', 'Wifi ID')">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/bcf2a10428d3338575.png" alt="Wifi ID"></div>
+          <p>Wifi ID</p>
+        </button>
+
+        <button type="button" class="button2" onclick="bukaModalCekTagihan('PLNPOST')">
+          <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/62c69738e994713193.png" alt="Tagihan"></div>
+          <p>Tagihan</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section-shell">
+      <div class="section-shell-inner">
+        <div class="kobodeveloper-bantuan">
+          <i class="fas fa-bullhorn" style="font-size: 12.5px; margin-right: 7px; color: var(--my-color);"></i>
+          <div class="ticker-wrap">
+            <div class="ticker-text">Deposit tanpa biaya admin. Harga terbaik. Transaksi detikan.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-banner-cover">
+    <div class="container">
+      <div class="bottom-layer-shell">
+        <div class="secure">
+          <div class="header-scure">
+            <img src="https://neropict.wordpress.com/wp-content/uploads/2025/03/6953251.png" alt="" class="shield-img">
+            <div>
+              <h5>Mitratop Kuota</h5>
+              <p>Protection System</p>
             </div>
           </div>
-          <div class="col-6">
-            <div class="stat-box">
-              <p class="stat-label">KATALOG / GANGGUAN</p>
-              <p class="stat-value"><span id="pwa_total_produk">0</span> / <span id="pwa_total_gangguan" class="text-danger">0</span></p>
-            </div>
+        </div>
+        <div class="bottom-secure">
+          <div>
+            <img src="https://cdn-icons-png.flaticon.com/128/3306/3306623.png" alt="">
+            <p>Keuangan Aman</p>
+          </div>
+          <div>
+            <img src="https://cdn-icons-png.flaticon.com/128/3306/3306551.png" alt="">
+            <p>Aktivitas Terlindungi</p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <div class="quick-grid">
-          <button type="button" class="quick-btn" onclick="bukaModalAuth('login')">
-            <i class="fa-solid fa-right-to-bracket"></i>Masuk
-          </button>
-          <button type="button" class="quick-btn" onclick="bukaModalAuth('register')">
-            <i class="fa-solid fa-user-plus"></i>Daftar
-          </button>
-          <button type="button" class="quick-btn" onclick="bukaModalDeposit()">
-            <i class="fa-solid fa-wallet"></i>Deposit
-          </button>
-          <button type="button" class="quick-btn" onclick="bukaModalTransfer()">
-            <i class="fa-solid fa-paper-plane"></i>Transfer
-          </button>
-        </div>
+  <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasPaketData">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title fw-bold" style="font-size: 14px; color: var(--my-color);">Paket Data</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="subkategori-grid">
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasPaketData', 'telkomsel', 'Telkomsel Data')"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png" alt=""><p>Telkomsel</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasPaketData', 'indosat', 'Indosat Data')"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png" alt=""><p>Indosat</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasPaketData', 'xl', 'XL Data')"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png" alt=""><p>XL</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasPaketData', 'axis', 'Axis Data')"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png" alt=""><p>Axis</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasPaketData', 'tri', 'Tri Data')"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png" alt=""><p>Tri</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasPaketData', 'smartfren', 'Smartfren Data')"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png" alt=""><p>Smartfren</p></button>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- BELI PRODUK / CEK TAGIHAN / ANTREAN -->
-    <section class="pwa-card">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <h6 class="fw-bold m-0" style="font-size: 13px;"><i class="fa-solid fa-cart-shopping me-1 text-primary"></i> Transaksi & Antrean</h6>
-        <div class="d-flex gap-1">
-          <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 10.5px;" onclick="bukaModalInquiry()">Cek Tagihan</button>
-          <button type="button" class="btn btn-sm btn-primary py-0 px-2" style="font-size: 10.5px;" onclick="prosesAntrean()">Proses (<span id="pwa_q_count">0</span>)</button>
-        </div>
+  <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasEwallet">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title fw-bold" style="font-size: 14px; color: var(--my-color);">E-Wallet</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="subkategori-grid">
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasEwallet', 'dana', 'DANA')"><img src="https://images.bukaolshop.com/hosting/91460/fc643c0e5f48568904.png" alt=""><p>DANA</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasEwallet', 'ovo', 'OVO')"><img src="https://images.bukaolshop.com/hosting/91460/b1c4e0a42df6700793.png" alt=""><p>OVO</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasEwallet', 'gopay', 'GoPay')"><img src="https://images.bukaolshop.com/hosting/91460/78fe6c7899da864253.png" alt=""><p>GoPay</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasEwallet', 'shopeepay', 'ShopeePay')"><img src="https://images.bukaolshop.com/hosting/91460/e65bf8d9eaef524000.png" alt=""><p>ShopeePay</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasEwallet', 'linkaja', 'LinkAja')"><img src="https://images.bukaolshop.com/hosting/91460/36a9bc487ebe190680.png" alt=""><p>LinkAja</p></button>
       </div>
+    </div>
+  </div>
 
-      <div class="row g-2">
-        <div class="col-6">
-          <input type="text" id="inp_kode_produk" class="form-control form-control-sm" placeholder="Kode Produk (cth: TSEL10)">
-        </div>
-        <div class="col-6">
-          <input type="text" id="inp_tujuan" class="form-control form-control-sm" placeholder="No. Tujuan / ID Pel">
-        </div>
-        <div class="col-6">
-          <input type="number" id="inp_harga" class="form-control form-control-sm" placeholder="Harga (Rp)">
-        </div>
-        <div class="col-6 d-grid">
-          <button type="button" class="btn btn-sm btn-success fw-bold" onclick="tambahAntreanDariForm()">+ Masuk Antrean</button>
-        </div>
+  <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasGame">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title fw-bold" style="font-size: 14px; color: var(--my-color);">Top Up Game</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="subkategori-grid">
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasGame', 'mobile legends', 'Mobile Legends')"><img src="https://i.ibb.co.com/chx7Y2gz/6eb47622-e8ea-4a78-af8b-7852da55fde1.webp" alt=""><p>Mobile Legends</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasGame', 'free fire', 'Free Fire')"><img src="https://images.bukaolshop.com/hosting/91460/6014fc87aa79717843.png" alt=""><p>Free Fire</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasGame', 'pubg', 'PUBG Mobile')"><img src="https://i.ibb.co.com/N201v0Y0/79266db1-be5b-42ec-ad9b-65cd29ac5d2d.webp" alt=""><p>PUBG</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasGame', 'valorant', 'Valorant')"><img src="https://i.ibb.co.com/2JcdkCy/56be8bec-b23f-450a-b816-ffd63c8568f2.webp" alt=""><p>Valorant</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasGame', 'genshin', 'Genshin Impact')"><img src="https://i.ibb.co.com/8FmQGGj/741c8561-a16e-4a4c-be0d-fd9c443d1654.webp" alt=""><p>Genshin</p></button>
+        <button type="button" class="subkategori-btn" onclick="pilihSubOffcanvas('offcanvasGame', 'roblox', 'Roblox')"><img src="https://i.ibb.co.com/zVp2QGC2/973224e4-bae1-4655-9e07-19bdabf6b65b.webp" alt=""><p>Roblox</p></button>
       </div>
+    </div>
+  </div>
 
-      <div class="mt-2" id="pwa_list_antrean">
-        <div class="text-muted" style="font-size: 11px;">Antrean kosong.</div>
-      </div>
-    </section>
-
-    <!-- PRODUK GANGGUAN OKECONNECT -->
-    <section class="pwa-card">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <h6 class="fw-bold m-0 text-danger" style="font-size: 13px;"><i class="fa-solid fa-triangle-exclamation me-1"></i> Produk Gangguan OkeConnect</h6>
-        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size: 10.5px;" onclick="sinkronkanSemuaData(true)">Refresh</button>
-      </div>
-      <div id="pwa_list_gangguan">
-        <div class="text-muted" style="font-size: 11px;">Memuat data gangguan...</div>
-      </div>
-    </section>
-
-    <!-- DAFTAR KATALOG PRODUK OKECONNECT -->
-    <section class="pwa-card">
-      <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
-        <h6 class="fw-bold m-0" style="font-size: 13px;"><i class="fa-solid fa-boxes-stacked me-1"></i> Katalog Produk</h6>
-        <input type="text" id="inp_cari_produk" class="form-control form-control-sm" style="max-width: 165px;" placeholder="Cari kode/produk..." oninput="renderKatalog()">
-      </div>
-      <div id="pwa_list_katalog" style="max-height: 260px; overflow-y: auto;">
-        <div class="text-muted" style="font-size: 11px;">Belum ada katalog dimuat.</div>
-      </div>
-    </section>
-  </main>
-
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
   <script>
-    const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzs3ZF0KL8wZ_PSxr1CT1ryRNLflePhj4Xl5SAD4Xg-rwqjjCXOxkF4UitoGKki/exec";
+    (function() {
+      const MTQ_GAS_URL = "https://script.google.com/macros/s/AKfycbyO1Ijek8XpYhLmyX_vnt-AIAm_31CazDgYgW76UCXGjVtZOQ1vdW6AQDn1VS1mQbZ8/exec";
+      const MTQ_KONFIG = {
+        waNomor: "6281234567890",
+        hematRequest: true,
+        maxDailyRequest: 40
+      };
 
-    const state = {
-      user: null,
-      products: [],
-      gangguan: [],
-      queue: [],
-      hematRequest: true,
-      maxDailyRequest: 40,
-      reqCountToday: 0,
-      reqDateKey: "",
-      dimMode: false
-    };
+      window.appMemory = {
+        user_light_mode: "bright",
+        currentUser: null,
+        products: [],
+        hematRequest: MTQ_KONFIG.hematRequest,
+        maxDailyRequest: MTQ_KONFIG.maxDailyRequest,
+        reqCountToday: 0,
+        reqDateKey: ""
+      };
 
-    function todayKey() {
-      const d = new Date();
-      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    }
-
-    function formatRp(num) {
-      const n = Number(String(num || 0).replace(/[^0-9]/g, "")) || 0;
-      return "Rp " + n.toLocaleString("id-ID");
-    }
-
-    function loadLocalState() {
-      const today = todayKey();
-      try {
-        const sRaw = localStorage.getItem("mtq_pwa_state_v1");
-        if (sRaw) {
-          const parsed = JSON.parse(sRaw);
-          state.hematRequest = parsed.hematRequest !== undefined ? Boolean(parsed.hematRequest) : true;
-          state.maxDailyRequest = Number(parsed.maxDailyRequest || 40);
-          state.reqDateKey = parsed.reqDateKey || today;
-          state.reqCountToday = parsed.reqDateKey === today ? Number(parsed.reqCountToday || 0) : 0;
-          state.dimMode = Boolean(parsed.dimMode);
-        } else {
-          state.reqDateKey = today;
-        }
-        const uRaw = localStorage.getItem("mtq_pwa_user_v1");
-        if (uRaw) state.user = JSON.parse(uRaw);
-
-        const qRaw = localStorage.getItem("mtq_pwa_queue_v1");
-        if (qRaw) {
-          const qArr = JSON.parse(qRaw);
-          if (Array.isArray(qArr)) state.queue = qArr;
-        }
-      } catch (e) {}
-      saveLocalState();
-      applyBrightnessUI();
-      renderUserUI();
-      renderAntrean();
-      updateHematUI();
-    }
-
-    function saveLocalState() {
-      state.reqDateKey = todayKey();
-      try {
-        localStorage.setItem("mtq_pwa_state_v1", JSON.stringify({
-          hematRequest: state.hematRequest,
-          maxDailyRequest: state.maxDailyRequest,
-          reqDateKey: state.reqDateKey,
-          reqCountToday: state.reqCountToday,
-          dimMode: state.dimMode
-        }));
-        if (state.user) {
-          localStorage.setItem("mtq_pwa_user_v1", JSON.stringify(state.user));
-        }
-        localStorage.setItem("mtq_pwa_queue_v1", JSON.stringify(state.queue || []));
-      } catch (e) {}
-    }
-
-    function updateHematUI() {
-      const el = document.getElementById("txtHematPwa");
-      if (el) {
-        el.textContent = (state.hematRequest ? "Hemat ON " : "Hemat OFF ") + "(" + state.reqCountToday + "/" + state.maxDailyRequest + ")";
-      }
-    }
-
-    function toggleHematRequest() {
-      state.hematRequest = !state.hematRequest;
-      saveLocalState();
-      updateHematUI();
-    }
-
-    function applyBrightnessUI() {
-      const overlay = document.getElementById("auto-dimmer-overlay");
-      const icon = document.getElementById("iconBrightness");
-      if (overlay) overlay.style.background = state.dimMode ? "rgba(0,0,0,0.28)" : "rgba(0,0,0,0)";
-      if (icon) icon.className = state.dimMode ? "fa-solid fa-moon" : "fa-solid fa-sun";
-    }
-
-    function toggleBrightness() {
-      state.dimMode = !state.dimMode;
-      saveLocalState();
-      applyBrightnessUI();
-    }
-
-    function canRequest(isCritical) {
-      const today = todayKey();
-      if (state.reqDateKey !== today) {
-        state.reqDateKey = today;
-        state.reqCountToday = 0;
-      }
-      if (!state.hematRequest) return true;
-      if (isCritical) return true;
-      return state.reqCountToday < state.maxDailyRequest;
-    }
-
-    function consumeRequest() {
-      const today = todayKey();
-      if (state.reqDateKey !== today) {
-        state.reqDateKey = today;
-        state.reqCountToday = 0;
-      }
-      state.reqCountToday += 1;
-      saveLocalState();
-      updateHematUI();
-    }
-
-    function callGas(params, isCritical) {
-      return new Promise((resolve, reject) => {
-        if (!canRequest(Boolean(isCritical))) {
-          reject(new Error("Batas request harian tercapai (" + state.reqCountToday + "/" + state.maxDailyRequest + ")."));
-          return;
-        }
-        consumeRequest();
-
-        const cb = "pwa_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
-        const q = Object.keys(params || {}).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
-        q.push("hemat_request=" + (state.hematRequest ? "1" : "0"));
-        q.push("callback=" + cb);
-
-        const script = document.createElement("script");
-        const timeout = setTimeout(() => {
-          cleanup();
-          reject(new Error("Timeout koneksi ke server Apps Script."));
-        }, 15000);
-
-        function cleanup() {
-          clearTimeout(timeout);
-          try { delete window[cb]; } catch (e) {}
-          if (script.parentNode) script.parentNode.removeChild(script);
-        }
-
-        window[cb] = (res) => {
-          cleanup();
-          resolve(res);
-        };
-
-        script.onerror = () => {
-          cleanup();
-          reject(new Error("Gagal menghubungi endpoint Apps Script."));
-        };
-
-        script.src = GAS_ENDPOINT + "?" + q.join("&");
-        document.body.appendChild(script);
-      });
-    }
-
-    function isGangguanItem(item) {
-      const text = (String(item.status || "") + " " + String(item.keterangan || "") + " " + String(item.produk || "")).toLowerCase();
-      return /gangguan|maintenance|cut\s*off|nonaktif|off|kosong|trouble|error/.test(text);
-    }
-
-    function renderUserUI() {
-      const namaEl = document.getElementById("pwa_nama");
-      const phoneEl = document.getElementById("pwa_phone");
-      const stEl = document.getElementById("pwa_status_akun");
-      const saldoEl = document.getElementById("pwa_saldo");
-
-      if (state.user && state.user.phone) {
-        if (namaEl) namaEl.textContent = state.user.nama || "Member";
-        if (phoneEl) phoneEl.textContent = state.user.phone;
-        if (stEl) stEl.textContent = "Terhubung";
-        if (saldoEl) saldoEl.textContent = formatRp(state.user.saldo || 0);
-      } else {
-        if (namaEl) namaEl.textContent = "Member";
-        if (phoneEl) phoneEl.textContent = "-";
-        if (stEl) stEl.textContent = "Belum Login";
-        if (saldoEl) saldoEl.textContent = "Rp 0";
-      }
-    }
-
-    function renderGangguan() {
-      const totalEl = document.getElementById("pwa_total_gangguan");
-      const listEl = document.getElementById("pwa_list_gangguan");
-      const arr = state.gangguan || [];
-      if (totalEl) totalEl.textContent = String(arr.length);
-      if (!listEl) return;
-
-      if (arr.length === 0) {
-        listEl.innerHTML = "<div class='text-success fw-bold' style='font-size:11px;'>Tidak ada produk gangguan terdeteksi.</div>";
-        return;
+      function getTodayKey_() {
+        var d = new Date();
+        return d.getFullYear() + "-" +
+          String(d.getMonth() + 1).padStart(2, "0") + "-" +
+          String(d.getDate()).padStart(2, "0");
       }
 
-      listEl.innerHTML = arr.slice(0, 12).map(item => {
-        const kode = item.kode_produk || item.kode || "-";
-        const nama = item.produk || item.nama || kode;
-        const ket = item.keterangan || item.status || "Gangguan";
-        return (
-          "<div class='list-item-row gangguan-row'>" +
-            "<div><strong>" + kode + "</strong> · " + nama + "<br><span class='text-danger'>" + ket + "</span></div>" +
-            "<span class='badge bg-danger'>Gangguan</span>" +
-          "</div>"
-        );
-      }).join("");
-    }
-
-    function renderKatalog() {
-      const totalEl = document.getElementById("pwa_total_produk");
-      const listEl = document.getElementById("pwa_list_katalog");
-      const q = String((document.getElementById("inp_cari_produk") || {}).value || "").trim().toLowerCase();
-
-      const all = state.products || [];
-      if (totalEl) totalEl.textContent = String(all.length);
-      if (!listEl) return;
-
-      const filtered = !q ? all : all.filter(p =>
-        String(p.kode_produk || "").toLowerCase().includes(q) ||
-        String(p.produk || "").toLowerCase().includes(q) ||
-        String(p.kategori || "").toLowerCase().includes(q)
-      );
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = "<div class='text-muted' style='font-size:11px;'>Produk tidak ditemukan.</div>";
-        return;
-      }
-
-      listEl.innerHTML = filtered.slice(0, 30).map(p => {
-        const g = isGangguanItem(p);
-        return (
-          "<div class='list-item-row" + (g ? " gangguan-row" : "") + "'>" +
-            "<div><strong>" + p.kode_produk + "</strong> · " + p.produk + "<br><span class='text-muted'>" + formatRp(p.harga) + (g ? " · Gangguan" : "") + "</span></div>" +
-            "<button type='button' class='btn btn-sm btn-outline-primary py-0 px-2' style='font-size:10px;' onclick='pilihProdukKeForm(\"" + String(p.kode_produk).replace(/"/g, "") + "\", " + Number(p.harga || 0) + ")'>Pilih</button>" +
-          "</div>"
-        );
-      }).join("");
-    }
-
-    function pilihProdukKeForm(kode, harga) {
-      const kEl = document.getElementById("inp_kode_produk");
-      const hEl = document.getElementById("inp_harga");
-      if (kEl) kEl.value = kode;
-      if (hEl && harga > 0) hEl.value = harga;
-    }
-
-    function renderAntrean() {
-      const badge = document.getElementById("pwa_q_count");
-      const box = document.getElementById("pwa_list_antrean");
-      const q = state.queue || [];
-      if (badge) badge.textContent = String(q.length);
-      if (!box) return;
-
-      if (q.length === 0) {
-        box.innerHTML = "<div class='text-muted' style='font-size:11px;'>Antrean kosong.</div>";
-        return;
-      }
-
-      box.innerHTML = q.map((item, idx) => (
-        "<div class='list-item-row'>" +
-          "<div><strong>#" + (idx + 1) + " " + item.kode_produk + "</strong> → " + item.tujuan + "<br><span class='text-muted'>" + formatRp(item.harga) + " · " + item.status + "</span></div>" +
-          "<button type='button' class='btn btn-sm btn-outline-danger py-0 px-2' style='font-size:10px;' onclick='hapusAntrean(" + idx + ")'>Hapus</button>" +
-        "</div>"
-      )).join("");
-    }
-
-    function hapusAntrean(idx) {
-      state.queue.splice(idx, 1);
-      saveLocalState();
-      renderAntrean();
-    }
-
-    function tambahAntreanDariForm() {
-      const kode = String((document.getElementById("inp_kode_produk") || {}).value || "").trim();
-      const tujuan = String((document.getElementById("inp_tujuan") || {}).value || "").trim();
-      const harga = Number((document.getElementById("inp_harga") || {}).value || 0);
-      const phone = state.user && state.user.phone ? state.user.phone : "";
-
-      if (!phone) {
-        Swal.fire("Belum Masuk", "Silakan login akun member terlebih dahulu.", "warning");
-        return;
-      }
-      if (!kode || !tujuan || harga <= 0) {
-        Swal.fire("Data Belum Lengkap", "Isi kode produk, nomor tujuan, dan harga.", "warning");
-        return;
-      }
-
-      const sedangGangguan = (state.gangguan || []).some(g => String(g.kode_produk || "").toLowerCase() === kode.toLowerCase());
-      if (sedangGangguan) {
-        Swal.fire("Produk Gangguan", "Produk " + kode + " sedang gangguan di OkeConnect.", "error");
-        return;
-      }
-
-      state.queue.push({
-        phone: phone,
-        kode_produk: kode,
-        tujuan: tujuan,
-        harga: harga,
-        status: "MENUNGGU"
-      });
-      saveLocalState();
-      renderAntrean();
-    }
-
-    async function prosesAntrean() {
-      if (!state.queue || state.queue.length === 0) {
-        Swal.fire("Kosong", "Tidak ada antrean untuk diproses.", "info");
-        return;
-      }
-
-      const sisa = [];
-      for (let i = 0; i < state.queue.length; i++) {
-        const trx = state.queue[i];
-        trx.status = "MEMPROSES...";
-        renderAntrean();
-
+      function initHematEngine_() {
+        var today = getTodayKey_();
         try {
-          const res = await callGas({
-            action: "buy_product",
-            phone: trx.phone,
-            kode_produk: trx.kode_produk,
-            tujuan: trx.tujuan,
-            harga: trx.harga
-          }, true);
-
-          if (res && res.ok) {
-            if (res.saldo_terbaru !== undefined && state.user) {
-              state.user.saldo = res.saldo_terbaru;
-              renderUserUI();
-            }
-          } else {
-            trx.status = "GAGAL";
-            sisa.push(trx);
-          }
-        } catch (err) {
-          trx.status = "ANTRE ULANG";
-          sisa.push(trx);
-        }
-      }
-
-      state.queue = sisa;
-      saveLocalState();
-      renderAntrean();
-      Swal.fire("Selesai", "Proses antrean telah dijalankan.", "success");
-    }
-
-    async function sinkronkanSemuaData(forceRefresh) {
-      const cacheKey = "mtq_pwa_catalog_" + todayKey();
-      if (!forceRefresh || state.hematRequest) {
-        try {
-          const raw = localStorage.getItem(cacheKey);
+          var raw = localStorage.getItem("mtq_silent_hemat_v1");
           if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
-              state.products = parsed.products;
-              state.gangguan = parsed.gangguan || parsed.products.filter(isGangguanItem);
-              renderGangguan();
-              renderKatalog();
-              return;
-            }
+            var p = JSON.parse(raw);
+            window.appMemory.hematRequest = p.hematRequest !== undefined ? Boolean(p.hematRequest) : true;
+            window.appMemory.maxDailyRequest = Number(p.maxDailyRequest || MTQ_KONFIG.maxDailyRequest);
+            window.appMemory.reqDateKey = p.reqDateKey || today;
+            window.appMemory.reqCountToday = p.reqDateKey === today ? Number(p.reqCountToday || 0) : 0;
+          } else {
+            window.appMemory.reqDateKey = today;
           }
+        } catch (e) {
+          window.appMemory.reqDateKey = today;
+        }
+        saveHematEngine_();
+      }
+
+      function saveHematEngine_() {
+        window.appMemory.reqDateKey = getTodayKey_();
+        try {
+          localStorage.setItem("mtq_silent_hemat_v1", JSON.stringify({
+            hematRequest: window.appMemory.hematRequest,
+            maxDailyRequest: window.appMemory.maxDailyRequest,
+            reqDateKey: window.appMemory.reqDateKey,
+            reqCountToday: window.appMemory.reqCountToday
+          }));
         } catch (e) {}
       }
 
-      try {
-        const res = await callGas({
-          action: "products",
-          refresh: forceRefresh && !state.hematRequest ? "1" : "0"
-        }, false);
+      function canConsumeDailyRequest_(isCritical) {
+        var today = getTodayKey_();
+        if (window.appMemory.reqDateKey !== today) {
+          window.appMemory.reqDateKey = today;
+          window.appMemory.reqCountToday = 0;
+        }
+        if (!window.appMemory.hematRequest || isCritical) return true;
+        return window.appMemory.reqCountToday < window.appMemory.maxDailyRequest;
+      }
 
-        if (res && res.ok) {
-          state.products = res.products || [];
-          state.gangguan = Array.isArray(res.gangguan) && res.gangguan.length > 0
-            ? res.gangguan
-            : state.products.filter(isGangguanItem);
-          renderGangguan();
-          renderKatalog();
+      function consumeDailyRequest_() {
+        var today = getTodayKey_();
+        if (window.appMemory.reqDateKey !== today) {
+          window.appMemory.reqDateKey = today;
+          window.appMemory.reqCountToday = 0;
+        }
+        window.appMemory.reqCountToday += 1;
+        saveHematEngine_();
+      }
+
+      function panggilGasJsonp(params, isCritical) {
+        return new Promise(function(resolve, reject) {
+          if (!canConsumeDailyRequest_(Boolean(isCritical))) {
+            reject(new Error("Batas request harian tercapai."));
+            return;
+          }
+          consumeDailyRequest_();
+
+          var cbName = "mtq_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+          var query = Object.keys(params || {}).map(function(k) {
+            return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+          });
+          query.push("callback=" + cbName);
+
+          var script = document.createElement("script");
+          var timer = setTimeout(function() {
+            cleanup();
+            reject(new Error("Timeout koneksi server."));
+          }, 15000);
+
+          function cleanup() {
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (e) {}
+            if (script && script.parentNode) script.parentNode.removeChild(script);
+          }
+
+          window[cbName] = function(data) {
+            cleanup();
+            resolve(data);
+          };
+
+          script.onerror = function() {
+            cleanup();
+            reject(new Error("Gagal memuat endpoint server."));
+          };
+
+          script.src = MTQ_GAS_URL + "?" + query.join("&");
+          document.body.appendChild(script);
+        });
+      }
+
+      function formatRupiah(val) {
+        var clean = String(val === undefined || val === null ? 0 : val).replace(/[^0-9]/g, "");
+        if (!clean) return "Rp 0";
+        return "Rp " + parseInt(clean, 10).toLocaleString("id-ID");
+      }
+
+      function getActivePhone_() {
+        if (window.appMemory.currentUser && window.appMemory.currentUser.phone) {
+          return String(window.appMemory.currentUser.phone);
+        }
+        try {
+          return localStorage.getItem("mtq_member_phone") || "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function setActivePhone_(p) {
+        if (!p) return;
+        try { localStorage.setItem("mtq_member_phone", String(p).trim()); } catch (e) {}
+      }
+
+      function terapkanMemberUI_(member) {
+        if (!member) return;
+        window.appMemory.currentUser = member;
+        var namaEl = document.getElementById("user_nama");
+        var saldoEl = document.getElementById("kobodeveloper_saldo");
+        var poinEl = document.getElementById("kobodeveloper_poin");
+        var levelEl = document.getElementById("user_level");
+
+        if (namaEl && member.nama) namaEl.innerText = member.nama;
+        if (saldoEl && member.saldo !== undefined) saldoEl.innerText = formatRupiah(member.saldo);
+        if (poinEl && member.poin !== undefined) poinEl.innerText = formatRupiah(member.poin);
+        if (levelEl && member.level) levelEl.innerText = member.level;
+      }
+
+      function syncProfileFromGas_() {
+        var phone = getActivePhone_();
+        if (!phone || !canConsumeDailyRequest_(false)) return;
+        panggilGasJsonp({ action: "profile", phone: phone }, false)
+          .then(function(res) {
+            if (res && res.ok && res.member) {
+              terapkanMemberUI_(res.member);
+            }
+          })
+          .catch(function() {});
+      }
+
+      function syncCatalogSilent_(forceRefresh) {
+        var today = getTodayKey_();
+        var cacheKey = "mtq_silent_cat_" + today;
+        if (!forceRefresh) {
           try {
-            localStorage.setItem(cacheKey, JSON.stringify({
-              products: state.products,
-              gangguan: state.gangguan
-            }));
+            var cached = localStorage.getItem(cacheKey);
+            if (cached) {
+              var parsed = JSON.parse(cached);
+              if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
+                window.appMemory.products = parsed.products;
+                return Promise.resolve(parsed.products);
+              }
+            }
           } catch (e) {}
         }
 
-        if (state.user && state.user.phone) {
-          const prof = await callGas({ action: "profile", phone: state.user.phone }, false);
-          if (prof && prof.ok && prof.member) {
-            state.user = Object.assign({}, state.user, prof.member);
-            saveLocalState();
-            renderUserUI();
-          }
+        if (!canConsumeDailyRequest_(Boolean(forceRefresh))) {
+          return Promise.resolve(window.appMemory.products || []);
         }
-      } catch (err) {
-        Swal.fire("Info Hemat Request", err.message, "info");
-      }
-    }
 
-    function bukaModalAuth(mode) {
-      const isReg = mode === "register";
-      Swal.fire({
-        title: isReg ? "Daftar Member Baru" : "Masuk Akun Member",
-        html:
-          "<div class='text-start' style='font-size:12px;'>" +
-            (isReg ? "<label class='form-label fw-bold'>Nama</label><input id='auth_nama' class='form-control form-control-sm mb-2' placeholder='Nama lengkap'>" : "") +
-            "<label class='form-label fw-bold'>No. HP</label><input id='auth_hp' class='form-control form-control-sm mb-2' value='" + (state.user && state.user.phone ? state.user.phone : "") + "' placeholder='08xxxxxxxxxx'>" +
-            "<label class='form-label fw-bold'>PIN (min. 4 digit)</label><input id='auth_pin' type='password' class='form-control form-control-sm' placeholder='PIN'>" +
-          "</div>",
-        showCancelButton: true,
-        confirmButtonText: isReg ? "Daftar" : "Masuk"
-      }).then(async (r) => {
-        if (!r.isConfirmed) return;
-        const hp = String(document.getElementById("auth_hp").value || "").trim();
-        const pin = String(document.getElementById("auth_pin").value || "").trim();
-        const nama = isReg ? String(document.getElementById("auth_nama").value || "").trim() : "";
-
-        try {
-          const payload = isReg
-            ? { action: "register", nama: nama, phone: hp, pin: pin }
-            : { action: "login", phone: hp, pin: pin };
-          const out = await callGas(payload, true);
-          if (out && out.ok && out.member) {
-            state.user = out.member;
-            saveLocalState();
-            renderUserUI();
-            Swal.fire("Berhasil", "Akun tersimpan: " + out.member.nama, "success");
-          } else {
-            Swal.fire("Gagal", (out && out.error) || "Permintaan gagal.", "error");
-          }
-        } catch (err) {
-          Swal.fire("Error", err.message, "error");
-        }
-      });
-    }
-
-    function bukaModalDeposit() {
-      Swal.fire({
-        title: "Tiket Deposit Saldo",
-        html:
-          "<div class='text-start' style='font-size:12px;'>" +
-            "<label class='form-label fw-bold'>No. HP</label><input id='dep_hp' class='form-control form-control-sm mb-2' value='" + (state.user && state.user.phone ? state.user.phone : "") + "'>" +
-            "<label class='form-label fw-bold'>Nominal (Min. Rp 1.000)</label><input id='dep_nom' type='number' class='form-control form-control-sm mb-2' placeholder='25000'>" +
-            "<label class='form-label fw-bold'>Metode</label><select id='dep_met' class='form-select form-select-sm'><option value='QRIS'>QRIS</option><option value='BANK'>BANK</option></select>" +
-          "</div>",
-        showCancelButton: true,
-        confirmButtonText: "Buat Tiket"
-      }).then(async (r) => {
-        if (!r.isConfirmed) return;
-        try {
-          const out = await callGas({
-            action: "create_deposit",
-            phone: document.getElementById("dep_hp").value,
-            nominal: document.getElementById("dep_nom").value,
-            metode: document.getElementById("dep_met").value
-          }, true);
-          if (out && out.ok && out.deposit) {
-            Swal.fire("Tiket Deposit", "ID: " + out.deposit.dep_id + "<br>Total Bayar: <strong>" + formatRp(out.deposit.total_bayar) + "</strong>", "success");
-          } else {
-            Swal.fire("Gagal", (out && out.error) || "Gagal membuat tiket.", "error");
-          }
-        } catch (err) {
-          Swal.fire("Error", err.message, "error");
-        }
-      });
-    }
-
-    function bukaModalTransfer() {
-      Swal.fire({
-        title: "Transfer Saldo Member",
-        html:
-          "<div class='text-start' style='font-size:12px;'>" +
-            "<label class='form-label fw-bold'>No. HP Pengirim</label><input id='trf_s' class='form-control form-control-sm mb-2' value='" + (state.user && state.user.phone ? state.user.phone : "") + "'>" +
-            "<label class='form-label fw-bold'>No. HP Penerima</label><input id='trf_r' class='form-control form-control-sm mb-2' placeholder='08xxxxxxxxxx'>" +
-            "<label class='form-label fw-bold'>Nominal</label><input id='trf_a' type='number' class='form-control form-control-sm' placeholder='10000'>" +
-          "</div>",
-        showCancelButton: true,
-        confirmButtonText: "Kirim"
-      }).then(async (r) => {
-        if (!r.isConfirmed) return;
-        try {
-          const out = await callGas({
-            action: "transfer_saldo",
-            sender_phone: document.getElementById("trf_s").value,
-            receiver_phone: document.getElementById("trf_r").value,
-            amount: document.getElementById("trf_a").value
-          }, true);
-          if (out && out.ok) {
-            if (out.saldo_terbaru !== undefined && state.user) {
-              state.user.saldo = out.saldo_terbaru;
-              saveLocalState();
-              renderUserUI();
+        return panggilGasJsonp({ action: "products", refresh: forceRefresh ? "1" : "0" }, Boolean(forceRefresh))
+          .then(function(res) {
+            if (res && res.ok && Array.isArray(res.products)) {
+              window.appMemory.products = res.products;
+              try {
+                localStorage.setItem(cacheKey, JSON.stringify({ date: today, products: res.products }));
+              } catch (e) {}
             }
-            Swal.fire("Sukses", "Transfer berhasil (" + out.trf_id + ").", "success");
-          } else {
-            Swal.fire("Gagal", (out && out.error) || "Transfer gagal.", "error");
+            return window.appMemory.products || [];
+          })
+          .catch(function() {
+            return window.appMemory.products || [];
+          });
+      }
+
+      window.bukaModalAkun = function() {
+        var phone = getActivePhone_();
+        Swal.fire({
+          title: "<strong>Masuk / Daftar Akun</strong>",
+          html:
+            '<div style="text-align:left;font-size:12.5px;">' +
+            '<label class="form-label fw-bold mt-1">Nomor HP</label>' +
+            '<input id="mtq_acc_phone" class="form-control form-control-sm" placeholder="08xxxxxxxxxx" value="' + phone + '">' +
+            '<label class="form-label fw-bold mt-2">Nama (untuk daftar)</label>' +
+            '<input id="mtq_acc_nama" class="form-control form-control-sm" placeholder="Nama lengkap">' +
+            '<label class="form-label fw-bold mt-2">PIN</label>' +
+            '<input id="mtq_acc_pin" type="password" class="form-control form-control-sm" placeholder="4 digit PIN">' +
+            '</div>',
+          showCancelButton: true,
+          showDenyButton: true,
+          confirmButtonText: "Masuk",
+          denyButtonText: "Daftar",
+          cancelButtonText: "Batal",
+          confirmButtonColor: "var(--my-color)"
+        }).then(function(res) {
+          var p = String(document.getElementById("mtq_acc_phone").value || "").trim();
+          var n = String(document.getElementById("mtq_acc_nama").value || "").trim();
+          var pin = String(document.getElementById("mtq_acc_pin").value || "").trim();
+          if (res.isConfirmed) {
+            if (!p || !pin) return Swal.fire("Info", "Isi nomor HP dan PIN.", "info");
+            panggilGasJsonp({ action: "login", phone: p, pin: pin }, true).then(function(out) {
+              if (out && out.ok && out.member) {
+                setActivePhone_(out.member.phone);
+                terapkanMemberUI_(out.member);
+                Swal.fire("Berhasil", "Selamat datang, " + out.member.nama, "success");
+              } else {
+                Swal.fire("Gagal", (out && out.error) || "Login gagal.", "error");
+              }
+            });
+          } else if (res.isDenied) {
+            if (!p || !n) return Swal.fire("Info", "Isi nama dan nomor HP.", "info");
+            panggilGasJsonp({ action: "register", nama: n, phone: p, pin: pin || "0000" }, true).then(function(out) {
+              if (out && out.ok && out.member) {
+                setActivePhone_(out.member.phone);
+                terapkanMemberUI_(out.member);
+                Swal.fire("Berhasil", "Akun terdaftar.", "success");
+              } else {
+                Swal.fire("Gagal", (out && out.error) || "Pendaftaran gagal.", "error");
+              }
+            });
           }
-        } catch (err) {
-          Swal.fire("Error", err.message, "error");
-        }
-      });
-    }
+        });
+      };
 
-    function bukaModalInquiry() {
-      Swal.fire({
-        title: "Cek Tagihan (Inquiry)",
-        html:
-          "<div class='text-start' style='font-size:12px;'>" +
-            "<label class='form-label fw-bold'>Kode Produk</label><input id='inq_kode' class='form-control form-control-sm mb-2' placeholder='Contoh: PLNPOST'>" +
-            "<label class='form-label fw-bold'>ID Pelanggan</label><input id='inq_id' class='form-control form-control-sm' placeholder='ID Pelanggan'>" +
-          "</div>",
-        showCancelButton: true,
-        confirmButtonText: "Cek"
-      }).then(async (r) => {
-        if (!r.isConfirmed) return;
-        try {
-          const out = await callGas({
-            action: "inquiry_bill",
-            kode_produk: document.getElementById("inq_kode").value,
-            id_pel: document.getElementById("inq_id").value
-          }, true);
-          Swal.fire("Hasil Inquiry", "<pre style='text-align:left;font-size:11px;white-space:pre-wrap;'>" + JSON.stringify(out, null, 2) + "</pre>", "info");
-        } catch (err) {
-          Swal.fire("Error", err.message, "error");
-        }
-      });
-    }
+      window.bukaModalDeposit = function(metodeDefault) {
+        var phone = getActivePhone_();
+        Swal.fire({
+          title: "<strong>Top Up / Deposit Saldo</strong>",
+          html:
+            '<div style="text-align:left;font-size:12.5px;">' +
+            '<label class="form-label fw-bold mt-1">Nomor HP Member</label>' +
+            '<input id="swal_dep_phone" class="form-control form-control-sm" placeholder="08xxxxxxxxxx" value="' + phone + '">' +
+            '<label class="form-label fw-bold mt-2">Nominal Deposit (Rp)</label>' +
+            '<input id="swal_dep_nominal" type="number" class="form-control form-control-sm" placeholder="Contoh: 20000">' +
+            '<label class="form-label fw-bold mt-2">Metode Pembayaran</label>' +
+            '<select id="swal_dep_metode" class="form-select form-select-sm">' +
+            '<option value="QRIS"' + (metodeDefault === "QRIS" ? " selected" : "") + '>QRIS</option>' +
+            '<option value="TRANSFER"' + (metodeDefault === "TRANSFER" ? " selected" : "") + '>Transfer Bank</option>' +
+            '</select></div>',
+          showCancelButton: true,
+          confirmButtonText: "Buat Tiket",
+          cancelButtonText: "Batal",
+          confirmButtonColor: "var(--my-color)",
+          preConfirm: function() {
+            var p = String(document.getElementById("swal_dep_phone").value || "").trim();
+            var nom = Number(document.getElementById("swal_dep_nominal").value || 0);
+            var met = String(document.getElementById("swal_dep_metode").value || "QRIS");
+            if (!p || nom < 1000) {
+              Swal.showValidationMessage("Isi nomor HP dan nominal minimal Rp 1.000.");
+              return false;
+            }
+            return { phone: p, nominal: nom, metode: met };
+          }
+        }).then(function(result) {
+          if (!result.isConfirmed || !result.value) return;
+          setActivePhone_(result.value.phone);
+          panggilGasJsonp({
+            action: "create_deposit",
+            phone: result.value.phone,
+            nominal: result.value.nominal,
+            metode: result.value.metode
+          }, true).then(function(res) {
+            if (!res || !res.ok) return Swal.fire("Gagal", (res && res.error) || "Gagal membuat tiket.", "error");
+            var dep = res.deposit || {};
+            Swal.fire({
+              title: "Tiket Deposit Dibuat",
+              icon: "success",
+              html:
+                '<div style="text-align:left;font-size:12.5px;line-height:1.6;">' +
+                '<div>ID: <b>' + (dep.dep_id || "-") + '</b></div>' +
+                '<div>Nominal: <b>' + formatRupiah(dep.nominal || 0) + '</b></div>' +
+                '<div>Kode Unik: <b>' + (dep.kode_unik || "-") + '</b></div>' +
+                '<div>Total Bayar: <b>' + formatRupiah(dep.total_bayar || 0) + '</b></div>' +
+                '</div>',
+              showCancelButton: true,
+              confirmButtonText: "Konfirmasi Lunas",
+              cancelButtonText: "Tutup"
+            }).then(function(conf) {
+              if (conf.isConfirmed && dep.dep_id) {
+                panggilGasJsonp({ action: "confirm_deposit", dep_id: dep.dep_id }, true).then(function(cRes) {
+                  if (cRes && cRes.ok) {
+                    document.getElementById("kobodeveloper_saldo").innerText = formatRupiah(cRes.saldo_terbaru || 0);
+                    Swal.fire("Berhasil", "Saldo diperbarui: " + formatRupiah(cRes.saldo_terbaru || 0), "success");
+                  } else {
+                    Swal.fire("Info", (cRes && cRes.error) || "Belum dikonfirmasi.", "info");
+                  }
+                });
+              }
+            });
+          });
+        });
+      };
 
-    window.addEventListener("DOMContentLoaded", () => {
-      loadLocalState();
-      sinkronkanSemuaData(false);
-    });
+      window.bukaModalTransfer = function() {
+        var sender = getActivePhone_();
+        Swal.fire({
+          title: "<strong>Transfer Saldo</strong>",
+          html:
+            '<div style="text-align:left;font-size:12.5px;">' +
+            '<label class="form-label fw-bold mt-1">Nomor HP Pengirim</label>' +
+            '<input id="swal_trf_sender" class="form-control form-control-sm" placeholder="08xxxxxxxxxx" value="' + sender + '">' +
+            '<label class="form-label fw-bold mt-2">Nomor HP Penerima</label>' +
+            '<input id="swal_trf_receiver" class="form-control form-control-sm" placeholder="08xxxxxxxxxx">' +
+            '<label class="form-label fw-bold mt-2">Nominal Transfer (Rp)</label>' +
+            '<input id="swal_trf_amount" type="number" class="form-control form-control-sm" placeholder="Contoh: 10000">' +
+            '</div>',
+          showCancelButton: true,
+          confirmButtonText: "Kirim Saldo",
+          cancelButtonText: "Batal",
+          confirmButtonColor: "var(--my-color)",
+          preConfirm: function() {
+            var s = String(document.getElementById("swal_trf_sender").value || "").trim();
+            var r = String(document.getElementById("swal_trf_receiver").value || "").trim();
+            var a = Number(document.getElementById("swal_trf_amount").value || 0);
+            if (!s || !r || a <= 0) {
+              Swal.showValidationMessage("Lengkapi pengirim, penerima, dan nominal.");
+              return false;
+            }
+            return { sender_phone: s, receiver_phone: r, amount: a };
+          }
+        }).then(function(result) {
+          if (!result.isConfirmed || !result.value) return;
+          setActivePhone_(result.value.sender_phone);
+          panggilGasJsonp({
+            action: "transfer_saldo",
+            sender_phone: result.value.sender_phone,
+            receiver_phone: result.value.receiver_phone,
+            amount: result.value.amount
+          }, true).then(function(res) {
+            if (!res || !res.ok) return Swal.fire("Gagal", (res && res.error) || "Transfer gagal.", "error");
+            if (res.saldo_terbaru !== undefined) {
+              document.getElementById("kobodeveloper_saldo").innerText = formatRupiah(res.saldo_terbaru);
+            }
+            Swal.fire("Berhasil", "Transfer berhasil. Saldo: " + formatRupiah(res.saldo_terbaru || 0), "success");
+          });
+        });
+      };
+
+      window.bukaModalOrder = function(kodeDefault, hargaDefault, namaProduk) {
+        var phone = getActivePhone_();
+        Swal.fire({
+          title: "<strong>" + (namaProduk || "Order Produk") + "</strong>",
+          html:
+            '<div style="text-align:left;font-size:12.5px;">' +
+            '<label class="form-label fw-bold mt-1">Nomor HP Member</label>' +
+            '<input id="swal_ord_phone" class="form-control form-control-sm" placeholder="08xxxxxxxxxx" value="' + phone + '">' +
+            '<label class="form-label fw-bold mt-2">Kode Produk</label>' +
+            '<input id="swal_ord_kode" class="form-control form-control-sm" value="' + (kodeDefault || "") + '" placeholder="Contoh: TSEL10">' +
+            '<label class="form-label fw-bold mt-2">Nomor Tujuan / ID Pelanggan</label>' +
+            '<input id="swal_ord_tujuan" class="form-control form-control-sm" placeholder="08xxxxxxxxxx / ID">' +
+            '<label class="form-label fw-bold mt-2">Harga Produk (Rp)</label>' +
+            '<input id="swal_ord_harga" type="number" class="form-control form-control-sm" value="' + (hargaDefault || "") + '" placeholder="Contoh: 11000">' +
+            '</div>',
+          showCancelButton: true,
+          confirmButtonText: "Proses Order",
+          cancelButtonText: "Batal",
+          confirmButtonColor: "var(--my-color)",
+          preConfirm: function() {
+            var p = String(document.getElementById("swal_ord_phone").value || "").trim();
+            var k = String(document.getElementById("swal_ord_kode").value || "").trim();
+            var t = String(document.getElementById("swal_ord_tujuan").value || "").trim();
+            var h = Number(document.getElementById("swal_ord_harga").value || 0);
+            if (!p || !k || !t || h <= 0) {
+              Swal.showValidationMessage("Lengkapi seluruh field order.");
+              return false;
+            }
+            return { phone: p, kode_produk: k, tujuan: t, harga: h };
+          }
+        }).then(function(result) {
+          if (!result.isConfirmed || !result.value) return;
+          setActivePhone_(result.value.phone);
+          panggilGasJsonp({
+            action: "buy_product",
+            phone: result.value.phone,
+            kode_produk: result.value.kode_produk,
+            tujuan: result.value.tujuan,
+            harga: result.value.harga
+          }, true).then(function(res) {
+            if (!res || !res.ok) return Swal.fire("Gagal", (res && res.error) || "Transaksi gagal.", "error");
+            if (res.saldo_terbaru !== undefined) {
+              document.getElementById("kobodeveloper_saldo").innerText = formatRupiah(res.saldo_terbaru);
+            }
+            Swal.fire({
+              title: "Status: " + (res.status || "PROSES"),
+              icon: res.status === "GAGAL" ? "warning" : "success",
+              html:
+                '<div style="text-align:left;font-size:12.5px;line-height:1.6;">' +
+                '<div>ID Transaksi: <b>' + (res.trx_id || "-") + '</b></div>' +
+                '<div>Saldo Terbaru: <b>' + formatRupiah(res.saldo_terbaru || 0) + '</b></div>' +
+                '</div>'
+            });
+          });
+        });
+      };
+
+      window.bukaCatalogModal = function(keyword, judulLabel) {
+        Swal.fire({
+          title: "Memuat " + (judulLabel || "Produk") + "...",
+          allowOutsideClick: false,
+          didOpen: function() { Swal.showLoading(); }
+        });
+
+        syncCatalogSilent_(false).then(function(list) {
+          var kw = String(keyword || "").toLowerCase().trim();
+          var filtered = (list || []).filter(function(item) {
+            if (!kw) return true;
+            var hay = [
+              item.kode_produk || item.kode || "",
+              item.produk || item.nama || "",
+              item.kategori || "",
+              item.provider || ""
+            ].join(" ").toLowerCase();
+            return hay.indexOf(kw) !== -1;
+          });
+
+          if (!filtered.length) {
+            Swal.fire({
+              title: judulLabel || "Produk",
+              text: "Produk belum tersedia di katalog. Anda bisa order manual.",
+              icon: "info",
+              showCancelButton: true,
+              confirmButtonText: "Order Manual",
+              cancelButtonText: "Tutup",
+              confirmButtonColor: "var(--my-color)"
+            }).then(function(r) {
+              if (r.isConfirmed) window.bukaModalOrder();
+            });
+            return;
+          }
+
+          var rowsHtml = filtered.slice(0, 30).map(function(p) {
+            var kode = p.kode_produk || p.kode || "";
+            var nama = p.produk || p.nama || kode;
+            var harga = Number(p.harga || 0);
+            return (
+              '<button type="button" class="btn btn-light w-100 text-start border mb-2 p-2 mtq-pick-prod" ' +
+              'data-kode="' + encodeURIComponent(kode) + '" data-harga="' + harga + '" data-nama="' + encodeURIComponent(nama) + '">' +
+              '<div class="d-flex justify-content-between align-items-center">' +
+              '<div style="font-size:12px;font-weight:700;color:#0f172a;">' + nama + '</div>' +
+              '<div style="font-size:12px;font-weight:800;color:#2563eb;">' + formatRupiah(harga) + '</div>' +
+              '</div>' +
+              '<div style="font-size:10.5px;color:#64748b;">Kode: ' + kode + '</div>' +
+              '</button>'
+            );
+          }).join("");
+
+          Swal.fire({
+            title: "<strong>" + (judulLabel || "Pilih Produk") + "</strong>",
+            html: '<div style="max-height:320px;overflow-y:auto;text-align:left;">' + rowsHtml + '</div>',
+            showConfirmButton: false,
+            showCancelButton: true,
+            cancelButtonText: "Tutup",
+            didOpen: function() {
+              var popup = Swal.getPopup();
+              if (!popup) return;
+              popup.querySelectorAll(".mtq-pick-prod").forEach(function(btn) {
+                btn.addEventListener("click", function() {
+                  var kode = decodeURIComponent(btn.getAttribute("data-kode") || "");
+                  var harga = Number(btn.getAttribute("data-harga") || 0);
+                  var nama = decodeURIComponent(btn.getAttribute("data-nama") || "");
+                  Swal.close();
+                  window.bukaModalOrder(kode, harga, nama);
+                });
+              });
+            }
+          });
+        });
+      };
+
+      window.pilihSubOffcanvas = function(offcanvasId, keyword, label) {
+        var el = document.getElementById(offcanvasId);
+        if (el && typeof bootstrap !== "undefined" && bootstrap.Offcanvas) {
+          var inst = bootstrap.Offcanvas.getInstance(el);
+          if (inst) inst.hide();
+        }
+        window.bukaCatalogModal(keyword, label);
+      };
+
+      window.bukaModalCekTagihan = function(kodeDefault) {
+        Swal.fire({
+          title: "<strong>Cek Tagihan</strong>",
+          html:
+            '<div style="text-align:left;font-size:12.5px;">' +
+            '<label class="form-label fw-bold mt-1">Kode Produk Tagihan</label>' +
+            '<input id="mtq_bill_kode" class="form-control form-control-sm" value="' + (kodeDefault || "") + '" placeholder="Contoh: PLNPOST">' +
+            '<label class="form-label fw-bold mt-2">ID Pelanggan</label>' +
+            '<input id="mtq_bill_id" class="form-control form-control-sm" placeholder="Masukkan ID Pelanggan">' +
+            '</div>',
+          showCancelButton: true,
+          confirmButtonText: "Cek",
+          cancelButtonText: "Batal",
+          confirmButtonColor: "var(--my-color)"
+        }).then(function(res) {
+          if (!res.isConfirmed) return;
+          var k = String(document.getElementById("mtq_bill_kode").value || "").trim();
+          var idPel = String(document.getElementById("mtq_bill_id").value || "").trim();
+          if (!k || !idPel) return Swal.fire("Info", "Isi kode produk dan ID pelanggan.", "info");
+          panggilGasJsonp({ action: "inquiry_bill", kode_produk: k, id_pel: idPel }, true).then(function(out) {
+            Swal.fire({
+              title: "Hasil Cek Tagihan",
+              icon: "info",
+              html: '<div style="text-align:left;font-size:12px;word-break:break-word;">' + ((out && out.raw_response) || (out && out.error) || "-") + '</div>'
+            });
+          });
+        });
+      };
+
+      window.bukaModalAgen = function() {
+        Swal.fire({
+          title: "<strong>Daftar Agen</strong>",
+          html:
+            '<div style="text-align:left;font-size:12.5px;">' +
+            '<label class="form-label fw-bold mt-1">Nama Calon Agen</label>' +
+            '<input id="mtq_ag_nama" class="form-control form-control-sm" placeholder="Nama lengkap">' +
+            '<label class="form-label fw-bold mt-2">Nomor HP Calon Agen</label>' +
+            '<input id="mtq_ag_phone" class="form-control form-control-sm" placeholder="08xxxxxxxxxx">' +
+            '</div>',
+          showCancelButton: true,
+          confirmButtonText: "Daftarkan",
+          cancelButtonText: "Batal",
+          confirmButtonColor: "var(--my-color)"
+        }).then(function(res) {
+          if (!res.isConfirmed) return;
+          var n = String(document.getElementById("mtq_ag_nama").value || "").trim();
+          var p = String(document.getElementById("mtq_ag_phone").value || "").trim();
+          if (!n || !p) return Swal.fire("Info", "Isi nama dan nomor HP.", "info");
+          panggilGasJsonp({ action: "register", nama: n, phone: p, pin: "0000" }, true).then(function(out) {
+            if (out && out.ok) {
+              Swal.fire("Berhasil", "Agen " + n + " terdaftar.", "success");
+            } else {
+              Swal.fire("Gagal", (out && out.error) || "Gagal mendaftar.", "error");
+            }
+          });
+        });
+      };
+
+      window.bukaBantuanWa = function() {
+        var no = String(MTQ_KONFIG.waNomor || "").replace(/[^0-9]/g, "");
+        window.open("https://wa.me/" + no + "?text=" + encodeURIComponent("Halo Admin Mitratop Kuota, saya butuh bantuan."), "_blank");
+      };
+
+      window.toggleManualLight = function() {
+        var dimmer = document.getElementById("auto-dimmer-overlay");
+        var icon = document.getElementById("lightToggleIcon");
+        if (!dimmer) return;
+        var isDim = window.appMemory.user_light_mode === "dim";
+        window.appMemory.user_light_mode = isDim ? "bright" : "dim";
+        dimmer.style.backgroundColor = isDim ? "rgba(0,0,0,0)" : "rgba(0,0,0,0.28)";
+        if (icon) icon.className = isDim ? "fa-solid fa-sun" : "fa-solid fa-moon";
+      };
+
+      window.tampilPanduanLevel = function() {
+        Swal.fire({
+          title: "<strong>Info Level Agen</strong>",
+          icon: "info",
+          html: '<div style="text-align:left;font-size:12.5px;">Update level bersifat opsional untuk harga layanan yang lebih hemat.</div>',
+          confirmButtonText: "Mengerti",
+          confirmButtonColor: "var(--my-color)"
+        });
+      };
+
+      window.tampilPanduanPoin = function() {
+        Swal.fire({
+          title: "<strong>Panduan Poin Agen</strong>",
+          icon: "info",
+          html: '<div style="text-align:left;font-size:12.5px;">Kumpulkan poin dari transaksi agen dan ajak agen baru bergabung.</div>',
+          confirmButtonText: "Tutup",
+          confirmButtonColor: "var(--my-color)"
+        });
+      };
+
+      initHematEngine_();
+      var slides = document.querySelectorAll(".referral-banner-slide");
+      var idx = 0;
+      if (slides.length > 1) {
+        setInterval(function() {
+          slides[idx].classList.remove("active");
+          idx = (idx + 1) % slides.length;
+          slides[idx].classList.add("active");
+        }, 4000);
+      }
+      syncCatalogSilent_(false);
+      syncProfileFromGas_();
+    })();
   </script>
 </body>
 
