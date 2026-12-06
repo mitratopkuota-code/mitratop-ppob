@@ -258,8 +258,8 @@
     /* Header Saldo & Poin tetap berpasangan kiri-kanan dan memanjang ke bawah */
     .header-kobodeveloper-x1 {
       background: var(--my-color);
-      padding-top: calc(94px + env(safe-area-inset-top, 0px));
-      padding-bottom: 26px;
+      padding-top: calc(96px + env(safe-area-inset-top, 0px));
+      padding-bottom: 32px;
       position: relative;
       z-index: 1;
       border-bottom-left-radius: 34px;
@@ -271,24 +271,24 @@
     .kobodeveloper-box-topup {
       background: var(--box-topup-bg);
       border-radius: 18px;
-      margin-top: 12px;
-      padding: 10px;
+      margin-top: 14px;
+      padding: 12px;
       border: 1px solid rgba(255, 255, 255, 0.75);
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
     }
 
-    /* Pasangan Saldo & Poin tetap 2 kolom sejajar & diperpanjang ke bawah */
+    /* Pasangan Saldo & Poin tetap 2 kolom sejajar & diperpanjang ke bawah agar stabil */
     .saldo-poin-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
 
     .kobodeveloper-sal {
       background: #ffffff;
-      min-height: 92px;
-      padding: 14px 12px;
-      border-radius: 14px;
+      min-height: 118px;
+      padding: 16px 14px;
+      border-radius: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -296,52 +296,54 @@
       cursor: pointer;
     }
 
-    .iconsal img { width: 22px; height: 22px; }
-    .textsal h5 { font-size: 11.5px; font-weight: 700; color: var(--sub-text); margin: 0 0 0 7px; }
+    .iconsal img { width: 24px; height: 24px; }
+    .textsal h5 { font-size: 12px; font-weight: 700; color: var(--sub-text); margin: 0 0 0 8px; line-height: 1.35; }
 
     .btn-info-poin {
       background: transparent;
       border: none;
       color: var(--sub-text);
-      font-size: 14px;
+      font-size: 15px;
       padding: 0;
       cursor: pointer;
     }
 
     #kobodeveloper_saldo, #kobodeveloper_poin {
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--card-text);
-      margin-top: 10px;
+      margin-top: 14px;
       font-weight: 800;
+      line-height: 1.35;
+      word-break: break-word;
     }
 
     /* Tombol aksi tetap berpasangan dalam grid dan diperpanjang ke bawah */
     .kobodeveloper-grid4 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      gap: 10px;
     }
 
     .button {
       border: 1px solid rgba(226, 232, 240, 0.95);
       background: var(--card-bg);
-      border-radius: 14px;
-      min-height: 68px;
-      padding: 12px 6px;
+      border-radius: 16px;
+      min-height: 88px;
+      padding: 14px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       width: 100%;
       cursor: pointer;
     }
 
-    .button p { font-size: 11.5px; margin: 0; color: var(--card-text); font-weight: 700; text-align: center; line-height: 1.25; }
-    .button img { width: 22px; height: 22px; object-fit: contain; }
+    .button p { font-size: 12px; margin: 0; color: var(--card-text); font-weight: 700; text-align: center; line-height: 1.35; }
+    .button img { width: 24px; height: 24px; object-fit: contain; }
 
     .wa-icon-wrapper { position: relative; display: inline-flex; align-items: center; }
-    .wa-icon-wrapper svg { width: 22px; height: 22px; }
+    .wa-icon-wrapper svg { width: 24px; height: 24px; }
     .status-on-dot {
       position: absolute; top: -2px; right: -2px; width: 8px; height: 8px;
       background-color: #22c55e; border-radius: 50%; border: 1.5px solid #ffffff;
@@ -349,8 +351,8 @@
 
     .section-shell {
       width: 100%;
-      margin-top: 18px;
-      padding: 14px;
+      margin-top: 20px;
+      padding: 16px;
       background: var(--active-banner-bg);
       border-radius: 26px;
       border: 1px solid rgba(255, 255, 255, 0.78);
@@ -360,16 +362,16 @@
     .section-shell-inner {
       background: var(--active-banner-chip);
       border-radius: 20px;
-      padding: 12px;
+      padding: 14px;
       border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
-    /* Menu agen tetap berpasangan rapi & diperpanjang ke bawah */
+    /* Menu agen tetap berpasangan rapi & diperpanjang ke bawah agar stabil */
     .kobodeveloper-grid3 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      padding: 12px;
+      gap: 12px;
+      padding: 14px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 18px;
@@ -382,17 +384,17 @@
     .agen-plain-btn {
       border: 1px solid #e2e8f0;
       background: #f8fafc;
-      border-radius: 14px;
+      border-radius: 15px;
       width: 100%;
-      min-height: 54px;
-      padding: 13px 10px;
+      min-height: 70px;
+      padding: 15px 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .agen-plain-btn p { font-size: 12.5px; color: var(--text-main); font-weight: 700; line-height: 1.25; text-align: center; }
+    .agen-plain-btn p { font-size: 13px; color: var(--text-main); font-weight: 700; line-height: 1.35; text-align: center; }
 
     /* Lapisan header banner dilebarkan jaraknya agar gambar banner di tengah tampak lebih kecil */
     .large-banner-shell {
@@ -406,7 +408,7 @@
     }
 
     .large-banner-content {
-      padding: 28px 26px 30px 26px;
+      padding: 30px 26px 32px 26px;
     }
 
     .referral-banner-stage {
@@ -428,40 +430,41 @@
     }
     .referral-banner-slide.active { display: block; }
 
-    /* Menu Isi Ulang & Pembayaran diperbesar & diperpanjang agar seirama */
+    /* Menu Isi Ulang & Pembayaran diperbesar & diperpanjang agar seirama & lebar stabil */
     .kobodeveloper-capt {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--text-main);
-      margin: 0 0 14px 4px;
+      margin: 0 0 16px 4px;
+      line-height: 1.35;
     }
 
     .kobodeveloper-list2 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       justify-items: center;
-      gap: 18px 10px;
+      gap: 20px 10px;
       padding: 8px 2px;
     }
 
     .button2 {
       border: 1px solid rgba(226, 232, 240, 0.9);
-      background: rgba(255, 255, 255, 0.55);
-      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.62);
+      border-radius: 22px;
       width: 100%;
-      min-height: 118px;
+      min-height: 142px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 12px 6px;
+      padding: 14px 6px;
       transition: var(--transition-smooth);
     }
 
     .menu-icon-box {
-      width: 66px;
-      height: 66px;
+      width: 72px;
+      height: 72px;
       background: #ffffff;
       border: 1px solid rgba(226, 232, 240, 0.95);
       border-radius: 20px;
@@ -473,24 +476,25 @@
     }
 
     .button2:hover .menu-icon-box { transform: translateY(-2px); border-color: var(--my-color); }
-    .button2 img { width: 38px; height: 38px; object-fit: contain; }
+    .button2 img { width: 42px; height: 42px; object-fit: contain; }
     .button2 p {
       font-size: 12.5px;
-      margin-top: 9px;
+      margin-top: 11px;
       color: var(--text-main);
       font-weight: 700;
       text-align: center;
-      line-height: 1.3;
+      line-height: 1.35;
       max-width: 100%;
     }
 
     .kobodeveloper-bantuan {
       display: flex;
       align-items: center;
+      min-height: 54px;
       background: #ffffff;
       color: var(--bantuan-text);
-      padding: 12px 14px;
-      border-radius: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
       border: 1px solid rgba(226, 232, 240, 0.9);
       overflow: hidden;
       min-width: 0;
@@ -501,8 +505,9 @@
       display: inline-block;
       padding-left: 12px;
       animation: tickerSlide 22s linear infinite;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
+      line-height: 1.4;
     }
 
     @keyframes tickerSlide {
@@ -513,7 +518,7 @@
     .bottom-banner-cover {
       position: relative;
       width: 100%;
-      margin-top: 18px;
+      margin-top: 20px;
       background: var(--active-banner-bg);
       border-top-left-radius: 32px;
       border-top-right-radius: 32px;
@@ -521,25 +526,25 @@
       border-top: 1px solid rgba(255, 255, 255, 0.72);
     }
 
-    .bottom-banner-content { position: relative; z-index: 2; padding: 16px 14px 22px 14px; }
+    .bottom-banner-content { position: relative; z-index: 2; padding: 18px 14px 26px 14px; }
     .bottom-layer-shell {
       background: var(--active-banner-chip);
       border-radius: 22px;
-      padding: 12px;
+      padding: 14px;
       border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
     .secure {
-      padding: 14px;
-      border-radius: 16px;
+      padding: 16px;
+      border-radius: 18px;
       background: #ffffff;
       border: 1px solid rgba(226, 232, 240, 0.9);
     }
 
     .header-scure { display: flex; align-items: center; gap: 10px; }
-    .shield-img { width: 34px; height: 34px; object-fit: contain; }
-    .header-scure h5 { font-size: 13.5px; font-weight: 800; margin: 0; }
-    .header-scure p { font-size: 11px; margin: 0; color: var(--sub-text); }
+    .shield-img { width: 36px; height: 36px; object-fit: contain; }
+    .header-scure h5 { font-size: 14px; font-weight: 800; margin: 0; line-height: 1.35; }
+    .header-scure p { font-size: 11.5px; margin: 0; color: var(--sub-text); line-height: 1.35; }
 
     .lindungi {
       display: flex; border: 1.2px solid var(--my-color); border-radius: 9px;
@@ -552,34 +557,29 @@
     .lindungi button h5 { font-size: 10.5px; margin: 0 0 0 3px; }
 
     .name-percent {
-      overflow: hidden; height: 38px; border: 1px solid #e2e8f0;
-      border-radius: 11px; margin-top: 12px; background: #f8fafc;
+      overflow: hidden; height: 42px; border: 1px solid #e2e8f0;
+      border-radius: 12px; margin-top: 14px; background: #f8fafc;
     }
-    .text-container { display: flex; flex-direction: column; animation: flip 16s infinite; height: 190px; }
-    .text-container span { display: block; text-align: center; line-height: 38px; height: 38px; font-size: 11.5px; font-weight: 600; }
+    .text-container { display: flex; flex-direction: column; animation: flip 16s infinite; height: 210px; }
+    .text-container span { display: block; text-align: center; line-height: 42px; height: 42px; font-size: 12px; font-weight: 600; }
 
     @keyframes flip {
       0%, 20% { transform: translateY(0); }
-      25%, 45% { transform: translateY(-38px); }
-      50%, 70% { transform: translateY(-76px); }
-      75%, 95% { transform: translateY(-114px); }
+      25%, 45% { transform: translateY(-42px); }
+      50%, 70% { transform: translateY(-84px); }
+      75%, 95% { transform: translateY(-126px); }
       100% { transform: translateY(0); }
     }
 
-    /* Kartu Keamanan bawah tetap berpasangan 2 kolom & diperpanjang ke bawah */
-    .bottom-secure { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    /* Kartu Keamanan bawah tetap berpasangan 2 kolom & diperpanjang ke bawah agar stabil */
+    .bottom-secure { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
     .bottom-secure div {
       text-align: center; width: 100%; background: #ffffff;
-      min-height: 92px; padding: 14px 10px; border-radius: 15px; border: 1px solid rgba(226, 232, 240, 0.9);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      min-height: 116px; padding: 16px 10px; border-radius: 16px; border: 1px solid rgba(226, 232, 240, 0.9);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
     }
-    .bottom-secure p { font-size: 12px; font-weight: 700; margin: 0; color: var(--text-main); line-height: 1.25; }
-    .bottom-secure img { width: 28px; height: 28px; object-fit: contain; }
-
-    .offcanvas {
-      z-index: 105000 !important;
-      background: #ffffff !important;
-      color: var(--text-main) !important;
+    .bottom-secure p { font-size: 12.5px; font-weight: 700; margin: 0; color: var(--text-main); line-height: 1.35; }
+    .bottom-secure img { width: 30px; height: 30px; object-fit: contain; }
       width: 100% !important;
       max-width: 100% !important;
       left: 0 !important;
