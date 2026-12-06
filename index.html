@@ -37,7 +37,7 @@
       --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
       --card-shadow-hover: 0 6px 16px rgba(37, 99, 235, 0.14);
       --transition-smooth: all 0.25s ease;
-      --app-max-width: 480px;
+      --app-max-width: 100%;
     }
 
     * {
@@ -54,26 +54,25 @@
 
     body {
       font-family: 'Lexend Deca', sans-serif;
-      background: #e2e8f0;
+      background: var(--active-banner-bg);
       color: var(--text-main);
       user-select: none;
       -webkit-user-select: none;
       -webkit-font-smoothing: antialiased;
       padding: 0;
-      margin: 0 auto;
+      margin: 0;
       min-height: 100dvh;
     }
 
     .app-view {
       width: 100%;
-      max-width: var(--app-max-width);
-      margin: 0 auto;
+      max-width: 100%;
+      margin: 0;
       background: var(--active-banner-bg);
       min-height: 100dvh;
       padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
       overflow-x: hidden;
       position: relative;
-      box-shadow: 0 0 30px rgba(15, 23, 42, 0.12);
     }
 
     a { text-decoration: none; color: inherit; }
@@ -177,14 +176,14 @@
       box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
     }
 
-    /* ================= HEADER PAS DI LAYAR HP ================= */
+    /* ================= HEADER FULL WIDTH ================= */
     .fixed-header {
       position: fixed;
       top: 0;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 0;
+      right: 0;
       width: 100%;
-      max-width: var(--app-max-width);
+      max-width: 100%;
       background: var(--my-color);
       z-index: 10000;
       padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 12px 14px;
@@ -217,7 +216,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 135px;
+      max-width: 165px;
     }
 
     .membership-badge {
@@ -560,12 +559,14 @@
       z-index: 105000 !important;
       background: #ffffff !important;
       color: var(--text-main) !important;
-      max-width: var(--app-max-width) !important;
-      left: 50% !important;
-      transform: translateX(-50%) !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      left: 0 !important;
+      right: 0 !important;
+      transform: none !important;
     }
     .offcanvas.offcanvas-bottom:not(.show) {
-      transform: translate(-50%, 100%) !important;
+      transform: translateY(100%) !important;
     }
     .offcanvas-bottom {
       border-top-left-radius: 32px; border-top-right-radius: 32px;
@@ -590,23 +591,27 @@
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
-    /* ================= HALAMAN KATALOG PRODUK ================= */
+    /* ================= HALAMAN KATALOG PRODUK FULL WIDTH ================= */
     #viewProductCatalog {
       background-color: var(--bg-base);
       min-height: 100dvh;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
       padding-bottom: calc(95px + env(safe-area-inset-bottom, 0px));
       font-family: 'Poppins', sans-serif;
     }
 
     .catalog-container {
       width: 100%;
-      max-width: var(--app-max-width);
-      margin: 0 auto;
+      max-width: 100%;
+      margin: 0;
     }
 
     .hero-banner {
       background: var(--primary-grad);
       height: 112px;
+      width: 100%;
       border-radius: 0 0 24px 24px;
       padding: 1rem 1.15rem;
       color: #ffffff;
@@ -619,6 +624,7 @@
       padding: 14px;
       border: 1px solid var(--border-color);
       color: var(--text-main);
+      width: 100%;
     }
 
     .overlap-card {
@@ -719,8 +725,19 @@
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
     }
 
-    .d-grid-1 { display: grid; grid-template-columns: 1fr; gap: 0.7rem; }
-    .d-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+    .d-grid-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.7rem;
+      width: 100%;
+    }
+
+    .d-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      width: 100%;
+    }
 
     .product-card {
       background: var(--card-bg);
@@ -735,6 +752,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 92px;
+      width: 100%;
     }
 
     .product-card::before {
@@ -846,14 +865,14 @@
     }
     .drag-line { width: 40px; height: 4px; background-color: #cbd5e1; border-radius: 99px; margin: 0 auto 14px auto; }
 
-    /* ================= MENU BAWAH 5 MENU ================= */
+    /* ================= MENU BAWAH 5 MENU FULL WIDTH ================= */
     .bottom-nav-5 {
       position: fixed;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 0;
+      right: 0;
       width: 100%;
-      max-width: var(--app-max-width);
+      max-width: 100%;
       z-index: 10050;
       background: #ffffff;
       border-top: 1px solid #e2e8f0;
@@ -893,8 +912,9 @@
 
     .tab-page-wrapper {
       padding: 16px 14px 30px 14px;
-      max-width: var(--app-max-width);
-      margin: 0 auto;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
     }
 
     .stat-card-white {
@@ -1611,7 +1631,6 @@
       if (!judul && kode) judul = String(kode).trim();
       if (!judul) judul = "Produk";
 
-      // Jika nama hanya berupa angka nominal (misal: "5000" atau "5.000"), gabungkan dengan provider/kategori agar jelas seperti "Telkomsel 5.000"
       var hanyaAngka = judul.replace(/[.,\s]/g, "");
       if (/^\d+$/.test(hanyaAngka)) {
         var nomFormatted = parseInt(hanyaAngka, 10).toLocaleString("id-ID");
@@ -1637,13 +1656,16 @@
       var rawHarga = String(raw.harga === undefined || raw.harga === null ? (raw.price || raw.harga_jual || 0) : raw.harga).replace(/[^0-9]/g, "");
       var hargaNum = rawHarga ? parseInt(rawHarga, 10) : 0;
 
+      var ket = String(raw.keterangan || raw.desc || raw.description || "").trim();
+      if (!ket) ket = "Proses otomatis 24 jam";
+
       return {
         kode_produk: kode,
         kategori: kategori,
         provider: provider,
         produk: nama,
         harga: hargaNum,
-        keterangan: String(raw.keterangan || raw.desc || raw.description || "").trim()
+        keterangan: ket
       };
     }
 
@@ -2182,7 +2204,7 @@
       items.forEach(function(p) {
         var encoded = encodeURIComponent(JSON.stringify(p));
         var judulProduk = escapeHtml(p.produk);
-        var descProduk = p.keterangan ? ('<div class="product-subtitle-desc">' + escapeHtml(p.keterangan) + '</div>') : '';
+        var descProduk = '<div class="product-subtitle-desc">' + escapeHtml(p.keterangan || "Proses otomatis 24 jam") + '</div>';
 
         html +=
           '<div class="product-card animate__animated animate__fadeIn" onclick="bukaCheckoutSheet(\'' + encoded + '\')" data-bs-toggle="offcanvas" data-bs-target="#detailCanv">' +
