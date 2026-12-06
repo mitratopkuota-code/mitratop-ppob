@@ -45,7 +45,7 @@
       --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
       --card-shadow-hover: 0 6px 16px rgba(37, 99, 235, 0.14);
       --transition-smooth: all 0.25s ease;
-      --app-max-width: 480px;
+      --app-max-width: 100%;
     }
 
     * {
@@ -60,7 +60,7 @@
 
     body {
       font-family: 'Lexend Deca', sans-serif;
-      background: #e2e8f0;
+      background: #dbeafe;
       color: var(--text-main);
       user-select: none;
       -webkit-user-select: none;
@@ -80,7 +80,6 @@
       min-height: 100dvh;
       overflow-x: clip;
       position: relative;
-      box-shadow: 0 0 30px rgba(15, 23, 42, 0.12);
     }
 
     a { text-decoration: none; color: inherit; }
@@ -393,6 +392,9 @@
       font-weight: 800;
       color: var(--text-main);
       margin: 0 0 8px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .kobodeveloper-list2 {
@@ -450,12 +452,13 @@
       border-radius: 12px;
       border: 1px solid rgba(226, 232, 240, 0.9);
       overflow: hidden;
+      min-width: 0;
     }
 
-    .ticker-wrap { overflow: hidden; width: 100%; white-space: nowrap; }
+    .ticker-wrap { overflow: hidden; flex: 1; min-width: 0; white-space: nowrap; }
     .ticker-text {
       display: inline-block;
-      padding-left: 100%;
+      padding-left: 12px;
       animation: tickerSlide 22s linear infinite;
       font-size: 10.5px;
       font-weight: 700;
@@ -530,7 +533,6 @@
     .bottom-secure p { font-size: 9.5px; font-weight: 600; margin-top: 2px; color: var(--sub-text); }
     .bottom-secure img { width: 20px; height: 20px; object-fit: contain; }
 
-    /* Perbaikan Offcanvas agar tidak nyangkut di sisi kiri */
     .offcanvas {
       z-index: 105000 !important;
       background: #ffffff !important;
@@ -870,7 +872,7 @@
   <div id="auto-dimmer-overlay"></div>
 
   <!-- ================= 0. GERBANG DAFTAR & LOGIN ================= -->
-  <div id="authGateScreen">
+  <div id="authGateScreen" class="d-none">
     <div class="auth-card animate__animated animate__fadeInUp">
       <div class="auth-logo-wrap">
         <img src="https://neropict.wordpress.com/wp-content/uploads/2025/03/6953251.png" alt="Logo" style="width:38px;height:38px;object-fit:contain;">
@@ -921,9 +923,9 @@
   <div id="pageHome" class="app-view">
     <div class="fixed-header d-flex align-items-center justify-content-between">
       <div class="branding">
-        <h5>Hai, <span id="homeUserName">Member</span>
+        <h5>Hai, <span id="homeUserName">Abubakar</span>
           <div class="membership-badge" onclick="tampilPanduanLevel()">
-            <i class="fa-solid fa-crown"></i> <span id="user_level">AGEN</span>
+            <i class="fa-solid fa-crown"></i> <span id="user_level">AKTIF</span>
           </div>
         </h5>
       </div>
@@ -938,7 +940,7 @@
     </div>
 
     <div class="header-kobodeveloper-x1">
-      <div class="container pt-1">
+      <div class="container-fluid px-3 pt-1">
         <div class="kobodeveloper-box-topup" style="margin-top: 0;">
           <div class="saldo-poin-grid">
             <div onclick="bukaModalDeposit('QRIS')" class="kobodeveloper-sal">
@@ -999,7 +1001,7 @@
       </div>
     </div>
 
-    <div class="container">
+    <div class="container-fluid px-3">
       <div class="section-shell">
         <div class="section-shell-inner">
           <div class="kobodeveloper-grid3">
@@ -1014,7 +1016,7 @@
     </div>
 
     <div class="large-banner-shell">
-      <div class="container large-banner-content">
+      <div class="container-fluid px-3 large-banner-content">
         <div class="referral-banner-stage">
           <img src="https://i.ibb.co.com/rK84ZpMM/1796118982412.jpg" alt="Banner 1" class="referral-banner-slide active">
           <img src="https://i.ibb.co.com/XHJS6X5/1796119079923.jpg" alt="Banner 2" class="referral-banner-slide">
@@ -1024,8 +1026,8 @@
     </div>
 
     <div class="large-banner-shell">
-      <div class="container large-banner-content">
-        <p class="kobodeveloper-capt">Isi Ulang & Pembayaran</p>
+      <div class="container-fluid px-3 large-banner-content">
+        <p class="kobodeveloper-capt">Isi Ulang &amp; Pembayaran</p>
         <div class="kobodeveloper-list2">
           <button type="button" class="button2" onclick="openServiceView({ mode: 'pulsa', title: 'PULSA', keyword: 'pulsa', icon: 'https://images.bukaolshop.com/hosting/91460/522d4840ae76458342.png' })">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/522d4840ae76458342.png" alt="Pulsa"></div>
@@ -1042,9 +1044,9 @@
             <p>Token PLN</p>
           </button>
 
-          <button type="button" class="button2" onclick="openServiceView({ mode: 'umum', title: 'Paket Telp & SMS', keyword: 'sms', icon: 'https://images.bukaolshop.com/hosting/91460/dcedd8191c61585825.png' })">
-            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/dcedd8191c61585825.png" alt="Telp & SMS"></div>
-            <p>Telp & SMS</p>
+          <button type="button" class="button2" onclick="openServiceView({ mode: 'umum', title: 'Paket Telp &amp; SMS', keyword: 'sms', icon: 'https://images.bukaolshop.com/hosting/91460/dcedd8191c61585825.png' })">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/dcedd8191c61585825.png" alt="Telp &amp; SMS"></div>
+            <p>Telp &amp; SMS</p>
           </button>
 
           <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvase-mony">
@@ -1090,11 +1092,11 @@
       </div>
     </div>
 
-    <div class="container">
+    <div class="container-fluid px-3">
       <div class="section-shell">
         <div class="section-shell-inner">
           <div class="kobodeveloper-bantuan">
-            <i class="fas fa-bullhorn" style="font-size: 12.5px; margin-right: 7px; color: var(--my-color);"></i>
+            <i class="fas fa-bullhorn flex-shrink-0" style="font-size: 12.5px; margin-right: 7px; color: var(--my-color);"></i>
             <div class="ticker-wrap">
               <div class="ticker-text">Deposit tanpa biaya admin. Harga terbaik. Transaksi detikan.</div>
             </div>
@@ -1104,7 +1106,7 @@
     </div>
 
     <div class="bottom-banner-cover">
-      <div class="container bottom-banner-content">
+      <div class="container-fluid px-3 bottom-banner-content">
         <div class="bottom-layer-shell">
           <div class="secure">
             <div class="header-scure">
@@ -1291,7 +1293,7 @@
   <div id="pageNotifikasi" class="app-view d-none">
     <div class="tab-page-wrapper">
       <div class="d-flex align-items-center justify-content-between mb-3">
-        <h5 class="fw-bold m-0" style="font-size:16px;">Notifikasi & Info</h5>
+        <h5 class="fw-bold m-0" style="font-size:16px;">Notifikasi &amp; Info</h5>
         <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" style="font-size:11px;" onclick="bersihkanNotifikasi()">Bersihkan</button>
       </div>
       <div id="notifikasiListContainer"></div>
@@ -1308,9 +1310,9 @@
             <i class="fa-solid fa-user-shield"></i>
           </div>
           <div>
-            <h6 class="fw-bold mb-0" id="akunNamaDisplay">Member</h6>
+            <h6 class="fw-bold mb-0" id="akunNamaDisplay">Abubakar</h6>
             <p style="font-size:12px;color:#64748b;" id="akunPhoneDisplay">-</p>
-            <span class="badge bg-primary mt-1" id="akunLevelDisplay">AGEN</span>
+            <span class="badge bg-primary mt-1" id="akunLevelDisplay">AKTIF</span>
           </div>
         </div>
         <div class="d-flex justify-content-between py-2 border-top" style="font-size:12.5px;">
@@ -1547,7 +1549,7 @@
 
     var appState = {
       lightMode: "bright",
-      member: null,
+      member: { nama: "Abubakar", level: "AKTIF", saldo: 0, poin: 0, phone: "" },
       allProducts: [],
       catalogErrorMsg: "",
       serviceConfig: { mode: "pulsa", title: "PULSA", keyword: "pulsa", icon: OPERATOR_LOGOS.DEFAULT },
@@ -1678,14 +1680,14 @@
       appState.member = member;
       localStorage.setItem("mtq_active_member", JSON.stringify(member));
 
-      $("#homeUserName").text(member.nama || "Member");
-      $("#user_level").text(member.level || "AGEN");
+      $("#homeUserName").text(member.nama || "Abubakar");
+      $("#user_level").text(member.level || "AKTIF");
       $("#kobodeveloper_saldo").text(formatRupiah(member.saldo || 0));
       $("#kobodeveloper_poin").text(formatRupiah(member.poin || 0));
 
-      $("#akunNamaDisplay").text(member.nama || "Member");
+      $("#akunNamaDisplay").text(member.nama || "Abubakar");
       $("#akunPhoneDisplay").text(member.phone || "-");
-      $("#akunLevelDisplay").text(member.level || "AGEN");
+      $("#akunLevelDisplay").text(member.level || "AKTIF");
       $("#akunSaldoDisplay").text(formatRupiah(member.saldo || 0));
       $("#rekapSaldoAktif").text(formatRupiah(member.saldo || 0));
 
@@ -1750,7 +1752,6 @@
 
     function logoutMember() {
       localStorage.removeItem("mtq_active_member");
-      appState.member = null;
       $("#authGateScreen").removeClass("d-none");
     }
 
@@ -2258,6 +2259,7 @@
 
     function eksekusiBeliProduk(kodeProduk, namaProduk, tujuan, harga) {
       if (!appState.member || !appState.member.phone) {
+        $("#authGateScreen").removeClass("d-none");
         return Swal.fire("Info", "Silakan login terlebih dahulu.", "info");
       }
       if (appState.serviceConfig.mode === "tagihan" && !appState.billCheckedData) {
@@ -2567,7 +2569,7 @@
 
     function tampilPanduanLevel() {
       Swal.fire({
-        title: "<strong>Info Paket & Level Agen</strong>",
+        title: "<strong>Info Paket &amp; Level Agen</strong>",
         icon: "info",
         html: '<div style="text-align:left;font-size:13px;line-height:1.6;">Keuntungan Level Agen memberikan harga lebih murah untuk seluruh layanan produk PPOB.</div>',
         confirmButtonText: "Mengerti",
@@ -2610,12 +2612,8 @@
         if (savedMember && savedMember.phone) {
           applyMemberSession(savedMember);
           syncMemberProfile(false);
-        } else {
-          $("#authGateScreen").removeClass("d-none");
         }
-      } catch (e) {
-        $("#authGateScreen").removeClass("d-none");
-      }
+      } catch (e) {}
     })();
   </script>
 </body>
