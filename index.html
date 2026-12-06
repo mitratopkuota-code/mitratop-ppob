@@ -1497,33 +1497,11 @@
       DEFAULT: "https://ppobqita.my.id/assets/icon/home/pulsa.png"
     };
 
-    const FALLBACK_PRODUCTS = [
-      { kode_produk: "TSEL5", kategori: "PULSA", provider: "Telkomsel", produk: "Pulsa Telkomsel 5.000", harga: 6200, keterangan: "Proses otomatis 24 jam" },
-      { kode_produk: "TSEL10", kategori: "PULSA", provider: "Telkomsel", produk: "Pulsa Telkomsel 10.000", harga: 11100, keterangan: "Proses otomatis 24 jam" },
-      { kode_produk: "TSEL20", kategori: "PULSA", provider: "Telkomsel", produk: "Pulsa Telkomsel 20.000", harga: 20900, keterangan: "Proses otomatis 24 jam" },
-      { kode_produk: "TSELD3G", kategori: "KUOTA TELKOMSEL", provider: "Telkomsel", produk: "Data Telkomsel 3GB 30 Hari", harga: 25500, keterangan: "Kuota utama 24 jam" },
-      { kode_produk: "ISAT5", kategori: "PULSA", provider: "Indosat", produk: "Pulsa Indosat 5.000", harga: 6100, keterangan: "Proses otomatis 24 jam" },
-      { kode_produk: "ISATD2G", kategori: "KUOTA INDOSAT", provider: "Indosat", produk: "Data Indosat Freedom 2GB", harga: 18500, keterangan: "Kuota utama" },
-      { kode_produk: "XL5", kategori: "PULSA", provider: "XL", produk: "Pulsa XL 5.000", harga: 6150, keterangan: "Proses otomatis 24 jam" },
-      { kode_produk: "AXIS5", kategori: "PULSA", provider: "Axis", produk: "Pulsa Axis 5.000", harga: 6050, keterangan: "Proses otomatis 24 jam" },
-      { kode_produk: "TRI5", kategori: "PULSA", provider: "Tri", produk: "Pulsa Tri 5.000", harga: 5950, keterangan: "Proses otomatis 24 jam" },
-      { kode_produk: "SF5", kategori: "PULSA", provider: "Smartfren", produk: "Pulsa Smartfren 5.000", harga: 5900, keterangan: "Proses otomatis 24 jam" },
-      { kode_produk: "PLN20", kategori: "TOKEN PLN", provider: "PLN", produk: "Token Listrik PLN 20.000", harga: 21200, keterangan: "Masukkan 11/12 digit ID Pelanggan" },
-      { kode_produk: "PLN50", kategori: "TOKEN PLN", provider: "PLN", produk: "Token Listrik PLN 50.000", harga: 51100, keterangan: "Masukkan 11/12 digit ID Pelanggan" },
-      { kode_produk: "DANA10", kategori: "E-WALLET", provider: "DANA", produk: "Top Up DANA 10.000", harga: 10800, keterangan: "Masukkan nomor HP akun DANA" },
-      { kode_produk: "GOPAY10", kategori: "E-WALLET", provider: "GOPAY", produk: "Top Up GoPay 10.000", harga: 10900, keterangan: "Masukkan nomor HP akun GoPay" },
-      { kode_produk: "ML86", kategori: "GAME", provider: "Mobile Legends", produk: "MLBB 86 Diamonds", harga: 21500, keterangan: "Isi User ID & Zone ID" },
-      { kode_produk: "ML172", kategori: "GAME", provider: "Mobile Legends", produk: "MLBB 172 Diamonds", harga: 42500, keterangan: "Isi User ID & Zone ID" },
-      { kode_produk: "FF70", kategori: "GAME", provider: "Free Fire", produk: "Free Fire 70 Diamonds", harga: 9800, keterangan: "Masukkan User ID Free Fire" },
-      { kode_produk: "BPJS", kategori: "TAGIHAN", provider: "BPJS", produk: "Bayar Tagihan BPJS Kesehatan", harga: 0, keterangan: "Wajib cek tagihan terlebih dahulu" },
-      { kode_produk: "PLNPOST", kategori: "TAGIHAN", provider: "PLN", produk: "Bayar Tagihan Listrik Pascabayar", harga: 0, keterangan: "Wajib cek tagihan terlebih dahulu" }
-    ];
-
     var appState = {
       lightMode: "bright",
       member: null,
-      allProducts: FALLBACK_PRODUCTS.slice(),
-      isServerCatalogLoaded: false,
+      allProducts: [],
+      catalogErrorMsg: "",
       serviceConfig: { mode: "pulsa", title: "PULSA", keyword: "pulsa", icon: OPERATOR_LOGOS.DEFAULT },
       activeOperator: null,
       filteredProducts: [],
@@ -1587,7 +1565,7 @@
         var script = document.createElement("script");
         var timer = setTimeout(function() {
           cleanup();
-          reject(new Error("Waktu koneksi server habis. Coba lagi."));
+          reject(new Error("Waktu koneksi server habis. Tekan tombol Segarkan di kanan atas."));
         }, 20000);
 
         function cleanup() {
@@ -1681,7 +1659,7 @@
           if (res && res.ok && res.member) {
             applyMemberSession(res.member);
             tambahNotifikasi("Login Berhasil", "Selamat datang kembali, " + res.member.nama);
-            muatKatalogServer(false);
+            muatKatalogServer(true);
           } else {
             Swal.fire("Login Gagal", (res && res.error) || "Nomor HP atau PIN salah.", "error");
           }
@@ -1710,7 +1688,7 @@
           if (res && res.ok && res.member) {
             applyMemberSession(res.member);
             tambahNotifikasi("Pendaftaran Berhasil", "Akun " + res.member.nama + " aktif.");
-            muatKatalogServer(false);
+            muatKatalogServer(true);
             Swal.fire("Berhasil", "Akun berhasil didaftarkan!", "success");
           } else {
             Swal.fire("Daftar Gagal", (res && res.error) || "Gagal mendaftar.", "error");
@@ -1770,47 +1748,49 @@
 
     /* ================= KATALOG PRODUK & PENYARINGAN KATEGORI ================= */
     function muatKatalogServer(forceRefresh) {
-      var cacheKey = "mtq_catalog_cache_v3";
+      localStorage.removeItem("mtq_catalog_cache_v2");
+      localStorage.removeItem("mtq_catalog_cache_v3");
+      var cacheKey = "mtq_catalog_cache_v4";
+
       if (!forceRefresh) {
         try {
           var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
-          if (cached && Array.isArray(cached.products) && cached.products.length > 0) {
+          if (cached && Array.isArray(cached.products) && cached.products.length > 0 && (Date.now() - Number(cached.ts || 0) < 300000)) {
             appState.allProducts = cached.products.map(normalizeProductItem).filter(Boolean);
-            appState.isServerCatalogLoaded = true;
+            appState.catalogErrorMsg = "";
             return Promise.resolve(appState.allProducts);
           }
         } catch (e) {}
       }
 
-      return callGasApi({ action: "products", refresh: forceRefresh ? "1" : "0" })
+      return callGasApi({ action: "products", refresh: forceRefresh ? "1" : "0", force: forceRefresh ? "true" : "false" })
         .then(function(res) {
+          if (res && res.ok === false) {
+            appState.catalogErrorMsg = res.error || "Server mengembalikan status gagal.";
+            return appState.allProducts;
+          }
           var rawList = extractProductArrayFromResponse(res);
           if (rawList && rawList.length > 0) {
             var normalized = rawList.map(normalizeProductItem).filter(Boolean);
-            if (normalized.length > 0) {
-              appState.allProducts = normalized;
-              appState.isServerCatalogLoaded = true;
-              try {
-                localStorage.setItem(cacheKey, JSON.stringify({ products: normalized, ts: Date.now() }));
-              } catch (e) {}
-              return normalized;
-            }
+            appState.allProducts = normalized;
+            appState.catalogErrorMsg = "";
+            try {
+              localStorage.setItem(cacheKey, JSON.stringify({ products: normalized, ts: Date.now() }));
+            } catch (e) {}
+            return normalized;
           }
-          if (!appState.allProducts || appState.allProducts.length === 0) {
-            appState.allProducts = FALLBACK_PRODUCTS.slice();
-          }
-          return appState.allProducts;
+          appState.allProducts = [];
+          appState.catalogErrorMsg = "Daftar produk dari server kosong.";
+          return [];
         })
-        .catch(function() {
-          if (!appState.allProducts || appState.allProducts.length === 0) {
-            appState.allProducts = FALLBACK_PRODUCTS.slice();
-          }
+        .catch(function(err) {
+          appState.catalogErrorMsg = (err && err.message) || "Gagal memuat katalog dari server.";
           return appState.allProducts;
         });
     }
 
     function reloadCatalogFromServer() {
-      $("#dataProduk").html('<div class="app-card text-center py-4"><i class="fa-solid fa-spinner fa-spin text-primary me-2"></i>Memperbarui produk dari OkeConnect...</div>');
+      $("#dataProduk").html('<div class="app-card text-center py-4"><i class="fa-solid fa-spinner fa-spin text-primary me-2"></i>Memperbarui produk dari server...</div>');
       muatKatalogServer(true).then(function() {
         refreshCurrentServiceProducts();
       });
@@ -1858,7 +1838,7 @@
         $("#btnScanOcr").removeClass("d-none");
         muatProdukPulsa(null);
       } else if (cfg.mode === "data") {
-        $("#subTitleTop").text("Kategori Paket Data / Kuota");
+        $("#subTitleTop").text("Kategori Kuota / Paket Data");
         $("#cardBannerSub").text("Ketik nomor HP untuk menyaring Kuota per operator atau pilih di bawah");
         $("#labelInput1").text("Nomor HP Tujuan");
         $("#nomoId").attr("type", "tel").attr("placeholder", "08xxxxxxxxxxx");
@@ -1910,10 +1890,8 @@
 
     function isPulsaProduct(p) {
       var cat = String(p.kategori || "").toUpperCase().trim();
-      var prov = String(p.provider || "").toUpperCase().trim();
       var prod = String(p.produk || "").toUpperCase().trim();
-
-      var isDataOrNonPulsa =
+      var isNonPulsa =
         cat.indexOf("KUOTA") !== -1 ||
         cat.indexOf("DATA") !== -1 ||
         cat.indexOf("PAKET") !== -1 ||
@@ -1928,11 +1906,10 @@
         cat.indexOf("ETOLL") !== -1 ||
         prod.indexOf("GB") !== -1 ||
         prod.indexOf("KUOTA") !== -1 ||
-        prod.indexOf("DATA") !== -1 ||
-        prod.indexOf("VOUCHER") !== -1;
+        prod.indexOf("DATA") !== -1;
 
-      if (isDataOrNonPulsa) return false;
-      return cat.indexOf("PULSA") !== -1 || prov.indexOf("PULSA") !== -1 || prod.indexOf("PULSA") !== -1;
+      if (isNonPulsa) return false;
+      return cat.indexOf("PULSA") !== -1 || prod.indexOf("PULSA") !== -1;
     }
 
     function isKuotaProduct(p) {
@@ -2062,7 +2039,15 @@
       else if (appState.urutan === "Z-A") items.sort(function(a, b) { return String(b.produk).localeCompare(String(a.produk)); });
 
       if (!items.length) {
-        $("#dataProduk").html('<div class="app-card text-center py-4"><p style="font-size:12.5px;color:#64748b;font-weight:600;">Produk belum tersedia pada kategori ini. Tekan tombol Segarkan di kanan atas untuk memuat ulang dari server.</p></div>');
+        var infoMsg = appState.catalogErrorMsg
+          ? ('<div class="text-danger mb-2" style="font-size:11.5px;">' + appState.catalogErrorMsg + '</div>')
+          : '<div class="text-muted mb-2" style="font-size:12px;">Belum ada produk di kategori ini.</div>';
+        $("#dataProduk").html(
+          '<div class="app-card text-center py-4">' +
+            infoMsg +
+            '<button type="button" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold" onclick="reloadCatalogFromServer()"><i class="fa-solid fa-rotate me-1"></i>Muat Ulang dari Server</button>' +
+          '</div>'
+        );
         return;
       }
 
@@ -2564,7 +2549,7 @@
         }, 4000);
       }
 
-      muatKatalogServer(false);
+      muatKatalogServer(true);
 
       try {
         var savedMember = JSON.parse(localStorage.getItem("mtq_active_member") || "null");
