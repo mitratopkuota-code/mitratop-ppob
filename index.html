@@ -67,7 +67,7 @@
       background: var(--active-banner-bg);
       color: var(--text-main);
       -webkit-font-smoothing: antialiased;
-      padding: 0 0 98px 0;
+      padding: 0 0 112px 0;
       margin: 0;
       width: 100%;
       max-width: 100%;
@@ -208,7 +208,7 @@
       width: 100%;
       background: var(--my-color);
       z-index: 10000;
-      padding: calc(13px + env(safe-area-inset-top, 0px)) 16px 15px 16px;
+      padding: calc(15px + env(safe-area-inset-top, 0px)) 16px 17px 16px;
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
       border-bottom-left-radius: 34px;
       border-bottom-right-radius: 34px;
@@ -216,10 +216,13 @@
 
     .branding h5 {
       margin: 4px 6px;
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 24px !important;
+      font-weight: 900 !important;
       color: #ffffff;
-      line-height: 1.45;
+      line-height: 1.85 !important;
+      padding-top: 4px;
+      padding-bottom: 4px;
+      letter-spacing: -0.01em;
     }
 
     .membership-badge {
@@ -227,39 +230,40 @@
       align-items: center;
       background: rgba(255, 255, 255, 0.25);
       color: #ffffff;
-      padding: 4px 13px;
+      padding: 8px 16px;
       border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-left: 6px;
+      font-size: 15px !important;
+      font-weight: 800 !important;
+      margin-left: 8px;
       cursor: pointer;
       border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .membership-badge i.fa-crown {
       color: #fef08a;
-      margin-right: 5px;
+      margin-right: 6px;
+      font-size: 16px;
     }
 
     .btn-light-toggle {
       background: rgba(255, 255, 255, 0.25);
       border: 1px solid rgba(255, 255, 255, 0.4);
       color: #ffffff;
-      width: 38px;
-      height: 38px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 26px !important;
     }
 
     /* Header Saldo & Poin tetap berpasangan kiri-kanan dan memanjang ke bawah */
     .header-kobodeveloper-x1 {
       background: var(--my-color);
-      padding-top: calc(102px + env(safe-area-inset-top, 0px));
-      padding-bottom: 36px;
+      padding-top: calc(116px + env(safe-area-inset-top, 0px));
+      padding-bottom: 44px;
       position: relative;
       z-index: 1;
       border-bottom-left-radius: 34px;
@@ -270,9 +274,9 @@
 
     .kobodeveloper-box-topup {
       background: var(--box-topup-bg);
-      border-radius: 20px;
-      margin-top: 16px;
-      padding: 14px;
+      border-radius: 22px;
+      margin-top: 18px;
+      padding: 16px;
       border: 1px solid rgba(255, 255, 255, 0.75);
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
     }
@@ -281,13 +285,13 @@
     .saldo-poin-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 13px;
     }
 
     .kobodeveloper-sal {
       background: #ffffff;
-      min-height: 132px;
-      padding: 18px 15px;
+      min-height: 162px;
+      padding: 20px 15px;
       border-radius: 18px;
       display: flex;
       flex-direction: column;
@@ -296,24 +300,26 @@
       cursor: pointer;
     }
 
-    .iconsal img { width: 28px; height: 28px; }
-    .textsal h5 { font-size: 13px; font-weight: 700; color: var(--sub-text); margin: 0 0 0 8px; line-height: 1.4; }
+    .iconsal img { width: 54px !important; height: 54px !important; object-fit: contain; }
+    .textsal h5 { font-size: 16.5px !important; font-weight: 800 !important; color: var(--sub-text); margin: 0 0 0 8px; line-height: 1.85 !important; }
 
     .btn-info-poin {
       background: transparent;
       border: none;
       color: var(--sub-text);
-      font-size: 17px;
+      font-size: 30px !important;
       padding: 0;
       cursor: pointer;
     }
 
     #kobodeveloper_saldo, #kobodeveloper_poin {
-      font-size: 17px;
+      font-size: 23px !important;
       color: var(--card-text);
-      margin-top: 16px;
-      font-weight: 800;
-      line-height: 1.4;
+      margin-top: 24px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      font-weight: 900 !important;
+      line-height: 1.85 !important;
       word-break: break-word;
     }
 
@@ -321,38 +327,38 @@
     .kobodeveloper-grid4 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 11px;
+      gap: 12px;
     }
 
     .button {
       border: 1px solid rgba(226, 232, 240, 0.95);
       background: var(--card-bg);
       border-radius: 18px;
-      min-height: 102px;
-      padding: 16px 8px;
+      min-height: 128px;
+      padding: 18px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       width: 100%;
       cursor: pointer;
     }
 
-    .button p { font-size: 13px; margin: 0; color: var(--card-text); font-weight: 700; text-align: center; line-height: 1.4; }
-    .button img { width: 28px; height: 28px; object-fit: contain; }
+    .button p { font-size: 17px !important; margin: 0; color: var(--card-text); font-weight: 800 !important; text-align: center; line-height: 1.85 !important; padding-top: 3px; padding-bottom: 3px; }
+    .button img { width: 54px !important; height: 54px !important; object-fit: contain; }
 
     .wa-icon-wrapper { position: relative; display: inline-flex; align-items: center; }
-    .wa-icon-wrapper svg { width: 28px; height: 28px; }
+    .wa-icon-wrapper svg { width: 54px !important; height: 54px !important; }
     .status-on-dot {
-      position: absolute; top: -2px; right: -2px; width: 9px; height: 9px;
-      background-color: #22c55e; border-radius: 50%; border: 1.5px solid #ffffff;
+      position: absolute; top: -2px; right: -2px; width: 14px; height: 14px;
+      background-color: #22c55e; border-radius: 50%; border: 2px solid #ffffff;
     }
 
     .section-shell {
       width: 100%;
-      margin-top: 22px;
-      padding: 18px;
+      margin-top: 24px;
+      padding: 20px;
       background: var(--active-banner-bg);
       border-radius: 28px;
       border: 1px solid rgba(255, 255, 255, 0.78);
@@ -370,7 +376,7 @@
     .kobodeveloper-grid3 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 13px;
+      gap: 14px;
       padding: 16px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -386,20 +392,20 @@
       background: #f8fafc;
       border-radius: 16px;
       width: 100%;
-      min-height: 82px;
-      padding: 18px 12px;
+      min-height: 98px;
+      padding: 20px 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .agen-plain-btn p { font-size: 14px; color: var(--text-main); font-weight: 700; line-height: 1.4; text-align: center; }
+    .agen-plain-btn p { font-size: 18px !important; color: var(--text-main); font-weight: 800 !important; line-height: 1.85 !important; text-align: center; padding-top: 4px; padding-bottom: 4px; }
 
     /* Banner dikembalikan ke tampilan seirama semula dengan lapisan yang memanjang ke bawah */
     .large-banner-shell {
       width: 100%;
-      margin-top: 22px;
+      margin-top: 24px;
       background: var(--active-banner-bg);
       border-radius: 34px;
       border: 1px solid rgba(255, 255, 255, 0.78);
@@ -408,14 +414,14 @@
     }
 
     .large-banner-content {
-      padding: 24px 16px 28px 16px;
+      padding: 26px 16px 32px 16px;
     }
 
     .referral-banner-stage {
       width: 100%;
-      padding: 8px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      padding: 0;
+      background: transparent !important;
+      border: none !important;
       border-radius: 24px;
       overflow: hidden;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
@@ -425,50 +431,53 @@
       display: none;
       width: 100%;
       height: auto;
-      max-height: 210px;
+      max-height: 220px;
       object-fit: cover;
+      background: transparent !important;
       border-radius: 18px;
     }
     .referral-banner-slide.active { display: block; }
 
     /* Menu Isi Ulang & Pembayaran diperbesar & diperpanjang agar seirama & lebar stabil */
     .kobodeveloper-capt {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 23px !important;
+      font-weight: 900 !important;
       color: var(--text-main);
-      margin: 0 0 18px 4px;
-      line-height: 1.4;
+      margin: 0 0 22px 4px;
+      line-height: 1.85 !important;
+      padding-top: 4px;
+      padding-bottom: 4px;
     }
 
     .kobodeveloper-list2 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       justify-items: center;
-      gap: 22px 10px;
+      gap: 24px 10px;
       padding: 8px 2px;
     }
 
     .button2 {
-      border: 1px solid rgba(226, 232, 240, 0.92);
-      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      background: rgba(255, 255, 255, 0.82);
       border-radius: 24px;
       width: 100%;
-      min-height: 158px;
+      min-height: 212px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 16px 6px;
+      padding: 18px 6px;
       transition: var(--transition-smooth);
     }
 
     .menu-icon-box {
-      width: 80px;
-      height: 80px;
+      width: 112px !important;
+      height: 112px !important;
       background: #ffffff;
       border: 1px solid rgba(226, 232, 240, 0.95);
-      border-radius: 22px;
+      border-radius: 26px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -477,24 +486,26 @@
     }
 
     .button2:hover .menu-icon-box { transform: translateY(-2px); border-color: var(--my-color); }
-    .button2 img { width: 48px; height: 48px; object-fit: contain; }
+    .button2 img { width: 82px !important; height: 82px !important; object-fit: contain; }
     .button2 p {
-      font-size: 13.5px;
-      margin-top: 12px;
+      font-size: 17px !important;
+      margin-top: 14px;
+      padding-top: 4px;
+      padding-bottom: 4px;
       color: var(--text-main);
-      font-weight: 700;
+      font-weight: 800 !important;
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.85 !important;
       max-width: 100%;
     }
 
     .kobodeveloper-bantuan {
       display: flex;
       align-items: center;
-      min-height: 62px;
+      min-height: 74px;
       background: #ffffff;
       color: var(--bantuan-text);
-      padding: 16px 18px;
+      padding: 18px 18px;
       border-radius: 18px;
       border: 1px solid rgba(226, 232, 240, 0.9);
       overflow: hidden;
@@ -505,84 +516,84 @@
     .ticker-text {
       display: inline-block;
       padding-left: 12px;
+      padding-top: 4px;
+      padding-bottom: 4px;
       animation: tickerSlide 22s linear infinite;
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.45;
+      font-size: 17.5px !important;
+      font-weight: 800 !important;
+      line-height: 1.85 !important;
     }
 
-    .membership-badge {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      padding: 3px 12px;
-      border-radius: 20px;
-      font-size: 10.5px;
-      font-weight: 700;
-      margin-left: 6px;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+    @keyframes tickerSlide {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
     }
 
-    .membership-badge i.fa-crown {
-      color: #fef08a;
-      margin-right: 4px;
-    }
-
-    .btn-light-toggle {
-      background: rgba(255, 255, 255, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      color: #ffffff;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 13.5px;
-    }
-
-    /* Header Saldo & Poin tetap berpasangan kiri-kanan dan memanjang ke bawah */
-    .header-kobodeveloper-x1 {
-      background: var(--my-color);
-      padding-top: calc(96px + env(safe-area-inset-top, 0px));
-      padding-bottom: 32px;
+    .bottom-banner-cover {
       position: relative;
-      z-index: 1;
-      border-bottom-left-radius: 34px;
-      border-bottom-right-radius: 34px;
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.14);
       width: 100%;
+      margin-top: 24px;
+      background: var(--active-banner-bg);
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.72);
     }
 
-    .kobodeveloper-box-topup {
-      background: var(--box-topup-bg);
-      border-radius: 18px;
-      margin-top: 14px;
-      padding: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+    .bottom-banner-content { position: relative; z-index: 2; padding: 22px 14px 36px 14px; }
+    .bottom-layer-shell {
+      background: var(--active-banner-chip);
+      border-radius: 22px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
-    /* Pasangan Saldo & Poin tetap 2 kolom sejajar & diperpanjang ke bawah agar stabil */
-    .saldo-poin-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .kobodeveloper-sal {
+    .secure {
+      padding: 22px 16px;
+      border-radius: 20px;
       background: #ffffff;
-      min-height: 118px;
-      padding: 16px 14px;
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       border: 1px solid rgba(226, 232, 240, 0.9);
-      cursor: pointer;
+    }
+
+    .header-scure { display: flex; align-items: center; gap: 12px; }
+    .shield-img { width: 64px !important; height: 64px !important; object-fit: contain; }
+    .header-scure h5 { font-size: 20px !important; font-weight: 900 !important; margin: 0; line-height: 1.85 !important; }
+    .header-scure p { font-size: 16px !important; margin: 0; color: var(--sub-text); line-height: 1.85 !important; font-weight: 600; }
+
+    .lindungi {
+      display: flex; border: 1.2px solid var(--my-color); border-radius: 10px;
+      align-items: center; overflow: hidden; background: #f8fafc;
+    }
+    .lindungi button {
+      background: var(--my-color); padding: 10px 14px; color: white; border: none; display: flex; align-items: center;
+    }
+    .lindungi button img { width: 24px !important; height: 24px !important; object-fit: contain; }
+    .lindungi button h5 { font-size: 18px !important; margin: 0 0 0 6px; }
+
+    .name-percent {
+      overflow: hidden; height: 58px; border: 1px solid #e2e8f0;
+      border-radius: 14px; margin-top: 18px; background: #f8fafc;
+    }
+    .text-container { display: flex; flex-direction: column; animation: flip 16s infinite; height: 290px; }
+    .text-container span { display: block; text-align: center; line-height: 58px; height: 58px; font-size: 17px !important; font-weight: 800 !important; }
+
+    @keyframes flip {
+      0%, 20% { transform: translateY(0); }
+      25%, 45% { transform: translateY(-58px); }
+      50%, 70% { transform: translateY(-116px); }
+      75%, 95% { transform: translateY(-174px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Kartu Keamanan bawah tetap berpasangan 2 kolom & diperpanjang ke bawah agar stabil */
+    .bottom-secure { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .bottom-secure div {
+      text-align: center; width: 100%; background: #ffffff;
+      min-height: 158px; padding: 20px 10px; border-radius: 18px; border: 1px solid rgba(226, 232, 240, 0.9);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    }
+    .bottom-secure p { font-size: 17px !important; font-weight: 800 !important; margin: 0; color: var(--text-main); line-height: 1.85 !important; padding-top: 3px; padding-bottom: 3px; }
+    .bottom-secure img { width: 62px !important; height: 62px !important; object-fit: contain; }
     }
 
     .iconsal img { width: 24px; height: 24px; }
@@ -910,7 +921,7 @@
     #viewProductCatalog {
       background-color: var(--bg-base);
       min-height: auto;
-      padding-bottom: 108px;
+      padding-bottom: 120px;
       font-family: 'Poppins', sans-serif;
     }
 
@@ -922,9 +933,9 @@
 
     .hero-banner {
       background: var(--primary-grad);
-      height: 124px;
+      height: 132px;
       border-radius: 0 0 24px 24px;
-      padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1.15rem 1.1rem 1.15rem;
+      padding: calc(1.15rem + env(safe-area-inset-top, 0px)) 1.15rem 1.15rem 1.15rem;
       color: #ffffff;
     }
 
@@ -932,76 +943,77 @@
       background-color: var(--card-bg);
       border-radius: 18px;
       box-shadow: var(--card-shadow);
-      padding: 18px 16px;
+      padding: 20px 16px;
       border: 1px solid var(--border-color);
       color: var(--text-main);
     }
 
     .overlap-card {
-      margin-top: -50px;
+      margin-top: -52px;
       position: relative;
       z-index: 10;
     }
 
     .flat-input-wrapper {
       background-color: var(--soft-inset);
-      border-radius: 14px;
-      border: 1.5px solid var(--border-color);
-      padding: 13px 16px;
+      border-radius: 15px;
+      border: 2px solid #cbd5e1;
+      padding: 15px 16px;
       display: flex;
       align-items: center;
       width: 100%;
       transition: border-color 0.2s;
     }
-    .flat-input-wrapper:focus-within { border-color: var(--primary); }
+    .flat-input-wrapper:focus-within { border-color: var(--primary); background: #ffffff; }
 
     .flat-input {
       background: transparent;
       border: none;
       outline: none;
       width: 100%;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 21px !important;
+      font-weight: 900 !important;
       color: var(--text-main);
-      line-height: 1.4;
+      line-height: 1.45;
     }
-    .flat-input::placeholder { font-weight: 500; color: var(--text-muted); font-size: 14px; }
+    .flat-input::placeholder { font-weight: 700; color: var(--text-muted); font-size: 18px !important; }
 
     .flat-btn-icon {
       background-color: var(--soft-inset);
-      border-radius: 14px;
-      border: 1.5px solid var(--border-color);
+      border-radius: 15px;
+      border: 2px solid #cbd5e1;
       color: var(--primary);
-      width: 48px;
-      height: 48px;
+      width: 54px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      font-size: 16px;
+      font-size: 19px;
       transition: 0.2s;
     }
     .flat-btn-icon:active { transform: scale(0.95); background: var(--border-color); }
 
     .btn-hero-glass {
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       color: #ffffff;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      font-size: 16px;
     }
 
     .flat-img-wrapper {
       background-color: var(--soft-inset);
       border-radius: 14px;
       border: 1px solid var(--border-color);
-      padding: 7px;
+      padding: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1025,8 +1037,8 @@
       border: 1px solid var(--border-color);
       color: var(--text-main);
       font-weight: 700;
-      font-size: 12.5px;
-      padding: 8px 15px;
+      font-size: 13.5px;
+      padding: 9px 16px;
       white-space: nowrap;
       flex-shrink: 0;
       transition: 0.2s;
@@ -1038,19 +1050,19 @@
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
     }
 
-    .d-grid-1 { display: grid; grid-template-columns: 1fr; gap: 0.95rem; }
-    .d-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+    .d-grid-1 { display: grid; grid-template-columns: 1fr; gap: 1.05rem; }
+    .d-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 
     .product-card {
       background: var(--card-bg);
-      border-radius: 16px;
-      min-height: 112px;
-      padding: 16px 14px;
+      border-radius: 18px;
+      min-height: 132px;
+      padding: 18px 15px;
       box-shadow: var(--card-shadow);
       transition: 0.2s;
       position: relative;
       overflow: hidden;
-      border: 1px solid var(--border-color);
+      border: 1.5px solid #cbd5e1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1081,33 +1093,35 @@
 
     .product-card-top {
       display: flex;
-      gap: 10px;
+      gap: 11px;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       position: relative;
       z-index: 1;
     }
 
     .product-img {
-      width: 36px;
-      height: 36px;
+      width: 58px !important;
+      height: 58px !important;
       object-fit: contain;
       border-radius: 50%;
       background: var(--soft-inset);
-      padding: 4px;
+      padding: 5px;
       flex-shrink: 0;
     }
 
     .product-title {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 18.5px !important;
+      font-weight: 900 !important;
       color: var(--text-main);
-      line-height: 1.4;
+      line-height: 1.85 !important;
+      padding-top: 3px;
+      padding-bottom: 3px;
       flex: 1;
     }
 
     .product-price-section {
-      margin-top: 6px;
+      margin-top: 8px;
       position: relative;
       z-index: 1;
       display: flex;
@@ -1117,16 +1131,63 @@
     }
 
     .price-real {
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 20px !important;
+      font-weight: 900 !important;
       color: var(--primary);
-      line-height: 1.35;
+      line-height: 1.85 !important;
     }
 
     .prod-code-tag {
-      font-size: 11px;
+      font-size: 14.5px !important;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 800 !important;
+      line-height: 1.85 !important;
+    }
+
+    .product-price-section {
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .price-real {
+      font-size: 20px !important;
+      font-weight: 900 !important;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    .prod-code-tag {
+      font-size: 14.5px !important;
+      color: var(--text-muted);
+      font-weight: 800 !important;
+    }
+
+    .product-price-section {
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .price-real {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    .prod-code-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
     }
 
     .pill-button {
@@ -1134,8 +1195,8 @@
       border: 1px solid var(--border-color);
       color: var(--text-main);
       border-radius: 20px;
-      padding: 6px 13px;
-      font-size: 12px;
+      padding: 7px 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1155,11 +1216,11 @@
       width: 100%;
       z-index: 10050;
       background: #ffffff;
-      border-top: 1.5px solid #cbd5e1;
-      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12);
+      border-top: 2px solid #94a3b8;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.16);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 10px 4px calc(10px + env(safe-area-inset-bottom, 0px)) 4px;
+      padding: 12px 4px calc(12px + env(safe-area-inset-bottom, 0px)) 4px;
     }
 
     .bnav-item {
@@ -1169,24 +1230,26 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      min-height: 54px;
-      color: #475569;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 2px;
+      gap: 6px;
+      min-height: 74px;
+      color: #0f172a;
+      font-size: 15.5px !important;
+      font-weight: 900 !important;
+      padding: 8px 2px;
+      line-height: 1.8 !important;
       cursor: pointer;
     }
 
     .bnav-item i {
-      font-size: 19px;
+      font-size: 32px !important;
       transition: 0.2s;
     }
 
     .bnav-item.active {
-      color: var(--my-color);
-      background: rgba(37, 99, 235, 0.08);
-      border-radius: 14px;
+      color: #ffffff;
+      background: var(--my-color);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
 
     .bnav-item.active i {
