@@ -70,7 +70,6 @@
       transition: background-color 0.3s ease;
     }
 
-    /* ================= GERBANG LOGIN & DAFTAR ================= */
     #authGateScreen {
       position: fixed;
       inset: 0;
@@ -160,7 +159,6 @@
       box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
     }
 
-    /* ================= HEADER & HOME STYLING ================= */
     .fixed-header {
       position: fixed;
       top: 0;
@@ -505,7 +503,6 @@
     .bottom-secure p { font-size: 9.5px; font-weight: 600; margin-top: 2px; color: var(--sub-text); }
     .bottom-secure img { width: 20px; height: 20px; object-fit: contain; }
 
-    /* OFFCANVAS SUB KATEGORI */
     .offcanvas { z-index: 105000 !important; background: #ffffff !important; color: var(--text-main) !important; }
     .offcanvas-bottom {
       border-top-left-radius: 32px; border-top-right-radius: 32px;
@@ -530,7 +527,6 @@
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
-    /* ================= VIEW KATALOG PRODUK (MODERN FLAT UI + OVERLAP) ================= */
     #viewProductCatalog {
       background-color: var(--bg-base);
       min-height: 100vh;
@@ -577,9 +573,7 @@
       width: 100%;
       transition: border-color 0.2s;
     }
-    .flat-input-wrapper:focus-within {
-      border-color: var(--primary);
-    }
+    .flat-input-wrapper:focus-within { border-color: var(--primary); }
 
     .flat-input {
       background: transparent;
@@ -766,7 +760,6 @@
     }
     .drag-line { width: 40px; height: 4px; background-color: #cbd5e1; border-radius: 99px; margin: 0 auto 14px auto; }
 
-    /* ================= BOTTOM NAVIGATION 5 MENU ================= */
     .bottom-nav-5 {
       position: fixed;
       bottom: 0;
@@ -842,7 +835,6 @@
         <button type="button" class="auth-tab-btn" id="tabBtnRegister" onclick="switchAuthTab('register')">Daftar Baru</button>
       </div>
 
-      <!-- FORM LOGIN -->
       <form id="formLoginGate" onsubmit="submitLoginGate(event)">
         <div class="mb-2">
           <label class="form-label fw-bold mb-1" style="font-size:11.5px;">Nomor HP / WhatsApp</label>
@@ -857,7 +849,6 @@
         </button>
       </form>
 
-      <!-- FORM DAFTAR -->
       <form id="formRegisterGate" class="d-none" onsubmit="submitRegisterGate(event)">
         <div class="mb-2">
           <label class="form-label fw-bold mb-1" style="font-size:11.5px;">Nama Lengkap / Konter</label>
@@ -880,7 +871,6 @@
 
   <!-- ================= 1. HALAMAN HOME (BERANDA) ================= -->
   <div id="pageHome" class="app-view">
-    <!-- HEADER NAMA -->
     <div class="fixed-header d-flex align-items-center justify-content-between">
       <div class="branding">
         <h5>Hai, <span id="homeUserName">Member</span>
@@ -899,7 +889,6 @@
       </div>
     </div>
 
-    <!-- HEADER SALDO -->
     <div class="header-kobodeveloper-x1">
       <div class="container pt-1">
         <div class="kobodeveloper-box-topup" style="margin-top: 0;">
@@ -962,7 +951,6 @@
       </div>
     </div>
 
-    <!-- 1. HEADER +AGEN -->
     <div class="container">
       <div class="section-shell">
         <div class="section-shell-inner">
@@ -977,7 +965,6 @@
       </div>
     </div>
 
-    <!-- 2. BANNER BERGILIRAN -->
     <div class="large-banner-shell">
       <div class="container large-banner-content">
         <div class="referral-banner-stage">
@@ -988,78 +975,65 @@
       </div>
     </div>
 
-    <!-- 3. ISI ULANG & PEMBAYARAN -->
     <div class="large-banner-shell">
       <div class="container large-banner-content">
         <p class="kobodeveloper-capt">Isi Ulang & Pembayaran</p>
         <div class="kobodeveloper-list2">
-          <!-- Pulsa (Auto Operator + Tampil Awal) -->
           <button type="button" class="button2" onclick="openServiceView({ mode: 'pulsa', title: 'Pulsa All Operator', keyword: 'pulsa', icon: 'https://images.bukaolshop.com/hosting/91460/522d4840ae76458342.png' })">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/522d4840ae76458342.png" alt="Pulsa"></div>
             <p>Pulsa</p>
           </button>
 
-          <!-- Paket Data (Sub Kategori Lengkap + Auto Operator) -->
           <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasPaketData">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png" alt="Paket Data"></div>
             <p>Paket Data</p>
           </button>
 
-          <!-- Token PLN (Umum tanpa cek operator) -->
           <button type="button" class="button2" onclick="openServiceView({ mode: 'umum', title: 'Token PLN', keyword: 'pln', icon: 'https://images.bukaolshop.com/hosting/91460/f866dd7116b4781553.png' })">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/f866dd7116b4781553.png" alt="Token PLN"></div>
             <p>Token PLN</p>
           </button>
 
-          <!-- Telp & SMS (Umum tanpa cek operator) -->
           <button type="button" class="button2" onclick="openServiceView({ mode: 'umum', title: 'Paket Telp & SMS', keyword: 'sms', icon: 'https://images.bukaolshop.com/hosting/91460/dcedd8191c61585825.png' })">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/dcedd8191c61585825.png" alt="Telp & SMS"></div>
             <p>Telp & SMS</p>
           </button>
 
-          <!-- E-Wallet -->
           <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvase-mony">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/fc02cf0eea38190896.png" alt="E-Wallet"></div>
             <p>E-Wallet</p>
           </button>
 
-          <!-- Game -->
           <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasGame">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/6014fc87aa79717843.png" alt="Game"></div>
             <p>Game</p>
           </button>
 
-          <!-- Masa Aktif -->
           <button type="button" class="button2" onclick="openServiceView({ mode: 'umum', title: 'Masa Aktif Kartu', keyword: 'masa aktif', icon: 'https://images.bukaolshop.com/hosting/91460/e6a7438e4ac1375554.png' })">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/e6a7438e4ac1375554.png" alt="Masa Aktif"></div>
             <p>Masa Aktif</p>
           </button>
 
-          <!-- E-Toll -->
           <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasEToll">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/a23928bc00bf347925.png" alt="E-Toll"></div>
             <p>E-Toll</p>
           </button>
 
-          <!-- Voucher -->
           <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasVoucher">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/39de5cea521a541662.png" alt="Voucher"></div>
             <p>Voucher</p>
           </button>
 
-          <!-- TV -->
           <button type="button" class="button2" onclick="openServiceView({ mode: 'umum', title: 'Voucher TV Prabayar', keyword: 'tv', icon: 'https://images.bukaolshop.com/hosting/91460/70cd7fe74824611434.png' })">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/70cd7fe74824611434.png" alt="TV"></div>
             <p>TV</p>
           </button>
 
-          <!-- Wifi ID -->
           <button type="button" class="button2" onclick="openServiceView({ mode: 'umum', title: 'Voucher Wifi ID', keyword: 'wifi', icon: 'https://images.bukaolshop.com/hosting/91460/bcf2a10428d3338575.png' })">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/bcf2a10428d3338575.png" alt="Wifi ID"></div>
             <p>Wifi ID</p>
           </button>
 
-          <!-- Tagihan (Wajib Cek Tagihan) -->
           <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasTagihan">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/62c69738e994713193.png" alt="Tagihan"></div>
             <p>Tagihan</p>
@@ -1068,7 +1042,6 @@
       </div>
     </div>
 
-    <!-- 4. TEXT BERJALAN -->
     <div class="container">
       <div class="section-shell">
         <div class="section-shell-inner">
@@ -1082,7 +1055,6 @@
       </div>
     </div>
 
-    <!-- 5. BLOK KEAMANAN -->
     <div class="bottom-banner-cover">
       <div class="container bottom-banner-content">
         <div class="bottom-layer-shell">
@@ -1126,10 +1098,9 @@
     </div>
   </div>
 
-  <!-- ================= 2. HALAMAN PRODUK (MODERN FLAT UI + OVERLAP) ================= -->
+  <!-- ================= 2. HALAMAN PRODUK ================= -->
   <div id="viewProductCatalog" class="app-view d-none">
     <div class="catalog-container">
-      <!-- HERO BANNER -->
       <div class="hero-banner d-flex align-items-start justify-content-between">
         <div class="d-flex align-items-center gap-2 min-w-0">
           <button type="button" class="btn-hero-glass flex-shrink-0" onclick="switchBottomTab('home')" title="Kembali ke Beranda">
@@ -1145,7 +1116,6 @@
         </button>
       </div>
 
-      <!-- SECTION: HEADER CARD OVERLAP -->
       <section class="px-3">
         <div class="app-card overlap-card mb-3">
           <div class="d-flex align-items-center mb-3">
@@ -1158,7 +1128,6 @@
             </div>
           </div>
 
-          <!-- INPUT 1: NOMOR HP / USER ID / ID PELANGGAN -->
           <p class="fw-bold mb-1 ms-1" style="font-size:11px;color:#64748b;" id="labelInput1">Nomor HP / Tujuan</p>
           <div class="d-flex align-items-center" style="gap: 8px;">
             <div class="flat-input-wrapper flex-grow-1">
@@ -1171,7 +1140,6 @@
             </button>
           </div>
 
-          <!-- INPUT 2: KHUSUS GAME MOBILE LEGENDS (ZONE / SERVER ID) -->
           <div id="mlZoneBox" class="mt-2 d-none">
             <label class="fw-bold mb-1 ms-1" style="font-size:11px;color:#64748b;">Zone / Server ID Mobile Legends</label>
             <div class="flat-input-wrapper">
@@ -1179,14 +1147,12 @@
             </div>
           </div>
 
-          <!-- Riwayat Favorit & Hasil OCR -->
           <div id="riwayatNomor" class="mt-2 d-flex flex-wrap" style="gap: 6px;"></div>
           <div id="ocrResult" class="d-flex flex-wrap mt-2" style="gap:6px;"></div>
           <p id="ocrInfo" class="text-primary fw-bold mt-2 mb-0 d-none" style="font-size:11px;">Memeriksa gambar...</p>
         </div>
       </section>
 
-      <!-- SECTION: FILTER & URUTAN PRODUK (STICKY TAB HEADER) -->
       <section class="px-3 sticky-top d-none" id="boxPilihan" style="top: 0; z-index: 98; background: var(--bg-base); padding-top: 4px; padding-bottom: 4px;">
         <div class="app-card py-2 px-3 mb-2">
           <div class="header-kategori-container" id="isiPilihan"></div>
@@ -1219,7 +1185,6 @@
         </div>
       </section>
 
-      <!-- SECTION: DAFTAR PRODUK -->
       <main class="px-3 pt-1" id="dataProduk"></main>
     </div>
   </div>
@@ -1324,7 +1289,7 @@
     </div>
   </div>
 
-  <!-- ================= BOTTOM SHEET CHECKOUT / DETAIL TRANSAKSI ================= -->
+  <!-- ================= BOTTOM SHEET CHECKOUT ================= -->
   <section class="offcanvas offcanvas-bottom h-auto" id="detailCanv" tabindex="-1">
     <div class="bottom-sheet-content">
       <div class="drag-line"></div>
@@ -1335,8 +1300,7 @@
     </div>
   </section>
 
-  <!-- ================= OFFCANVAS SUB KATEGORI LENGKAP ================= -->
-  <!-- 1. SUB KATEGORI PAKET DATA -->
+  <!-- ================= OFFCANVAS SUB KATEGORI ================= -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasPaketData">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1358,7 +1322,6 @@
     </div>
   </div>
 
-  <!-- 2. SUB KATEGORI E-WALLET (12 LENGKAP) -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvase-mony">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1384,7 +1347,6 @@
     </div>
   </div>
 
-  <!-- 3. SUB KATEGORI GAME (29 LENGKAP) -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasGame">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1427,7 +1389,6 @@
     </div>
   </div>
 
-  <!-- 4. SUB KATEGORI E-TOLL (4 LENGKAP) -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasEToll">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1445,7 +1406,6 @@
     </div>
   </div>
 
-  <!-- 5. SUB KATEGORI VOUCHER (5 LENGKAP) -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasVoucher">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1464,7 +1424,6 @@
     </div>
   </div>
 
-  <!-- 6. SUB KATEGORI TAGIHAN (7 LENGKAP - WAJIB CEK TAGIHAN) -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasTagihan">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1538,7 +1497,6 @@
       DEFAULT: "https://ppobqita.my.id/assets/icon/home/pulsa.png"
     };
 
-    // Data contoh cadangan jika server belum mengembalikan daftar produk
     const FALLBACK_PRODUCTS = [
       { kode_produk: "TSEL5", kategori: "Pulsa Reguler", provider: "TELKOMSEL", produk: "Pulsa Telkomsel 5.000", harga: 6200, keterangan: "Proses otomatis 24 jam" },
       { kode_produk: "TSEL10", kategori: "Pulsa Reguler", provider: "TELKOMSEL", produk: "Pulsa Telkomsel 10.000", harga: 11100, keterangan: "Proses otomatis 24 jam" },
@@ -1608,21 +1566,32 @@
 
     function callGasApi(params) {
       return new Promise(function(resolve, reject) {
+        if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.indexOf("http") !== 0) {
+          reject(new Error("GAS_WEBAPP_URL belum diatur dengan benar."));
+          return;
+        }
+
         var cbName = "mtq_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
-        var q = Object.keys(params || {}).map(function(k) {
-          return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+        var queryList = [];
+        var cleanParams = params || {};
+
+        Object.keys(cleanParams).forEach(function(k) {
+          if (cleanParams[k] !== undefined && cleanParams[k] !== null) {
+            queryList.push(encodeURIComponent(k) + "=" + encodeURIComponent(String(cleanParams[k])));
+          }
         });
-        q.push("callback=" + cbName);
+        queryList.push("callback=" + encodeURIComponent(cbName));
+        queryList.push("_ts=" + Date.now());
 
         var script = document.createElement("script");
         var timer = setTimeout(function() {
           cleanup();
           reject(new Error("Waktu koneksi server habis. Coba lagi."));
-        }, 12000);
+        }, 15000);
 
         function cleanup() {
           clearTimeout(timer);
-          try { delete window[cbName]; } catch (e) {}
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
           if (script && script.parentNode) script.parentNode.removeChild(script);
         }
 
@@ -1636,9 +1605,19 @@
           reject(new Error("Gagal terhubung ke server Apps Script."));
         };
 
-        script.src = GAS_WEBAPP_URL + "?" + q.join("&");
+        script.src = GAS_WEBAPP_URL + (GAS_WEBAPP_URL.indexOf("?") === -1 ? "?" : "&") + queryList.join("&");
         document.body.appendChild(script);
       });
+    }
+
+    function extractProductArrayFromResponse(res) {
+      if (Array.isArray(res)) return res;
+      if (!res || typeof res !== "object") return null;
+      if (Array.isArray(res.products)) return res.products;
+      if (Array.isArray(res.data)) return res.data;
+      if (Array.isArray(res.items)) return res.items;
+      if (res.data && Array.isArray(res.data.products)) return res.data.products;
+      return null;
     }
 
     function tambahNotifikasi(judul, pesan) {
@@ -1786,7 +1765,7 @@
       window.scrollTo(0, 0);
     }
 
-    /* ================= KATALOG PRODUK & 5 MODE LAYANAN ================= */
+    /* ================= KATALOG PRODUK ================= */
     function muatKatalogServer(forceRefresh) {
       var cacheKey = "mtq_catalog_cache_v2";
       if (!forceRefresh) {
@@ -1801,11 +1780,8 @@
 
       return callGasApi({ action: "products", refresh: forceRefresh ? "1" : "0" })
         .then(function(res) {
-          var rawList = (res && Array.isArray(res.products) && res.products.length > 0)
-            ? res.products
-            : (Array.isArray(res) && res.length > 0 ? res : null);
-
-          if (rawList) {
+          var rawList = extractProductArrayFromResponse(res);
+          if (rawList && rawList.length > 0) {
             var normalized = rawList.map(normalizeProductItem).filter(Boolean);
             if (normalized.length > 0) {
               appState.allProducts = normalized;
@@ -2107,7 +2083,7 @@
       cekStatusBintang();
     });
 
-    /* ================= CHECKOUT SHEET (TERMASUK WAJIB CEK TAGIHAN & 2 INPUT ML) ================= */
+    /* ================= CHECKOUT & TRANSAKSI ================= */
     function bukaCheckoutSheet(encodedProd) {
       var p = JSON.parse(decodeURIComponent(encodedProd));
       var mode = appState.serviceConfig.mode;
