@@ -67,7 +67,7 @@
       background: var(--active-banner-bg);
       color: var(--text-main);
       -webkit-font-smoothing: antialiased;
-      padding: 0 0 74px 0;
+      padding: 0 0 84px 0;
       margin: 0;
       width: 100%;
       max-width: 100%;
@@ -93,8 +93,8 @@
     .container, .container-fluid {
       width: 100% !important;
       max-width: 100% !important;
-      padding-left: 10px !important;
-      padding-right: 10px !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
       margin-left: 0 !important;
       margin-right: 0 !important;
     }
@@ -208,15 +208,15 @@
       width: 100%;
       background: var(--my-color);
       z-index: 10000;
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 14px 14px;
+      padding: calc(13px + env(safe-area-inset-top, 0px)) 16px 15px 16px;
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
-      border-bottom-left-radius: 36px;
-      border-bottom-right-radius: 36px;
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
     }
 
     .branding h5 {
       margin: 4px 6px;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
       color: #ffffff;
       line-height: 1.4;
@@ -229,7 +229,7 @@
       color: #ffffff;
       padding: 3px 11px;
       border-radius: 20px;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
       margin-left: 6px;
       cursor: pointer;
@@ -245,180 +245,201 @@
       background: rgba(255, 255, 255, 0.25);
       border: 1px solid rgba(255, 255, 255, 0.4);
       color: #ffffff;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
+    /* Jarak lapisan header saldo & topup lebih lega memanjang */
     .header-kobodeveloper-x1 {
       background: var(--my-color);
-      padding-top: calc(86px + env(safe-area-inset-top, 0px));
-      padding-bottom: 16px;
+      padding-top: calc(92px + env(safe-area-inset-top, 0px));
+      padding-bottom: 24px;
       position: relative;
       z-index: 1;
-      border-bottom-left-radius: 32px;
-      border-bottom-right-radius: 32px;
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.12);
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.14);
       width: 100%;
     }
 
     .kobodeveloper-box-topup {
       background: var(--box-topup-bg);
-      border-radius: 16px;
-      margin-top: 8px;
-      padding: 7px;
+      border-radius: 18px;
+      margin-top: 12px;
+      padding: 10px;
       border: 1px solid rgba(255, 255, 255, 0.75);
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
     }
 
     .saldo-poin-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
 
     .kobodeveloper-sal {
       background: #ffffff;
-      padding: 8px 9px;
-      border-radius: 11px;
-      display: block;
-      border: 1px solid rgba(226, 232, 240, 0.85);
+      padding: 12px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(226, 232, 240, 0.9);
       cursor: pointer;
     }
 
-    .iconsal img { width: 16px; height: 16px; }
-    .textsal h5 { font-size: 10px; font-weight: 700; color: var(--sub-text); margin: 0 0 0 5px; }
+    .iconsal img { width: 22px; height: 22px; }
+    .textsal h5 { font-size: 12px; font-weight: 700; color: var(--sub-text); margin: 0 0 0 8px; }
 
     .btn-info-poin {
       background: transparent;
       border: none;
       color: var(--sub-text);
-      font-size: 12px;
+      font-size: 14px;
       padding: 0;
       cursor: pointer;
     }
 
     #kobodeveloper_saldo, #kobodeveloper_poin {
-      font-size: 12.5px;
+      font-size: 14.5px;
       color: var(--card-text);
-      margin-top: 5px;
+      margin-top: 0;
       font-weight: 800;
     }
 
+    /* Tombol cepat disusun memanjang ke bawah agar mudah dijangkau & menambah panjang scroll */
     .kobodeveloper-grid4 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: 1fr;
+      gap: 9px;
     }
 
     .button {
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      border: 1px solid rgba(226, 232, 240, 0.95);
       background: var(--card-bg);
-      border-radius: 11px;
-      padding: 7px 5px;
+      border-radius: 13px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
+      justify-content: flex-start;
+      gap: 10px;
       width: 100%;
       cursor: pointer;
     }
 
-    .button p { font-size: 10px; margin: 0; color: var(--card-text); font-weight: 700; }
-    .button img { width: 16px; height: 16px; object-fit: contain; }
+    .button p { font-size: 12.5px; margin: 0; color: var(--card-text); font-weight: 700; }
+    .button img { width: 20px; height: 20px; object-fit: contain; }
 
     .wa-icon-wrapper { position: relative; display: inline-flex; align-items: center; }
-    .wa-icon-wrapper svg { width: 16px; height: 16px; }
+    .wa-icon-wrapper svg { width: 20px; height: 20px; }
     .status-on-dot {
-      position: absolute; top: -2px; right: -2px; width: 7px; height: 7px;
+      position: absolute; top: -2px; right: -2px; width: 8px; height: 8px;
       background-color: #22c55e; border-radius: 50%; border: 1.5px solid #ffffff;
     }
 
     .section-shell {
       width: 100%;
-      margin-top: 12px;
-      padding: 9px;
+      margin-top: 18px;
+      padding: 14px;
       background: var(--active-banner-bg);
-      border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
     }
 
     .section-shell-inner {
       background: var(--active-banner-chip);
-      border-radius: 16px;
-      padding: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 20px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
+    /* Menu agen memanjang ke bawah */
     .kobodeveloper-grid3 {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px 6px;
-      padding: 10px;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      padding: 12px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 16px;
+      border-radius: 18px;
     }
 
     .agen-plain-btn {
       border: 1px solid #e2e8f0;
-      background: #ffffff;
-      border-radius: 12px;
+      background: #f8fafc;
+      border-radius: 13px;
       width: 100%;
-      padding: 9px 4px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       cursor: pointer;
     }
 
-    .agen-plain-btn p { font-size: 11px; color: var(--text-main); font-weight: 700; white-space: nowrap; }
+    .agen-plain-btn p { font-size: 13px; color: var(--text-main); font-weight: 700; white-space: nowrap; }
+    .agen-plain-btn::after {
+      content: "\f054";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 11px;
+      color: var(--my-color);
+    }
 
+    /* Lapisan header banner dilebarkan jaraknya agar gambar banner di tengah tampak lebih kecil */
     .large-banner-shell {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 20px;
       background: var(--active-banner-bg);
-      border-radius: 32px;
-      border-top: 1px solid rgba(255, 255, 255, 0.65);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
       overflow: hidden;
     }
 
-    .large-banner-content { padding: 14px 14px 18px 14px; }
+    .large-banner-content {
+      padding: 26px 26px 28px 26px;
+    }
 
     .referral-banner-stage {
       width: 100%;
-      border-radius: 24px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 26px;
       overflow: hidden;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
     }
 
-    .referral-banner-slide { display: none; width: 100%; height: auto; border-radius: 24px; }
+    .referral-banner-slide {
+      display: none;
+      width: 100%;
+      max-height: 155px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
     .referral-banner-slide.active { display: block; }
 
+    /* Bagian Isi Ulang & Pembayaran diperkecil area grid-nya agar tiap item menu lebih besar & rapi */
     .kobodeveloper-capt {
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text-main);
-      margin: 0 0 8px 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 0 0 12px 4px;
     }
 
     .kobodeveloper-list2 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       justify-items: center;
-      gap: 12px 4px;
-      padding: 6px 2px;
+      gap: 16px 10px;
+      padding: 8px 4px;
     }
 
     .button2 {
@@ -429,33 +450,31 @@
       flex-direction: column;
       align-items: center;
       cursor: pointer;
-      padding: 1px;
+      padding: 4px 2px;
     }
 
     .menu-icon-box {
-      width: 48px;
-      height: 48px;
+      width: 62px;
+      height: 62px;
       background: #ffffff;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: 14px;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 12px -3px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.1);
       transition: var(--transition-smooth);
     }
 
     .button2:hover .menu-icon-box { transform: translateY(-2px); border-color: var(--my-color); }
-    .button2 img { width: 24px; height: 24px; object-fit: contain; }
+    .button2 img { width: 34px; height: 34px; object-fit: contain; }
     .button2 p {
-      font-size: 10px;
-      margin-top: 5px;
+      font-size: 12px;
+      margin-top: 8px;
       color: var(--text-main);
       font-weight: 700;
       text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.25;
       max-width: 100%;
     }
 
@@ -464,8 +483,8 @@
       align-items: center;
       background: #ffffff;
       color: var(--bantuan-text);
-      padding: 6px 10px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
       border: 1px solid rgba(226, 232, 240, 0.9);
       overflow: hidden;
       min-width: 0;
@@ -476,7 +495,7 @@
       display: inline-block;
       padding-left: 12px;
       animation: tickerSlide 22s linear infinite;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
     }
 
@@ -488,66 +507,67 @@
     .bottom-banner-cover {
       position: relative;
       width: 100%;
-      margin-top: 12px;
+      margin-top: 18px;
       background: var(--active-banner-bg);
-      border-top-left-radius: 28px;
-      border-top-right-radius: 28px;
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
       overflow: hidden;
-      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-top: 1px solid rgba(255, 255, 255, 0.72);
     }
 
-    .bottom-banner-content { position: relative; z-index: 2; padding: 10px 12px 12px 12px; }
+    .bottom-banner-content { position: relative; z-index: 2; padding: 16px 14px 20px 14px; }
     .bottom-layer-shell {
       background: var(--active-banner-chip);
-      border-radius: 18px;
-      padding: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 22px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
     .secure {
-      padding: 10px 11px;
-      border-radius: 12px;
+      padding: 13px 14px;
+      border-radius: 15px;
       background: #ffffff;
       border: 1px solid rgba(226, 232, 240, 0.9);
     }
 
-    .header-scure { display: flex; align-items: center; gap: 8px; }
-    .shield-img { width: 28px; height: 28px; object-fit: contain; }
-    .header-scure h5 { font-size: 12px; font-weight: 800; margin: 0; }
-    .header-scure p { font-size: 9.5px; margin: 0; color: var(--sub-text); }
+    .header-scure { display: flex; align-items: center; gap: 10px; }
+    .shield-img { width: 32px; height: 32px; object-fit: contain; }
+    .header-scure h5 { font-size: 13px; font-weight: 800; margin: 0; }
+    .header-scure p { font-size: 10.5px; margin: 0; color: var(--sub-text); }
 
     .lindungi {
-      display: flex; border: 1.2px solid var(--my-color); border-radius: 8px;
+      display: flex; border: 1.2px solid var(--my-color); border-radius: 9px;
       align-items: center; overflow: hidden; background: #f8fafc;
     }
     .lindungi button {
-      background: var(--my-color); padding: 3px 6px; color: white; border: none; display: flex; align-items: center;
+      background: var(--my-color); padding: 4px 8px; color: white; border: none; display: flex; align-items: center;
     }
-    .lindungi button img { width: 11px; }
-    .lindungi button h5 { font-size: 9.5px; margin: 0 0 0 2px; }
+    .lindungi button img { width: 12px; }
+    .lindungi button h5 { font-size: 10px; margin: 0 0 0 3px; }
 
     .name-percent {
-      overflow: hidden; height: 30px; border: 1px solid #e2e8f0;
-      border-radius: 9px; margin-top: 8px; background: #f8fafc;
+      overflow: hidden; height: 34px; border: 1px solid #e2e8f0;
+      border-radius: 10px; margin-top: 10px; background: #f8fafc;
     }
-    .text-container { display: flex; flex-direction: column; animation: flip 16s infinite; height: 150px; }
-    .text-container span { display: block; text-align: center; line-height: 30px; height: 30px; font-size: 10px; font-weight: 600; }
+    .text-container { display: flex; flex-direction: column; animation: flip 16s infinite; height: 170px; }
+    .text-container span { display: block; text-align: center; line-height: 34px; height: 34px; font-size: 11px; font-weight: 600; }
 
     @keyframes flip {
       0%, 20% { transform: translateY(0); }
-      25%, 45% { transform: translateY(-30px); }
-      50%, 70% { transform: translateY(-60px); }
-      75%, 95% { transform: translateY(-90px); }
+      25%, 45% { transform: translateY(-34px); }
+      50%, 70% { transform: translateY(-68px); }
+      75%, 95% { transform: translateY(-102px); }
       100% { transform: translateY(0); }
     }
 
-    .bottom-secure { display: flex; gap: 8px; margin-top: 8px; }
+    .bottom-secure { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     .bottom-secure div {
-      text-align: center; width: 100%; background: #ffffff;
-      padding: 7px 6px; border-radius: 11px; border: 1px solid rgba(226, 232, 240, 0.9);
+      text-align: left; width: 100%; background: #ffffff;
+      padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(226, 232, 240, 0.9);
+      display: flex; align-items: center; gap: 12px;
     }
-    .bottom-secure p { font-size: 9.5px; font-weight: 600; margin-top: 2px; color: var(--sub-text); }
-    .bottom-secure img { width: 20px; height: 20px; object-fit: contain; }
+    .bottom-secure p { font-size: 12px; font-weight: 700; margin: 0; color: var(--text-main); }
+    .bottom-secure img { width: 26px; height: 26px; object-fit: contain; }
 
     .offcanvas {
       z-index: 105000 !important;
@@ -577,7 +597,7 @@
     .subkategori-grid > a { width: calc(33.333% - 7px); }
     .subkategori-btn {
       border: 1px solid #e2e8f0; background: #ffffff; border-radius: 18px;
-      width: 100%; height: 102px; padding: 8px 6px;
+      width: 100%; height: 106px; padding: 8px 6px;
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       transition: var(--transition-smooth);
     }
@@ -585,9 +605,9 @@
     .subkategori-grid > a:nth-child(4n+2) .subkategori-btn { background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%); border-color: #bbf7d0; }
     .subkategori-grid > a:nth-child(4n+3) .subkategori-btn { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a; }
     .subkategori-grid > a:nth-child(4n+4) .subkategori-btn { background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; }
-    .subkategori-btn img { width: 46px; height: 46px; object-fit: contain; }
+    .subkategori-btn img { width: 48px; height: 48px; object-fit: contain; }
     .subkategori-btn p {
-      font-size: 10.5px; font-weight: 700; text-align: center; color: var(--text-main);
+      font-size: 11px; font-weight: 700; text-align: center; color: var(--text-main);
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
@@ -848,14 +868,14 @@
       justify-content: center;
       gap: 3px;
       color: #64748b;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
       padding: 4px 2px;
       cursor: pointer;
     }
 
     .bnav-item i {
-      font-size: 16px;
+      font-size: 16.5px;
       transition: 0.2s;
     }
 
@@ -971,20 +991,20 @@
             </div>
 
             <div class="kobodeveloper-sal">
-              <div class="d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center">
-                  <div class="iconsal">
-                    <img src="https://cdn-icons-png.flaticon.com/128/4625/4625155.png" alt="Poin">
-                  </div>
-                  <div class="textsal">
-                    <h5>Poin Agen Kamu</h5>
-                  </div>
+              <div class="d-flex align-items-center">
+                <div class="iconsal">
+                  <img src="https://cdn-icons-png.flaticon.com/128/4625/4625155.png" alt="Poin">
                 </div>
+                <div class="textsal">
+                  <h5>Poin Agen Kamu</h5>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <p id="kobodeveloper_poin">Rp 0</p>
                 <button type="button" class="btn-info-poin" onclick="tampilPanduanPoin()" title="Panduan Poin">
                   <i class="fa-solid fa-circle-question"></i>
                 </button>
               </div>
-              <p id="kobodeveloper_poin">Rp 0</p>
             </div>
           </div>
         </div>
@@ -993,7 +1013,7 @@
           <div class="kobodeveloper-grid4">
             <button type="button" class="button" onclick="bukaModalDeposit('QRIS')">
               <img src="https://cdn-icons-png.flaticon.com/128/7753/7753891.png" alt="Top Up">
-              <p>Top Up</p>
+              <p>Top Up Saldo</p>
             </button>
 
             <button type="button" class="button" onclick="bukaBantuanWa()">
@@ -1004,12 +1024,12 @@
                 </svg>
                 <span class="status-on-dot"></span>
               </div>
-              <p>Bantuan</p>
+              <p>Bantuan WhatsApp</p>
             </button>
 
             <button type="button" class="button" onclick="tampilPanduanPoin()">
               <img src="https://cdn-icons-png.flaticon.com/128/2489/2489756.png" alt="Tukar Poin">
-              <p>Tukar Poin</p>
+              <p>Tukar Poin Agen</p>
             </button>
           </div>
         </div>
@@ -1020,16 +1040,17 @@
       <div class="section-shell">
         <div class="section-shell-inner">
           <div class="kobodeveloper-grid3">
-            <button type="button" class="agen-plain-btn" onclick="bukaModalDaftarAgen()"><p>+Agen</p></button>
-            <button type="button" class="agen-plain-btn" onclick="bukaModalTransferSaldo()"><p>+saldo</p></button>
-            <button type="button" class="agen-plain-btn" onclick="tampilPanduanLevel()"><p>Level</p></button>
-            <button type="button" class="agen-plain-btn" onclick="bukaModalDeposit('QRIS')"><p>QRIS</p></button>
-            <button type="button" class="agen-plain-btn" onclick="bukaModalDeposit('TRANSFER')"><p>Bank</p></button>
+            <button type="button" class="agen-plain-btn" onclick="bukaModalDaftarAgen()"><p>+Agen Baru</p></button>
+            <button type="button" class="agen-plain-btn" onclick="bukaModalTransferSaldo()"><p>+Transfer Saldo</p></button>
+            <button type="button" class="agen-plain-btn" onclick="tampilPanduanLevel()"><p>Level Keanggotaan</p></button>
+            <button type="button" class="agen-plain-btn" onclick="bukaModalDeposit('QRIS')"><p>Deposit QRIS</p></button>
+            <button type="button" class="agen-plain-btn" onclick="bukaModalDeposit('TRANSFER')"><p>Transfer Bank</p></button>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- Header Banner dengan jarak lapisan diperlebar agar gambar banner mengecil -->
     <div class="large-banner-shell">
       <div class="container-fluid large-banner-content">
         <div class="referral-banner-stage">
@@ -1040,6 +1061,7 @@
       </div>
     </div>
 
+    <!-- Bagian Isi Ulang & Pembayaran diperkecil area grid-nya agar menu-menu lebih besar dan rapi -->
     <div class="large-banner-shell">
       <div class="container-fluid large-banner-content">
         <p class="kobodeveloper-capt">Isi Ulang &amp; Pembayaran</p>
@@ -1111,7 +1133,7 @@
       <div class="section-shell">
         <div class="section-shell-inner">
           <div class="kobodeveloper-bantuan">
-            <i class="fas fa-bullhorn flex-shrink-0" style="font-size: 12.5px; margin-right: 7px; color: var(--my-color);"></i>
+            <i class="fas fa-bullhorn flex-shrink-0" style="font-size: 13.5px; margin-right: 8px; color: var(--my-color);"></i>
             <div class="ticker-wrap">
               <div class="ticker-text">Deposit tanpa biaya admin. Harga terbaik. Transaksi detikan.</div>
             </div>
