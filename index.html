@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#052d6b" id="metaThemeColor">
+  <meta name="theme-color" content="#2563eb" id="metaThemeColor">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -21,21 +21,30 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
 
     :root {
-      --my-color: #052d6b;
-      --primary: #052d6b;
-      --primary-grad: linear-gradient(135deg, #041d50 0%, #052d6b 65%, #2196f3 100%);
-      --bg-main: #eef2f7;
-      --bg-base: #eef2f7;
+      --my-color: #2563eb;
+      --primary: #2563eb;
+      --primary-grad: linear-gradient(135deg, #2563eb, #1d4ed8);
+      --bg-main: #dbeafe;
+      --bg-base: #ebeef1;
+      --active-banner-bg: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 55%, #93c5fd 100%);
+      --active-banner-card: #ffffff;
+      --active-banner-chip: #f1f5f9;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --card-bg: #ffffff;
+      --card-text: #1e293b;
+      --sub-text: #475569;
       --border-color: #e2e8f0;
+      --box-topup-bg: #f1f5f9;
+      --bantuan-bg: #ffffff;
+      --bantuan-text: #0f172a;
       --soft-inset: #f8fafc;
-      --gold-soft: #e4cf7e;
-      --gold-bright: #f9e459;
+      --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --card-shadow-hover: 0 6px 16px rgba(37, 99, 235, 0.14);
+      --transition-smooth: all 0.25s ease;
       --app-max-width: 480px;
     }
 
@@ -44,24 +53,34 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       max-width: 100%;
       overflow-x: clip;
-      margin: 0;
-      padding: 0;
-      background: #e2e8f0;
+    }
+
+    body {
       font-family: 'Lexend Deca', sans-serif;
+      background: #e2e8f0;
       color: var(--text-main);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 0 88px 0;
+      margin: 0 auto;
+      min-height: 100dvh;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     .app-view {
       width: 100%;
       max-width: var(--app-max-width);
       margin: 0 auto;
-      background: var(--bg-main);
+      background: var(--active-banner-bg);
       min-height: 100dvh;
-      padding-bottom: 76px;
+      overflow-x: clip;
       position: relative;
+      box-shadow: 0 0 30px rgba(15, 23, 42, 0.12);
     }
 
     a { text-decoration: none; color: inherit; }
@@ -73,74 +92,75 @@
       background-color: rgba(0, 0, 0, 0);
       pointer-events: none;
       z-index: 99999;
-      transition: background-color 0.25s ease;
+      transition: background-color 0.3s ease;
     }
 
-    /* Auth Gate */
     #authGateScreen {
       position: fixed;
       inset: 0;
       z-index: 120000;
-      background: var(--primary-grad);
+      background: linear-gradient(160deg, #1d4ed8 0%, #2563eb 45%, #dbeafe 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
       overflow-y: auto;
     }
 
     .auth-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 410px;
       background: #ffffff;
-      border-radius: 20px;
-      padding: 20px 18px;
-      box-shadow: 0 14px 32px rgba(4, 29, 80, 0.28);
+      border-radius: 28px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
     }
 
     .auth-logo-wrap {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: #f1f5f9;
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 10px auto;
+      margin: 0 auto 12px auto;
     }
 
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px;
+      gap: 6px;
       background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 14px;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
     }
 
     .auth-tab-btn {
       border: none;
       background: transparent;
-      padding: 7px;
-      border-radius: 8px;
-      font-size: 12px;
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #64748b;
+      transition: 0.2s;
     }
 
     .auth-tab-btn.active {
       background: #ffffff;
       color: var(--my-color);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
     }
 
     .auth-input {
       width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 10px 13px;
+      font-size: 13px;
       font-weight: 600;
       color: #0f172a;
       outline: none;
@@ -155,244 +175,232 @@
     .btn-auth-submit {
       width: 100%;
       border: none;
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 14px;
+      padding: 12px;
       background: var(--my-color);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
     }
 
-    /* Top Bar Kompak Khas Aplikasi PPOB */
-    .ppob-topbar {
-      background: var(--primary-grad);
+    .fixed-header {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--app-max-width);
+      background: var(--my-color);
+      z-index: 10000;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 14px 14px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+    }
+
+    .branding h5 {
+      margin: 4px 6px;
+      font-size: 15.5px;
+      font-weight: 700;
       color: #ffffff;
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 46px 14px;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .ppob-user-greet {
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      line-height: 1.4;
     }
 
     .membership-badge {
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--gold-bright);
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 9.5px;
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 3px 11px;
+      border-radius: 20px;
+      font-size: 10px;
       font-weight: 700;
+      margin-left: 6px;
       cursor: pointer;
-      border: 1px solid rgba(249, 228, 89, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .membership-badge i.fa-crown {
-      margin-right: 3px;
-    }
-
-    .topbar-actions {
-      display: flex;
-      gap: 6px;
+      color: #fef08a;
+      margin-right: 4px;
     }
 
     .btn-light-toggle {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       color: #ffffff;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
     }
 
-    /* Kartu Saldo & Aksi Cepat Menyatu */
-    .ppob-main-wrap {
-      padding: 0 12px;
-      margin-top: -34px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .header-kobodeveloper-x1 {
+      background: var(--my-color);
+      padding-top: calc(86px + env(safe-area-inset-top, 0px));
+      padding-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.12);
+      width: 100%;
     }
 
-    .wallet-card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 10px 12px;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    .kobodeveloper-box-topup {
+      background: var(--box-topup-bg);
+      border-radius: 16px;
+      margin-top: 8px;
+      padding: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
     }
 
-    .wallet-top-row {
+    .saldo-poin-grid {
       display: grid;
-      grid-template-columns: 1fr 1px 1fr;
-      align-items: center;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #f1f5f9;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
     }
 
-    .wallet-divider {
-      height: 28px;
-      background: #e2e8f0;
-    }
-
-    .wallet-col {
-      padding: 0 8px;
+    .kobodeveloper-sal {
+      background: #ffffff;
+      padding: 8px 9px;
+      border-radius: 11px;
+      display: block;
+      border: 1px solid rgba(226, 232, 240, 0.85);
       cursor: pointer;
     }
 
-    .wallet-col:first-child {
-      padding-left: 2px;
-    }
-
-    .wallet-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10.5px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .wallet-label-left {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .wallet-label img {
-      width: 14px;
-      height: 14px;
-      object-fit: contain;
-    }
+    .iconsal img { width: 16px; height: 16px; }
+    .textsal h5 { font-size: 10px; font-weight: 700; color: var(--sub-text); margin: 0 0 0 5px; }
 
     .btn-info-poin {
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      font-size: 11px;
+      color: var(--sub-text);
+      font-size: 12px;
       padding: 0;
+      cursor: pointer;
     }
 
     #kobodeveloper_saldo, #kobodeveloper_poin {
-      font-size: 13.5px;
+      font-size: 12.5px;
+      color: var(--card-text);
+      margin-top: 5px;
       font-weight: 800;
-      color: var(--text-main);
-      margin-top: 2px;
     }
 
-    .quick-action-row {
+    .kobodeveloper-grid4 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      padding-top: 8px;
     }
 
-    .q-btn {
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-      border-radius: 9px;
-      padding: 6px 4px;
+    .button {
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: var(--card-bg);
+      border-radius: 11px;
+      padding: 7px 5px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
+      width: 100%;
       cursor: pointer;
     }
 
-    .q-btn img {
-      width: 16px;
-      height: 16px;
-      object-fit: contain;
-    }
+    .button p { font-size: 10px; margin: 0; color: var(--card-text); font-weight: 700; }
+    .button img { width: 16px; height: 16px; object-fit: contain; }
 
-    .q-btn span {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .wa-icon-wrapper { position: relative; display: inline-flex; }
+    .wa-icon-wrapper { position: relative; display: inline-flex; align-items: center; }
     .wa-icon-wrapper svg { width: 16px; height: 16px; }
     .status-on-dot {
-      position: absolute; top: -2px; right: -2px; width: 6px; height: 6px;
-      background-color: #22c55e; border-radius: 50%; border: 1px solid #fff;
+      position: absolute; top: -2px; right: -2px; width: 7px; height: 7px;
+      background-color: #22c55e; border-radius: 50%; border: 1.5px solid #ffffff;
     }
 
-    /* Baris Pintasan Agen */
-    .sub-shortcut-bar {
+    .section-shell {
+      width: 100%;
+      margin-top: 12px;
+      padding: 9px;
+      background: var(--active-banner-bg);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .section-shell-inner {
+      background: var(--active-banner-chip);
+      border-radius: 16px;
+      padding: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .kobodeveloper-grid3 {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      gap: 8px 6px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
     }
 
     .agen-plain-btn {
-      border: 1px solid var(--border-color);
+      border: 1px solid #e2e8f0;
       background: #ffffff;
-      border-radius: 9px;
-      padding: 6px 4px;
+      border-radius: 12px;
+      width: 100%;
+      padding: 9px 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .agen-plain-btn p {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
+    .agen-plain-btn p { font-size: 11px; color: var(--text-main); font-weight: 700; white-space: nowrap; }
+
+    .large-banner-shell {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--active-banner-bg);
+      border-radius: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
     }
 
-    /* Banner Promosi Ramping */
+    .large-banner-content { padding: 14px 14px 18px 14px; }
+
     .referral-banner-stage {
       width: 100%;
-      border-radius: 12px;
+      border-radius: 24px;
       overflow: hidden;
-      border: 1px solid var(--border-color);
-      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
     }
 
-    .referral-banner-slide { display: none; width: 100%; max-height: 122px; object-fit: cover; }
+    .referral-banner-slide { display: none; width: 100%; height: auto; border-radius: 24px; }
     .referral-banner-slide.active { display: block; }
 
-    /* Kartu Menu Layanan PPOB */
-    .service-card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 12px 10px;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
     .kobodeveloper-capt {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 10px;
-      padding-left: 2px;
+      margin: 0 0 8px 4px;
     }
 
     .kobodeveloper-list2 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px 4px;
       justify-items: center;
+      gap: 12px 4px;
+      padding: 6px 2px;
     }
 
     .button2 {
@@ -403,37 +411,29 @@
       flex-direction: column;
       align-items: center;
       cursor: pointer;
-      padding: 0;
+      padding: 1px;
     }
 
     .menu-icon-box {
-      width: 42px;
-      height: 42px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 11px;
+      width: 48px;
+      height: 48px;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: 0.18s ease;
+      box-shadow: 0 6px 12px -3px rgba(15, 23, 42, 0.08);
+      transition: var(--transition-smooth);
     }
 
-    .button2:active .menu-icon-box {
-      transform: scale(0.95);
-      border-color: var(--my-color);
-    }
-
-    .button2 img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-    }
-
+    .button2:hover .menu-icon-box { transform: translateY(-2px); border-color: var(--my-color); }
+    .button2 img { width: 24px; height: 24px; object-fit: contain; }
     .button2 p {
-      font-size: 9.5px;
-      margin-top: 4px;
+      font-size: 10px;
+      margin-top: 5px;
       color: var(--text-main);
-      font-weight: 600;
+      font-weight: 700;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -441,80 +441,96 @@
       max-width: 100%;
     }
 
-    /* Running Info */
     .kobodeveloper-bantuan {
       display: flex;
       align-items: center;
       background: #ffffff;
-      color: var(--text-main);
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
+      color: var(--bantuan-text);
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
       overflow: hidden;
     }
 
     .ticker-wrap { overflow: hidden; width: 100%; white-space: nowrap; }
     .ticker-text {
       display: inline-block;
-      padding-left: 16px;
-      animation: tickerSlide 20s linear infinite;
-      font-size: 10px;
-      font-weight: 600;
-      color: #334155;
+      padding-left: 100%;
+      animation: tickerSlide 22s linear infinite;
+      font-size: 10.5px;
+      font-weight: 700;
     }
 
     @keyframes tickerSlide {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
     }
 
-    /* Info Keamanan Ringkas */
-    .secure-compact {
-      background: #ffffff;
+    .bottom-banner-cover {
+      position: relative;
+      width: 100%;
+      margin-top: 12px;
+      background: var(--active-banner-bg);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .bottom-banner-content { position: relative; z-index: 2; padding: 10px 12px 12px 12px; }
+    .bottom-layer-shell {
+      background: var(--active-banner-chip);
+      border-radius: 18px;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .secure {
+      padding: 10px 11px;
       border-radius: 12px;
-      padding: 10px;
-      border: 1px solid var(--border-color);
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
     }
 
     .header-scure { display: flex; align-items: center; gap: 8px; }
-    .shield-img { width: 22px; height: 22px; object-fit: contain; }
-    .header-scure h5 { font-size: 11px; font-weight: 800; margin: 0; }
-    .header-scure p { font-size: 9px; margin: 0; color: var(--text-muted); }
+    .shield-img { width: 28px; height: 28px; object-fit: contain; }
+    .header-scure h5 { font-size: 12px; font-weight: 800; margin: 0; }
+    .header-scure p { font-size: 9.5px; margin: 0; color: var(--sub-text); }
 
     .lindungi {
-      display: flex; border: 1px solid var(--my-color); border-radius: 6px;
+      display: flex; border: 1.2px solid var(--my-color); border-radius: 8px;
       align-items: center; overflow: hidden; background: #f8fafc;
     }
     .lindungi button {
-      background: var(--my-color); padding: 2px 6px; color: white; border: none; display: flex; align-items: center;
+      background: var(--my-color); padding: 3px 6px; color: white; border: none; display: flex; align-items: center;
     }
-    .lindungi button img { width: 10px; }
-    .lindungi button h5 { font-size: 9px; margin: 0 0 0 2px; }
+    .lindungi button img { width: 11px; }
+    .lindungi button h5 { font-size: 9.5px; margin: 0 0 0 2px; }
 
     .name-percent {
-      overflow: hidden; height: 24px; border: 1px solid #f1f5f9;
-      border-radius: 7px; margin-top: 6px; background: #f8fafc;
+      overflow: hidden; height: 30px; border: 1px solid #e2e8f0;
+      border-radius: 9px; margin-top: 8px; background: #f8fafc;
     }
-    .text-container { display: flex; flex-direction: column; animation: flip 15s infinite; height: 120px; }
-    .text-container span { display: block; text-align: center; line-height: 24px; height: 24px; font-size: 9.5px; font-weight: 600; color: #334155; }
+    .text-container { display: flex; flex-direction: column; animation: flip 16s infinite; height: 150px; }
+    .text-container span { display: block; text-align: center; line-height: 30px; height: 30px; font-size: 10px; font-weight: 600; }
 
     @keyframes flip {
       0%, 20% { transform: translateY(0); }
-      25%, 45% { transform: translateY(-24px); }
-      50%, 70% { transform: translateY(-48px); }
-      75%, 95% { transform: translateY(-72px); }
+      25%, 45% { transform: translateY(-30px); }
+      50%, 70% { transform: translateY(-60px); }
+      75%, 95% { transform: translateY(-90px); }
       100% { transform: translateY(0); }
     }
 
-    .bottom-secure { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .bottom-secure { display: flex; gap: 8px; margin-top: 8px; }
     .bottom-secure div {
-      text-align: center; background: #ffffff;
-      padding: 6px; border-radius: 10px; border: 1px solid var(--border-color);
+      text-align: center; width: 100%; background: #ffffff;
+      padding: 7px 6px; border-radius: 11px; border: 1px solid rgba(226, 232, 240, 0.9);
     }
-    .bottom-secure p { font-size: 9px; font-weight: 600; margin-top: 2px; color: var(--text-muted); }
-    .bottom-secure img { width: 16px; height: 16px; object-fit: contain; }
+    .bottom-secure p { font-size: 9.5px; font-weight: 600; margin-top: 2px; color: var(--sub-text); }
+    .bottom-secure img { width: 20px; height: 20px; object-fit: contain; }
 
-    /* Offcanvas */
+    /* Perbaikan Offcanvas agar tidak nyangkut di sisi kiri */
     .offcanvas {
       z-index: 105000 !important;
       background: #ffffff !important;
@@ -526,11 +542,11 @@
     }
     .offcanvas.offcanvas-bottom {
       transform: translate(-50%, 100%) !important;
-      transition: transform 0.25s ease-out, visibility 0.25s ease-out !important;
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
+      transition: transform 0.28s ease-out, visibility 0.28s ease-out !important;
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
       height: auto !important;
-      max-height: 82vh !important;
+      max-height: 85vh !important;
       overflow: hidden;
     }
     .offcanvas.offcanvas-bottom.show,
@@ -538,144 +554,315 @@
       transform: translate(-50%, 0) !important;
     }
 
-    .offcanvas-body { overflow-y: auto !important; max-height: calc(82vh - 56px); padding: 10px 12px 24px 12px; }
-    .subkategori-grid { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
-    .subkategori-grid > a { width: calc(33.333% - 6px); }
+    .offcanvas-body { overflow-y: auto !important; max-height: calc(85vh - 65px); padding: 12px 14px 28px 14px; }
+    .subkategori-grid { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+    .subkategori-grid > a { width: calc(33.333% - 7px); }
     .subkategori-btn {
-      border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px;
-      width: 100%; height: 88px; padding: 6px 4px;
+      border: 1px solid #e2e8f0; background: #ffffff; border-radius: 18px;
+      width: 100%; height: 102px; padding: 8px 6px;
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      transition: var(--transition-smooth);
     }
-    .subkategori-btn img { width: 38px; height: 38px; object-fit: contain; }
+    .subkategori-grid > a:nth-child(4n+1) .subkategori-btn { background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #bfdbfe; }
+    .subkategori-grid > a:nth-child(4n+2) .subkategori-btn { background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%); border-color: #bbf7d0; }
+    .subkategori-grid > a:nth-child(4n+3) .subkategori-btn { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a; }
+    .subkategori-grid > a:nth-child(4n+4) .subkategori-btn { background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; }
+    .subkategori-btn img { width: 46px; height: 46px; object-fit: contain; }
     .subkategori-btn p {
-      font-size: 10px; font-weight: 700; text-align: center; color: var(--text-main);
+      font-size: 10.5px; font-weight: 700; text-align: center; color: var(--text-main);
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
-    /* Katalog Produk */
     #viewProductCatalog {
       background-color: var(--bg-base);
       min-height: 100dvh;
-      padding-bottom: 84px;
+      padding-bottom: 95px;
       font-family: 'Poppins', sans-serif;
     }
 
-    .catalog-container { width: 100%; max-width: var(--app-max-width); margin: 0 auto; }
+    .catalog-container {
+      width: 100%;
+      max-width: var(--app-max-width);
+      margin: 0 auto;
+    }
 
     .hero-banner {
       background: var(--primary-grad);
-      height: 96px;
-      border-radius: 0 0 18px 18px;
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px 14px;
+      height: 112px;
+      border-radius: 0 0 24px 24px;
+      padding: calc(1rem + env(safe-area-inset-top, 0px)) 1.15rem 1rem 1.15rem;
       color: #ffffff;
     }
 
     .app-card {
       background-color: var(--card-bg);
-      border-radius: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      padding: 12px;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 14px;
       border: 1px solid var(--border-color);
       color: var(--text-main);
     }
 
-    .overlap-card { margin-top: -36px; position: relative; z-index: 10; }
+    .overlap-card {
+      margin-top: -46px;
+      position: relative;
+      z-index: 10;
+    }
 
     .flat-input-wrapper {
       background-color: var(--soft-inset);
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border-color);
-      padding: 8px 12px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       width: 100%;
+      transition: border-color 0.2s;
     }
     .flat-input-wrapper:focus-within { border-color: var(--primary); }
 
     .flat-input {
-      background: transparent; border: none; outline: none; width: 100%;
-      font-size: 12.5px; font-weight: 600; color: var(--text-main);
+      background: transparent;
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
     }
     .flat-input::placeholder { font-weight: 400; color: var(--text-muted); }
 
     .flat-btn-icon {
-      background-color: var(--soft-inset); border-radius: 10px; border: 1px solid var(--border-color);
-      color: var(--primary); width: 36px; height: 36px; display: flex; align-items: center;
-      justify-content: center; cursor: pointer; flex-shrink: 0;
+      background-color: var(--soft-inset);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      color: var(--primary);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.2s;
     }
+    .flat-btn-icon:active { transform: scale(0.95); background: var(--border-color); }
 
     .btn-hero-glass {
-      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #ffffff; width: 32px; height: 32px; border-radius: 9px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
     .flat-img-wrapper {
-      background-color: var(--soft-inset); border-radius: 10px; border: 1px solid var(--border-color);
-      padding: 5px; display: flex; align-items: center; justify-content: center;
+      background-color: var(--soft-inset);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .flat-img-wrapper img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
+    .flat-img-wrapper img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
 
     .header-kategori-container {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 6px; scrollbar-width: none;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
     }
     .header-kategori-container::-webkit-scrollbar { display: none; }
 
     .kat-item-btn {
-      background-color: var(--soft-inset); border-radius: 16px; border: 1px solid var(--border-color);
-      color: var(--text-main); font-weight: 600; font-size: 11px; padding: 5px 12px;
-      white-space: nowrap; flex-shrink: 0;
+      background-color: var(--soft-inset);
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 11.5px;
+      padding: 6px 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: 0.2s;
     }
     .kat-item-btn.active, .kat-item-btn:hover {
-      background: var(--primary); color: #ffffff; border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
     }
 
-    .d-grid-1 { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
-    .d-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .d-grid-1 { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    .d-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 
     .product-card {
-      background: var(--card-bg); border-radius: 12px; padding: 10px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); transition: 0.18s;
-      border: 1px solid var(--border-color); cursor: pointer;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
+      transition: 0.2s;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
     }
-    .product-card:hover { border-color: var(--primary); }
 
-    .product-card-top { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
-    .product-img { width: 26px; height: 26px; object-fit: contain; border-radius: 50%; background: var(--soft-inset); padding: 2px; flex-shrink: 0; }
-    .product-title { font-size: 12px; font-weight: 600; color: var(--text-main); line-height: 1.25; flex: 1; }
+    .product-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50px;
+      height: 55%;
+      background-image: radial-gradient(circle, rgba(37, 99, 235, 0.16) 2px, transparent 2px);
+      background-size: 6px 6px;
+      background-repeat: repeat;
+      mask-image: linear-gradient(to left, black, rgba(0, 0, 0, 0.2));
+      -webkit-mask-image: linear-gradient(to left, black, rgba(0, 0, 0, 0.2));
+      pointer-events: none;
+      z-index: 0;
+    }
 
-    .product-price-section { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-    .price-real { font-size: 13px; font-weight: 700; color: var(--primary); }
-    .prod-code-tag { font-size: 9px; color: var(--text-muted); }
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .product-card-top {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: var(--soft-inset);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .product-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .product-price-section {
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .price-real {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .prod-code-tag {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
 
     .pill-button {
-      background: var(--soft-inset); border: 1px solid var(--border-color); color: var(--text-main);
-      border-radius: 16px; padding: 3px 10px; font-size: 10.5px; font-weight: 600; cursor: pointer;
+      background: var(--soft-inset);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 20px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .bottom-sheet-content { background-color: #ffffff; border-radius: 20px 20px 0 0; padding: 16px; }
-    .drag-line { width: 36px; height: 4px; background-color: #cbd5e1; border-radius: 99px; margin: 0 auto 12px auto; }
+    .bottom-sheet-content {
+      background-color: #ffffff;
+      border-radius: 24px 24px 0 0;
+      padding: 20px;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+    }
+    .drag-line { width: 40px; height: 4px; background-color: #cbd5e1; border-radius: 99px; margin: 0 auto 14px auto; }
 
-    /* Bottom Nav */
     .bottom-nav-5 {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: var(--app-max-width); z-index: 10050;
-      background: #ffffff; border-top: 1px solid #e2e8f0;
-      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 5px 4px calc(5px + env(safe-area-inset-bottom, 0px)) 4px;
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--app-max-width);
+      z-index: 10050;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 4px calc(7px + env(safe-area-inset-bottom, 0px)) 4px;
     }
 
     .bnav-item {
-      border: none; background: transparent; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 2px; color: #64748b;
-      font-size: 9.5px; font-weight: 700; padding: 3px 2px; cursor: pointer;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
     }
-    .bnav-item i { font-size: 15px; }
-    .bnav-item.active { color: var(--my-color); }
 
-    .tab-page-wrapper { padding: calc(14px + env(safe-area-inset-top, 0px)) 12px 24px 12px; max-width: var(--app-max-width); margin: 0 auto; }
-    .stat-card-white { background: #ffffff; border-radius: 14px; padding: 12px; border: 1px solid var(--border-color); }
+    .bnav-item i {
+      font-size: 16px;
+      transition: 0.2s;
+    }
+
+    .bnav-item.active {
+      color: var(--my-color);
+    }
+
+    .bnav-item.active i {
+      transform: translateY(-2px);
+    }
+
+    .tab-page-wrapper {
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 14px 30px 14px;
+      max-width: var(--app-max-width);
+      margin: 0 auto;
+    }
+
+    .stat-card-white {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
   </style>
 </head>
 
@@ -686,10 +873,10 @@
   <div id="authGateScreen">
     <div class="auth-card animate__animated animate__fadeInUp">
       <div class="auth-logo-wrap">
-        <img src="https://neropict.wordpress.com/wp-content/uploads/2025/03/6953251.png" alt="Logo" style="width:34px;height:34px;object-fit:contain;">
+        <img src="https://neropict.wordpress.com/wp-content/uploads/2025/03/6953251.png" alt="Logo" style="width:38px;height:38px;object-fit:contain;">
       </div>
-      <h5 class="text-center fw-bold mb-1" style="font-size:16px;color:#0f172a;">Mitratop Kuota</h5>
-      <p class="text-center mb-3" style="font-size:11px;color:#64748b;">Masuk atau daftar akun agen untuk membuka beranda</p>
+      <h5 class="text-center fw-bold mb-1" style="font-size:17px;color:#0f172a;">Mitratop Kuota</h5>
+      <p class="text-center mb-3" style="font-size:11.5px;color:#64748b;">Masuk atau daftar akun agen untuk membuka beranda</p>
 
       <div class="auth-tabs">
         <button type="button" class="auth-tab-btn active" id="tabBtnLogin" onclick="switchAuthTab('login')">Masuk Akun</button>
@@ -698,12 +885,12 @@
 
       <form id="formLoginGate" onsubmit="submitLoginGate(event)">
         <div class="mb-2">
-          <label class="form-label fw-bold mb-1" style="font-size:11px;">Nomor HP / WhatsApp</label>
+          <label class="form-label fw-bold mb-1" style="font-size:11.5px;">Nomor HP / WhatsApp</label>
           <input type="tel" id="loginPhoneInput" class="auth-input" placeholder="08xxxxxxxxxx" required>
         </div>
         <div class="mb-3">
-          <label class="form-label fw-bold mb-1" style="font-size:11px;">PIN Keamanan</label>
-          <input type="password" id="loginPinInput" class="auth-input" placeholder="Masukkan PIN" required>
+          <label class="form-label fw-bold mb-1" style="font-size:11.5px;">PIN Keamanan</label>
+          <input type="password" id="loginPinInput" class="auth-input" placeholder="Masukkan PIN (contoh: 6691)" required>
         </div>
         <button type="submit" class="btn-auth-submit" id="btnLoginSubmit">
           <i class="fa-solid fa-right-to-bracket me-1"></i> Masuk ke Beranda
@@ -712,15 +899,15 @@
 
       <form id="formRegisterGate" class="d-none" onsubmit="submitRegisterGate(event)">
         <div class="mb-2">
-          <label class="form-label fw-bold mb-1" style="font-size:11px;">Nama Lengkap / Konter</label>
+          <label class="form-label fw-bold mb-1" style="font-size:11.5px;">Nama Lengkap / Konter</label>
           <input type="text" id="regNamaInput" class="auth-input" placeholder="Contoh: Abubakar Cell" required>
         </div>
         <div class="mb-2">
-          <label class="form-label fw-bold mb-1" style="font-size:11px;">Nomor HP / WhatsApp</label>
+          <label class="form-label fw-bold mb-1" style="font-size:11.5px;">Nomor HP / WhatsApp</label>
           <input type="tel" id="regPhoneInput" class="auth-input" placeholder="08xxxxxxxxxx" required>
         </div>
         <div class="mb-3">
-          <label class="form-label fw-bold mb-1" style="font-size:11px;">Buat PIN (4-6 digit)</label>
+          <label class="form-label fw-bold mb-1" style="font-size:11.5px;">Buat PIN (4-6 digit)</label>
           <input type="password" id="regPinInput" class="auth-input" placeholder="Minimal 4 digit" required>
         </div>
         <button type="submit" class="btn-auth-submit" id="btnRegisterSubmit">
@@ -732,15 +919,16 @@
 
   <!-- ================= 1. HALAMAN HOME (BERANDA) ================= -->
   <div id="pageHome" class="app-view">
-    <div class="ppob-topbar">
-      <div class="ppob-user-greet">
-        <span>Hai, <span id="homeUserName">Member</span></span>
-        <div class="membership-badge" onclick="tampilPanduanLevel()">
-          <i class="fa-solid fa-crown"></i> <span id="user_level">AGEN</span>
-        </div>
+    <div class="fixed-header d-flex align-items-center justify-content-between">
+      <div class="branding">
+        <h5>Hai, <span id="homeUserName">Member</span>
+          <div class="membership-badge" onclick="tampilPanduanLevel()">
+            <i class="fa-solid fa-crown"></i> <span id="user_level">AGEN</span>
+          </div>
+        </h5>
       </div>
-      <div class="topbar-actions">
-        <button type="button" class="btn-light-toggle" onclick="toggleManualLight()" title="Mode Kecerahan">
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn-light-toggle" onclick="toggleManualLight()" title="Ubah Mode Kecerahan">
           <i class="fa-solid fa-sun" id="lightToggleIcon"></i>
         </button>
         <button type="button" class="btn-light-toggle" onclick="switchBottomTab('notifikasi')" title="Notifikasi">
@@ -749,83 +937,94 @@
       </div>
     </div>
 
-    <div class="ppob-main-wrap">
-      <!-- Kartu Saldo, Poin & Aksi Cepat -->
-      <div class="wallet-card">
-        <div class="wallet-top-row">
-          <div class="wallet-col" onclick="bukaModalDeposit('QRIS')">
-            <div class="wallet-label">
-              <span class="wallet-label-left">
-                <img src="https://cdn-icons-png.flaticon.com/128/2211/2211093.png" alt="Saldo">
-                <span>Saldo Kamu</span>
-              </span>
+    <div class="header-kobodeveloper-x1">
+      <div class="container pt-1">
+        <div class="kobodeveloper-box-topup" style="margin-top: 0;">
+          <div class="saldo-poin-grid">
+            <div onclick="bukaModalDeposit('QRIS')" class="kobodeveloper-sal">
+              <div class="d-flex align-items-center">
+                <div class="iconsal">
+                  <img src="https://cdn-icons-png.flaticon.com/128/2211/2211093.png" alt="Saldo">
+                </div>
+                <div class="textsal">
+                  <h5>Total Saldo Kamu</h5>
+                </div>
+              </div>
+              <p id="kobodeveloper_saldo">Rp 0</p>
             </div>
-            <p id="kobodeveloper_saldo">Rp 0</p>
-          </div>
 
-          <div class="wallet-divider"></div>
-
-          <div class="wallet-col">
-            <div class="wallet-label">
-              <span class="wallet-label-left">
-                <img src="https://cdn-icons-png.flaticon.com/128/4625/4625155.png" alt="Poin">
-                <span>Poin Agen</span>
-              </span>
-              <button type="button" class="btn-info-poin" onclick="tampilPanduanPoin()" title="Panduan Poin">
-                <i class="fa-solid fa-circle-question"></i>
-              </button>
+            <div class="kobodeveloper-sal">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                  <div class="iconsal">
+                    <img src="https://cdn-icons-png.flaticon.com/128/4625/4625155.png" alt="Poin">
+                  </div>
+                  <div class="textsal">
+                    <h5>Poin Agen Kamu</h5>
+                  </div>
+                </div>
+                <button type="button" class="btn-info-poin" onclick="tampilPanduanPoin()" title="Panduan Poin">
+                  <i class="fa-solid fa-circle-question"></i>
+                </button>
+              </div>
+              <p id="kobodeveloper_poin">Rp 0</p>
             </div>
-            <p id="kobodeveloper_poin">Rp 0</p>
           </div>
         </div>
 
-        <div class="quick-action-row">
-          <button type="button" class="q-btn" onclick="bukaModalDeposit('QRIS')">
-            <img src="https://cdn-icons-png.flaticon.com/128/7753/7753891.png" alt="Top Up">
-            <span>Top Up</span>
-          </button>
+        <div class="kobodeveloper-box-topup">
+          <div class="kobodeveloper-grid4">
+            <button type="button" class="button" onclick="bukaModalDeposit('QRIS')">
+              <img src="https://cdn-icons-png.flaticon.com/128/7753/7753891.png" alt="Top Up">
+              <p>Top Up</p>
+            </button>
 
-          <button type="button" class="q-btn" onclick="bukaModalDeposit('QRIS')">
-            <img src="https://cdn-icons-png.flaticon.com/128/2489/2489756.png" alt="QRIS">
-            <span>QRIS</span>
-          </button>
+            <button type="button" class="button" onclick="bukaBantuanWa()">
+              <div class="wa-icon-wrapper" style="margin-right: 3px;">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.48 2 2 6.48 2 12C2 13.81 2.49 15.5 3.34 16.97L2.05 21.71L6.9 20.44C8.33 21.23 9.97 21.67 11.69 21.67C17.21 21.67 21.69 17.19 21.69 11.67C21.69 6.15 17.21 2 12 2Z" fill="var(--my-color)"/>
+                  <path d="M17.47 14.38C17.24 14.27 16.11 13.71 15.9 13.63C15.69 13.55 15.54 13.51 15.39 13.74C15.24 13.97 14.81 14.48 14.68 14.63C14.55 14.78 14.42 14.8 14.19 14.68C13.96 14.57 12.99 14.25 11.84 13.22C10.94 12.42 10.33 11.43 10.18 11.17C10.03 10.91 10.16 10.77 10.28 10.65C10.38 10.55 10.51 10.38 10.63 10.24C10.75 10.1 10.79 9.99 10.87 9.83C10.95 9.67 10.91 9.53 10.85 9.41C10.79 9.29 10.34 8.18 10.15 7.72C9.97 7.27 9.78 7.33 9.64 7.32C9.51 7.31 9.36 7.31 9.21 7.31C9.06 7.31 8.81 7.37 8.6 7.6C8.39 7.83 7.8 8.38 7.8 9.51C7.8 10.64 8.62 11.73 8.74 11.89C8.86 12.05 10.36 14.36 12.66 15.35C13.21 15.59 13.63 15.73 13.97 15.84C14.52 16.01 15.02 15.99 15.42 15.93C15.87 15.86 16.81 15.36 17.01 14.8C17.21 14.24 17.21 13.76 17.15 13.66C17.09 13.56 16.94 13.5 16.71 13.38V14.38H17.47Z" fill="#ffffff"/>
+                </svg>
+                <span class="status-on-dot"></span>
+              </div>
+              <p>Bantuan</p>
+            </button>
 
-          <button type="button" class="q-btn" onclick="bukaModalTransferSaldo()">
-            <img src="https://cdn-icons-png.flaticon.com/128/2211/2211093.png" alt="Transfer">
-            <span>Transfer</span>
-          </button>
-
-          <button type="button" class="q-btn" onclick="bukaBantuanWa()">
-            <div class="wa-icon-wrapper">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M12 2C6.48 2 2 6.48 2 12C2 13.81 2.49 15.5 3.34 16.97L2.05 21.71L6.9 20.44C8.33 21.23 9.97 21.67 11.69 21.67C17.21 21.67 21.69 17.19 21.69 11.67C21.69 6.15 17.21 2 12 2Z" fill="#22c55e"/>
-                <path d="M17.47 14.38C17.24 14.27 16.11 13.71 15.9 13.63C15.69 13.55 15.54 13.51 15.39 13.74C15.24 13.97 14.81 14.48 14.68 14.63C14.55 14.78 14.42 14.8 14.19 14.68C13.96 14.57 12.99 14.25 11.84 13.22C10.94 12.42 10.33 11.43 10.18 11.17C10.03 10.91 10.16 10.77 10.28 10.65C10.38 10.55 10.51 10.38 10.63 10.24C10.75 10.1 10.79 9.99 10.87 9.83C10.95 9.67 10.91 9.53 10.85 9.41C10.79 9.29 10.34 8.18 10.15 7.72C9.97 7.27 9.78 7.33 9.64 7.32C9.51 7.31 9.36 7.31 9.21 7.31C9.06 7.31 8.81 7.37 8.6 7.6C8.39 7.83 7.8 8.38 7.8 9.51C7.8 10.64 8.62 11.73 8.74 11.89C8.86 12.05 10.36 14.36 12.66 15.35C13.21 15.59 13.63 15.73 13.97 15.84C14.52 16.01 15.02 15.99 15.42 15.93C15.87 15.86 16.81 15.36 17.01 14.8C17.21 14.24 17.21 13.76 17.15 13.66C17.09 13.56 16.94 13.5 16.71 13.38V14.38H17.47Z" fill="#ffffff"/>
-              </svg>
-              <span class="status-on-dot"></span>
-            </div>
-            <span>CS WA</span>
-          </button>
+            <button type="button" class="button" onclick="tampilPanduanPoin()">
+              <img src="https://cdn-icons-png.flaticon.com/128/2489/2489756.png" alt="Tukar Poin">
+              <p>Tukar Poin</p>
+            </button>
+          </div>
         </div>
       </div>
+    </div>
 
-      <!-- Pintasan Agen -->
-      <div class="sub-shortcut-bar">
-        <button type="button" class="agen-plain-btn" onclick="bukaModalDaftarAgen()"><p>+Agen</p></button>
-        <button type="button" class="agen-plain-btn" onclick="bukaModalTransferSaldo()"><p>+Saldo</p></button>
-        <button type="button" class="agen-plain-btn" onclick="tampilPanduanLevel()"><p>Level</p></button>
-        <button type="button" class="agen-plain-btn" onclick="bukaModalDeposit('TRANSFER')"><p>Bank</p></button>
-        <button type="button" class="agen-plain-btn" onclick="tampilPanduanPoin()"><p>Poin</p></button>
+    <div class="container">
+      <div class="section-shell">
+        <div class="section-shell-inner">
+          <div class="kobodeveloper-grid3">
+            <button type="button" class="agen-plain-btn" onclick="bukaModalDaftarAgen()"><p>+Agen</p></button>
+            <button type="button" class="agen-plain-btn" onclick="bukaModalTransferSaldo()"><p>+saldo</p></button>
+            <button type="button" class="agen-plain-btn" onclick="tampilPanduanLevel()"><p>Level</p></button>
+            <button type="button" class="agen-plain-btn" onclick="bukaModalDeposit('QRIS')"><p>QRIS</p></button>
+            <button type="button" class="agen-plain-btn" onclick="bukaModalDeposit('TRANSFER')"><p>Bank</p></button>
+          </div>
+        </div>
       </div>
+    </div>
 
-      <!-- Banner Promosi -->
-      <div class="referral-banner-stage">
-        <img src="https://i.ibb.co.com/rK84ZpMM/1796118982412.jpg" alt="Banner 1" class="referral-banner-slide active">
-        <img src="https://i.ibb.co.com/XHJS6X5/1796119079923.jpg" alt="Banner 2" class="referral-banner-slide">
-        <img src="https://i.ibb.co.com/Jwg06DKt/1796119285399.jpg" alt="Banner 3" class="referral-banner-slide">
+    <div class="large-banner-shell">
+      <div class="container large-banner-content">
+        <div class="referral-banner-stage">
+          <img src="https://i.ibb.co.com/rK84ZpMM/1796118982412.jpg" alt="Banner 1" class="referral-banner-slide active">
+          <img src="https://i.ibb.co.com/XHJS6X5/1796119079923.jpg" alt="Banner 2" class="referral-banner-slide">
+          <img src="https://i.ibb.co.com/Jwg06DKt/1796119285399.jpg" alt="Banner 3" class="referral-banner-slide">
+        </div>
       </div>
+    </div>
 
-      <!-- Grid Layanan PPOB -->
-      <div class="service-card">
+    <div class="large-banner-shell">
+      <div class="container large-banner-content">
         <p class="kobodeveloper-capt">Isi Ulang & Pembayaran</p>
         <div class="kobodeveloper-list2">
           <button type="button" class="button2" onclick="openServiceView({ mode: 'pulsa', title: 'PULSA', keyword: 'pulsa', icon: 'https://images.bukaolshop.com/hosting/91460/522d4840ae76458342.png' })">
@@ -889,47 +1088,58 @@
           </button>
         </div>
       </div>
+    </div>
 
-      <!-- Info Berjalan -->
-      <div class="kobodeveloper-bantuan">
-        <i class="fas fa-bullhorn" style="font-size: 12px; margin-right: 7px; color: var(--my-color);"></i>
-        <div class="ticker-wrap">
-          <div class="ticker-text">Deposit tanpa biaya admin • Harga agen kompetitif • Proses transaksi otomatis 24 jam.</div>
+    <div class="container">
+      <div class="section-shell">
+        <div class="section-shell-inner">
+          <div class="kobodeveloper-bantuan">
+            <i class="fas fa-bullhorn" style="font-size: 12.5px; margin-right: 7px; color: var(--my-color);"></i>
+            <div class="ticker-wrap">
+              <div class="ticker-text">Deposit tanpa biaya admin. Harga terbaik. Transaksi detikan.</div>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
 
-      <!-- Keamanan Ringkas -->
-      <div class="secure-compact">
-        <div class="header-scure">
-          <img src="https://neropict.wordpress.com/wp-content/uploads/2025/03/6953251.png" alt="" class="shield-img">
-          <div class="w-100">
-            <h5>Mitratop Kuota</h5>
-            <p>Protection System</p>
+    <div class="bottom-banner-cover">
+      <div class="container bottom-banner-content">
+        <div class="bottom-layer-shell">
+          <div class="secure">
+            <div class="header-scure">
+              <img src="https://neropict.wordpress.com/wp-content/uploads/2025/03/6953251.png" alt="" class="shield-img">
+              <div class="w-100">
+                <h5>Mitratop Kuota</h5>
+                <p>Protection System</p>
+              </div>
+              <div class="lindungi">
+                <button type="button">
+                  <img src="https://neropict.wordpress.com/wp-content/uploads/2025/03/1161490.png" alt="">
+                  <h5>🔒</h5>
+                </button>
+              </div>
+            </div>
+            <div class="name-percent">
+              <div class="text-container">
+                <span>Jaga Kerahasiaan Akunmu</span>
+                <span>Buat PIN Transaksi Agar Lebih Aman</span>
+                <span>Jangan Berikan Kode OTP Kepada Siapapun</span>
+                <span>Kami Menjamin Kerahasiaan Datamu</span>
+                <span>Transaksi Dipantau 24 Jam</span>
+              </div>
+            </div>
           </div>
-          <div class="lindungi">
-            <button type="button">
-              <img src="https://neropict.wordpress.com/wp-content/uploads/2025/03/1161490.png" alt="">
-              <h5>🔒</h5>
-            </button>
-          </div>
-        </div>
-        <div class="name-percent">
-          <div class="text-container">
-            <span>Jaga Kerahasiaan Akunmu</span>
-            <span>Buat PIN Transaksi Agar Lebih Aman</span>
-            <span>Jangan Berikan Kode OTP Kepada Siapapun</span>
-            <span>Kami Menjamin Kerahasiaan Datamu</span>
-            <span>Transaksi Dipantau 24 Jam</span>
-          </div>
-        </div>
-        <div class="bottom-secure">
-          <div>
-            <img src="https://cdn-icons-png.flaticon.com/128/3306/3306623.png" alt="">
-            <p>Keuangan Aman</p>
-          </div>
-          <div>
-            <img src="https://cdn-icons-png.flaticon.com/128/3306/3306551.png" alt="">
-            <p>Aktivitas Terlindungi</p>
+
+          <div class="bottom-secure">
+            <div>
+              <img src="https://cdn-icons-png.flaticon.com/128/3306/3306623.png" alt="">
+              <p>Keuangan Aman</p>
+            </div>
+            <div>
+              <img src="https://cdn-icons-png.flaticon.com/128/3306/3306551.png" alt="">
+              <p>Aktivitas Terlindungi</p>
+            </div>
           </div>
         </div>
       </div>
@@ -942,52 +1152,52 @@
       <div class="hero-banner d-flex align-items-start justify-content-between">
         <div class="d-flex align-items-center gap-2 min-w-0">
           <button type="button" class="btn-hero-glass flex-shrink-0" onclick="switchBottomTab('home')" title="Kembali ke Beranda">
-            <i class="fa-solid fa-arrow-left" style="font-size:13px;"></i>
+            <i class="fa-solid fa-arrow-left" style="font-size:14px;"></i>
           </button>
           <div class="min-w-0">
-            <p class="mb-0 opacity-75" style="font-size:10.5px;" id="subTitleTop">Layanan PPOB</p>
-            <p class="mb-0 fw-bold text-truncate" style="font-size:14.5px;" id="textTop">PULSA</p>
+            <p class="mb-0 opacity-75" style="font-size:11px;font-weight:500;" id="subTitleTop">Layanan PPOB</p>
+            <p class="mb-0 fw-bold text-truncate" style="font-size:15.5px;" id="textTop">PULSA</p>
           </div>
         </div>
         <button type="button" class="btn-hero-glass flex-shrink-0" onclick="reloadCatalogFromServer()" title="Segarkan Katalog">
-          <i class="fa-solid fa-rotate" style="font-size:12px;"></i>
+          <i class="fa-solid fa-rotate" style="font-size:13px;"></i>
         </button>
       </div>
 
       <section class="px-3">
-        <div class="app-card overlap-card mb-2">
-          <div class="d-flex align-items-center mb-2">
-            <div class="flat-img-wrapper flex-shrink-0" style="width: 38px; height: 38px;">
+        <div class="app-card overlap-card mb-3">
+          <div class="d-flex align-items-center mb-3">
+            <div class="flat-img-wrapper flex-shrink-0" style="width: 42px; height: 42px;">
               <img src="https://ppobqita.my.id/assets/icon/home/pulsa.png" id="imgTop" alt="ikon">
             </div>
             <div class="ms-2 min-w-0">
-              <p class="fw-bold text-dark mb-0 text-truncate" style="font-size:13px;" id="cardBannerTitle">PULSA</p>
-              <p class="text-muted mb-0" style="font-size:10.5px;" id="cardBannerSub">Masukkan nomor tujuan untuk melanjutkan</p>
+              <p class="fw-bold text-dark mb-0 text-truncate" style="font-size:13.5px;" id="cardBannerTitle">PULSA</p>
+              <p class="text-muted mb-0" style="font-size:11px;" id="cardBannerSub">Masukkan nomor tujuan untuk melanjutkan</p>
             </div>
           </div>
 
-          <p class="fw-bold mb-1" style="font-size:10.5px;color:#64748b;" id="labelInput1">Nomor HP / Tujuan</p>
-          <div class="d-flex align-items-center" style="gap: 6px;">
+          <p class="fw-bold mb-1 ms-1" style="font-size:11px;color:#64748b;" id="labelInput1">Nomor HP / Tujuan</p>
+          <div class="d-flex align-items-center" style="gap: 8px;">
             <div class="flat-input-wrapper flex-grow-1">
               <input type="text" class="flat-input" id="nomoId" placeholder="08xxxxxxxxxxx" autocomplete="off">
-              <i id="starIcon" class="fa-regular fa-star ms-2" style="font-size: 14px; color: #64748b; cursor:pointer;" onclick="toggleSimpanNomor()"></i>
+              <i id="starIcon" class="fa-regular fa-star ms-2" style="font-size: 15px; color: #64748b; cursor:pointer;" onclick="toggleSimpanNomor()"></i>
             </div>
             <input type="file" id="fileInput" style="display:none" accept="image/*" onchange="previewImage(event)">
             <button type="button" class="flat-btn-icon" id="btnScanOcr" onclick="getGaleri()" title="Pindai dari Gambar">
-              <i class="fa-solid fa-camera" style="font-size:13px;"></i>
+              <i class="fa-solid fa-camera" style="font-size:14px;"></i>
             </button>
           </div>
 
           <div id="mlZoneBox" class="mt-2 d-none">
-            <label class="fw-bold mb-1" style="font-size:10.5px;color:#64748b;">Zone / Server ID Mobile Legends</label>
+            <label class="fw-bold mb-1 ms-1" style="font-size:11px;color:#64748b;">Zone / Server ID Mobile Legends</label>
             <div class="flat-input-wrapper">
-              <input type="tel" class="flat-input" id="mlZoneId" placeholder="Contoh: 2145" autocomplete="off">
+              <input type="tel" class="flat-input" id="mlZoneId" placeholder="Contoh: 2145 (4-5 digit)" autocomplete="off">
             </div>
           </div>
 
-          <div id="riwayatNomor" class="mt-2 d-flex flex-wrap" style="gap: 5px;"></div>
-          <div id="ocrResult" class="d-flex flex-wrap mt-2" style="gap:5px;"></div>
-          <p id="ocrInfo" class="text-primary fw-bold mt-2 mb-0 d-none" style="font-size:10.5px;">Memeriksa gambar...</p>
+          <div id="riwayatNomor" class="mt-2 d-flex flex-wrap" style="gap: 6px;"></div>
+          <div id="ocrResult" class="d-flex flex-wrap mt-2" style="gap:6px;"></div>
+          <p id="ocrInfo" class="text-primary fw-bold mt-2 mb-0 d-none" style="font-size:11px;">Memeriksa gambar...</p>
         </div>
       </section>
 
@@ -997,9 +1207,9 @@
 
           <div class="d-flex align-items-center justify-content-between pt-1">
             <div class="dropdown">
-              <p class="fw-bold m-0 d-flex align-items-center" style="font-size:11.5px;cursor: pointer;" data-bs-toggle="dropdown">
+              <p class="fw-bold m-0 d-flex align-items-center" style="font-size:12px;cursor: pointer;" data-bs-toggle="dropdown">
                 <span id="namaPil">Termurah</span>
-                <i class="fa-solid fa-chevron-down ms-2 text-primary" style="font-size:9.5px;"></i>
+                <i class="fa-solid fa-chevron-down ms-2 text-primary" style="font-size:10px;"></i>
               </p>
               <ul class="dropdown-menu shadow-sm mt-2">
                 <li><button type="button" class="dropdown-item" onclick="rubahData('Termurah')">Termurah</button></li>
@@ -1008,16 +1218,16 @@
                 <li><button type="button" class="dropdown-item" onclick="rubahData('Z-A')">Z - A</button></li>
               </ul>
             </div>
-            <div class="d-flex align-items-center" style="gap: 12px;">
-              <i class="fa-solid fa-list text-primary" style="font-size:13px;cursor:pointer;" id="imgTampilan" onclick="rubahTampilan()"></i>
-              <i class="fa-regular fa-image text-primary" style="font-size:13px;cursor:pointer;" id="imgGambar" onclick="rubahGambar()"></i>
-              <i class="fa-solid fa-magnifying-glass text-primary" style="font-size:13px;cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne"></i>
+            <div class="d-flex align-items-center" style="gap: 14px;">
+              <i class="fa-solid fa-list text-primary" style="font-size:14px;cursor:pointer;" id="imgTampilan" onclick="rubahTampilan()"></i>
+              <i class="fa-regular fa-image text-primary" style="font-size:14px;cursor:pointer;" id="imgGambar" onclick="rubahGambar()"></i>
+              <i class="fa-solid fa-magnifying-glass text-primary" style="font-size:14px;cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne"></i>
             </div>
           </div>
 
           <div class="collapse mt-2" id="flush-collapseOne">
-            <div class="flat-input-wrapper mt-1" style="padding: 7px 12px;">
-              <input type="search" class="flat-input" style="font-size:11.5px;" placeholder="Cari Produk / Nominal..." id="search">
+            <div class="flat-input-wrapper mt-1" style="padding: 8px 14px;">
+              <input type="search" class="flat-input" style="font-size:12px;" placeholder="Cari Produk / Nominal..." id="search">
             </div>
           </div>
         </div>
@@ -1031,7 +1241,7 @@
   <div id="pageRiwayat" class="app-view d-none">
     <div class="tab-page-wrapper">
       <div class="d-flex align-items-center justify-content-between mb-3">
-        <h5 class="fw-bold m-0" style="font-size:15px;">Riwayat Transaksi</h5>
+        <h5 class="fw-bold m-0" style="font-size:16px;">Riwayat Transaksi</h5>
         <span class="badge bg-primary rounded-pill" id="badgeTotalTrx">0 Transaksi</span>
       </div>
       <div id="riwayatListContainer"></div>
@@ -1041,37 +1251,37 @@
   <!-- ================= 4. TAB REKAP ================= -->
   <div id="pageRekap" class="app-view d-none">
     <div class="tab-page-wrapper">
-      <h5 class="fw-bold mb-3" style="font-size:15px;">Rekap Laporan Agen</h5>
+      <h5 class="fw-bold mb-3" style="font-size:16px;">Rekap Laporan Agen</h5>
       <div class="row g-2 mb-3">
         <div class="col-6">
           <div class="stat-card-white">
-            <p style="font-size:10.5px;color:#64748b;">Total Transaksi</p>
+            <p style="font-size:11px;color:#64748b;">Total Transaksi</p>
             <h5 class="fw-bold mt-1 mb-0" id="rekapCountTrx">0</h5>
           </div>
         </div>
         <div class="col-6">
           <div class="stat-card-white">
-            <p style="font-size:10.5px;color:#64748b;">Total Belanja Produk</p>
+            <p style="font-size:11px;color:#64748b;">Total Belanja Produk</p>
             <h5 class="fw-bold mt-1 mb-0 text-primary" id="rekapTotalBelanja">Rp 0</h5>
           </div>
         </div>
         <div class="col-6">
           <div class="stat-card-white">
-            <p style="font-size:10.5px;color:#64748b;">Total Top Up / Deposit</p>
+            <p style="font-size:11px;color:#64748b;">Total Top Up / Deposit</p>
             <h5 class="fw-bold mt-1 mb-0 text-success" id="rekapTotalDeposit">Rp 0</h5>
           </div>
         </div>
         <div class="col-6">
           <div class="stat-card-white">
-            <p style="font-size:10.5px;color:#64748b;">Saldo Aktif Sekarang</p>
+            <p style="font-size:11px;color:#64748b;">Saldo Aktif Sekarang</p>
             <h5 class="fw-bold mt-1 mb-0" id="rekapSaldoAktif">Rp 0</h5>
           </div>
         </div>
       </div>
       <div class="stat-card-white">
-        <h6 class="fw-bold mb-1" style="font-size:12.5px;">Ringkasan Aktivitas</h6>
-        <p style="font-size:11.5px;color:#475569;line-height:1.5;">
-          Semua transaksi produk, deposit saldo, dan transfer antar agen tercatat langsung ke Google Spreadsheet <b>Mitratop Kuota</b>.
+        <h6 class="fw-bold mb-2" style="font-size:13px;">Ringkasan Aktivitas</h6>
+        <p style="font-size:12px;color:#475569;line-height:1.6;">
+          Semua transaksi produk, deposit saldo, dan transfer antar agen tercatat langsung ke Google Spreadsheet <b>Mitratop Kuota</b> serta tersinkron dengan akun Anda.
         </p>
       </div>
     </div>
@@ -1081,8 +1291,8 @@
   <div id="pageNotifikasi" class="app-view d-none">
     <div class="tab-page-wrapper">
       <div class="d-flex align-items-center justify-content-between mb-3">
-        <h5 class="fw-bold m-0" style="font-size:15px;">Notifikasi & Info</h5>
-        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" style="font-size:10.5px;" onclick="bersihkanNotifikasi()">Bersihkan</button>
+        <h5 class="fw-bold m-0" style="font-size:16px;">Notifikasi & Info</h5>
+        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" style="font-size:11px;" onclick="bersihkanNotifikasi()">Bersihkan</button>
       </div>
       <div id="notifikasiListContainer"></div>
     </div>
@@ -1091,36 +1301,36 @@
   <!-- ================= 6. TAB AKUN ================= -->
   <div id="pageAkun" class="app-view d-none">
     <div class="tab-page-wrapper">
-      <h5 class="fw-bold mb-3" style="font-size:15px;">Akun Member</h5>
+      <h5 class="fw-bold mb-3" style="font-size:16px;">Akun Member</h5>
       <div class="stat-card-white mb-3">
         <div class="d-flex align-items-center gap-3 mb-3">
-          <div style="width:46px;height:46px;border-radius:12px;background:#e2e8f0;color:var(--my-color);display:flex;align-items:center;justify-content:center;font-size:20px;">
+          <div style="width:52px;height:52px;border-radius:16px;background:#dbeafe;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:22px;">
             <i class="fa-solid fa-user-shield"></i>
           </div>
           <div>
             <h6 class="fw-bold mb-0" id="akunNamaDisplay">Member</h6>
-            <p style="font-size:11.5px;color:#64748b;" id="akunPhoneDisplay">-</p>
+            <p style="font-size:12px;color:#64748b;" id="akunPhoneDisplay">-</p>
             <span class="badge bg-primary mt-1" id="akunLevelDisplay">AGEN</span>
           </div>
         </div>
-        <div class="d-flex justify-content-between py-2 border-top" style="font-size:12px;">
+        <div class="d-flex justify-content-between py-2 border-top" style="font-size:12.5px;">
           <span class="text-muted">Saldo Aktif</span>
           <strong id="akunSaldoDisplay">Rp 0</strong>
         </div>
-        <div class="d-flex justify-content-between py-2 border-top" style="font-size:12px;">
+        <div class="d-flex justify-content-between py-2 border-top" style="font-size:12.5px;">
           <span class="text-muted">Status Server</span>
-          <strong class="text-success">Terhubung</strong>
+          <strong class="text-success">Terhubung (GAS OkeConnect)</strong>
         </div>
       </div>
 
       <div class="d-grid gap-2">
-        <button type="button" class="btn btn-primary rounded-3 fw-bold py-2" style="font-size:12.5px;" onclick="syncMemberProfile(true)">
+        <button type="button" class="btn btn-primary rounded-4 fw-bold py-2" style="font-size:13px;" onclick="syncMemberProfile(true)">
           <i class="fa-solid fa-rotate me-1"></i> Sinkronkan Saldo Terbaru
         </button>
-        <button type="button" class="btn btn-outline-primary rounded-3 fw-bold py-2" style="font-size:12.5px;" onclick="bukaModalDeposit('QRIS')">
+        <button type="button" class="btn btn-outline-primary rounded-4 fw-bold py-2" style="font-size:13px;" onclick="bukaModalDeposit('QRIS')">
           <i class="fa-solid fa-wallet me-1"></i> Isi Saldo / Deposit
         </button>
-        <button type="button" class="btn btn-outline-danger rounded-3 fw-bold py-2" style="font-size:12.5px;" onclick="logoutMember()">
+        <button type="button" class="btn btn-outline-danger rounded-4 fw-bold py-2" style="font-size:13px;" onclick="logoutMember()">
           <i class="fa-solid fa-right-from-bracket me-1"></i> Keluar / Ganti Akun
         </button>
       </div>
@@ -1131,8 +1341,8 @@
   <section class="offcanvas offcanvas-bottom h-auto" id="detailCanv" tabindex="-1">
     <div class="bottom-sheet-content">
       <div class="drag-line"></div>
-      <div class="text-center mb-2 pb-2" style="border-bottom: 1px dashed #cbd5e1;">
-        <p class="fw-bold text-dark m-0" style="font-size:14px;" id="checkoutModalTitle">Detail Transaksi</p>
+      <div class="text-center mb-3 pb-2" style="border-bottom: 1px dashed #cbd5e1;">
+        <p class="fw-bold text-dark m-0" style="font-size:15px;" id="checkoutModalTitle">Detail Transaksi</p>
       </div>
       <div id="bodyCanv"></div>
     </div>
@@ -1141,7 +1351,7 @@
   <!-- ================= OFFCANVAS SUB KATEGORI ================= -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasPaketData">
     <div class="offcanvas-header">
-      <h5 class="offcanvas-title fw-bold" style="font-size: 13.5px; color: var(--my-color);">
+      <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
         <i class="fa-solid fa-globe me-2"></i> Sub Kategori Paket Data
       </h5>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
@@ -1162,7 +1372,7 @@
 
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvase-mony">
     <div class="offcanvas-header">
-      <h5 class="offcanvas-title fw-bold" style="font-size: 13.5px; color: var(--my-color);">
+      <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
         <i class="fa-solid fa-wallet me-2"></i> Sub Kategori E-Wallet
       </h5>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
@@ -1187,7 +1397,7 @@
 
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasGame">
     <div class="offcanvas-header">
-      <h5 class="offcanvas-title fw-bold" style="font-size: 13.5px; color: var(--my-color);">
+      <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
         <i class="fa-solid fa-gamepad me-2"></i> Sub Kategori Game
       </h5>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
@@ -1229,7 +1439,7 @@
 
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasEToll">
     <div class="offcanvas-header">
-      <h5 class="offcanvas-title fw-bold" style="font-size: 13.5px; color: var(--my-color);">
+      <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
         <i class="fa-solid fa-road me-2"></i> Sub Kategori E-Toll
       </h5>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
@@ -1246,7 +1456,7 @@
 
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasVoucher">
     <div class="offcanvas-header">
-      <h5 class="offcanvas-title fw-bold" style="font-size: 13.5px; color: var(--my-color);">
+      <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
         <i class="fa-solid fa-ticket me-2"></i> Sub Kategori Voucher
       </h5>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
@@ -1264,7 +1474,7 @@
 
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasTagihan">
     <div class="offcanvas-header">
-      <h5 class="offcanvas-title fw-bold" style="font-size: 13.5px; color: var(--my-color);">
+      <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
         <i class="fa-solid fa-file-invoice-dollar me-2"></i> Kategori Tagihan (Wajib Cek Tagihan)
       </h5>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
@@ -1449,6 +1659,7 @@
       localStorage.setItem("mtq_notifikasi", JSON.stringify(appState.notifikasi));
     }
 
+    /* ================= GERBANG LOGIN & DAFTAR ================= */
     function switchAuthTab(tab) {
       if (tab === "login") {
         $("#tabBtnLogin").addClass("active");
@@ -1555,6 +1766,7 @@
         .catch(function() {});
     }
 
+    /* ================= NAVIGASI 5 MENU BAWAH ================= */
     function switchBottomTab(tabName) {
       $(".app-view").addClass("d-none");
       $(".bnav-item").removeClass("active");
@@ -1582,6 +1794,7 @@
       window.scrollTo(0, 0);
     }
 
+    /* ================= KATALOG PRODUK & PENYARINGAN KATEGORI ================= */
     function muatKatalogServer(forceRefresh) {
       localStorage.removeItem("mtq_catalog_cache_v2");
       localStorage.removeItem("mtq_catalog_cache_v3");
@@ -1727,11 +1940,21 @@
       var cat = String(p.kategori || "").toUpperCase().trim();
       var prod = String(p.produk || "").toUpperCase().trim();
       var isNonPulsa =
-        cat.indexOf("KUOTA") !== -1 || cat.indexOf("DATA") !== -1 || cat.indexOf("PAKET") !== -1 ||
-        cat.indexOf("TOKEN") !== -1 || cat.indexOf("PLN") !== -1 || cat.indexOf("E-WALLET") !== -1 ||
-        cat.indexOf("EWALLET") !== -1 || cat.indexOf("GAME") !== -1 || cat.indexOf("VOUCHER") !== -1 ||
-        cat.indexOf("TAGIHAN") !== -1 || cat.indexOf("E-TOLL") !== -1 || cat.indexOf("ETOLL") !== -1 ||
-        prod.indexOf("GB") !== -1 || prod.indexOf("KUOTA") !== -1 || prod.indexOf("DATA") !== -1;
+        cat.indexOf("KUOTA") !== -1 ||
+        cat.indexOf("DATA") !== -1 ||
+        cat.indexOf("PAKET") !== -1 ||
+        cat.indexOf("TOKEN") !== -1 ||
+        cat.indexOf("PLN") !== -1 ||
+        cat.indexOf("E-WALLET") !== -1 ||
+        cat.indexOf("EWALLET") !== -1 ||
+        cat.indexOf("GAME") !== -1 ||
+        cat.indexOf("VOUCHER") !== -1 ||
+        cat.indexOf("TAGIHAN") !== -1 ||
+        cat.indexOf("E-TOLL") !== -1 ||
+        cat.indexOf("ETOLL") !== -1 ||
+        prod.indexOf("GB") !== -1 ||
+        prod.indexOf("KUOTA") !== -1 ||
+        prod.indexOf("DATA") !== -1;
 
       if (isNonPulsa) return false;
       return cat.indexOf("PULSA") !== -1 || prod.indexOf("PULSA") !== -1;
@@ -1741,8 +1964,12 @@
       var cat = String(p.kategori || "").toUpperCase().trim();
       var prod = String(p.produk || "").toUpperCase().trim();
       return (
-        cat.indexOf("KUOTA") !== -1 || cat.indexOf("DATA") !== -1 || cat.indexOf("PAKET") !== -1 ||
-        prod.indexOf("GB") !== -1 || prod.indexOf("KUOTA") !== -1 || prod.indexOf("DATA") !== -1
+        cat.indexOf("KUOTA") !== -1 ||
+        cat.indexOf("DATA") !== -1 ||
+        cat.indexOf("PAKET") !== -1 ||
+        prod.indexOf("GB") !== -1 ||
+        prod.indexOf("KUOTA") !== -1 ||
+        prod.indexOf("DATA") !== -1
       );
     }
 
@@ -1861,8 +2088,8 @@
 
       if (!items.length) {
         var infoMsg = appState.catalogErrorMsg
-          ? ('<div class="text-danger mb-2" style="font-size:11px;">' + appState.catalogErrorMsg + '</div>')
-          : '<div class="text-muted mb-2" style="font-size:11.5px;">Belum ada produk di kategori ini.</div>';
+          ? ('<div class="text-danger mb-2" style="font-size:11.5px;">' + appState.catalogErrorMsg + '</div>')
+          : '<div class="text-muted mb-2" style="font-size:12px;">Belum ada produk di kategori ini.</div>';
         $("#dataProduk").html(
           '<div class="app-card text-center py-4">' +
             infoMsg +
@@ -1938,6 +2165,7 @@
       cekStatusBintang();
     });
 
+    /* ================= CHECKOUT & TRANSAKSI ================= */
     function bukaCheckoutSheet(encodedProd) {
       var p = JSON.parse(decodeURIComponent(encodedProd));
       var mode = appState.serviceConfig.mode;
@@ -1952,16 +2180,16 @@
       if (mode === "tagihan") {
         $("#checkoutModalTitle").text("Cek & Bayar Tagihan");
         $("#bodyCanv").html(
-          '<div class="mb-2">' +
-            '<p class="fw-bold mb-1" style="font-size:13.5px;">' + p.produk + '</p>' +
+          '<div class="mb-3">' +
+            '<p class="fw-bold mb-1" style="font-size:14px;">' + p.produk + '</p>' +
             '<span class="badge bg-warning text-dark">Wajib Cek Tagihan Sebelum Membeli</span>' +
           '</div>' +
-          '<div class="p-3 rounded-3 mb-2" style="background:#f8fafc;border:1px solid #e2e8f0;font-size:11.5px;">' +
-            '<div class="d-flex justify-content-between mb-1"><span class="text-muted">Kode Produk:</span><strong>' + p.kode_produk + '</strong></div>' +
-            '<div class="d-flex justify-content-between mb-1"><span class="text-muted">ID Pelanggan:</span><strong>' + (input1 || '<span class="text-danger">Belum diisi</span>') + '</strong></div>' +
+          '<div class="p-3 rounded-4 mb-3" style="background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;">' +
+            '<div class="d-flex justify-content-between mb-2"><span class="text-muted">Kode Produk:</span><strong>' + p.kode_produk + '</strong></div>' +
+            '<div class="d-flex justify-content-between mb-2"><span class="text-muted">ID Pelanggan:</span><strong>' + (input1 || '<span class="text-danger">Belum diisi</span>') + '</strong></div>' +
             '<div class="d-flex justify-content-between"><span class="text-muted">Saldo Anda:</span><strong class="text-primary">' + formatRupiah(saldoUser) + '</strong></div>' +
           '</div>' +
-          '<div id="hasilCekTagihanBox" class="p-2 rounded-3 mb-2 d-none" style="background:#eff6ff;border:1px solid #bfdbfe;font-size:11.5px;"></div>' +
+          '<div id="hasilCekTagihanBox" class="p-3 rounded-4 mb-3 d-none" style="background:#eff6ff;border:1px solid #bfdbfe;font-size:12px;"></div>' +
           '<div class="d-grid gap-2">' +
             '<button type="button" class="btn btn-warning fw-bold rounded-3 py-2" id="btnWajibCekTagihan" onclick="prosesCekTagihanCheckout(\'' + p.kode_produk + '\', \'' + input1 + '\')">' +
               '<i class="fa-solid fa-magnifying-glass-dollar me-1"></i> 1. Cek Tagihan Sekarang' +
@@ -1981,17 +2209,17 @@
       var pesanKurangInput = mode === "ml" ? "Isi User ID dan Zone ID Mobile Legends terlebih dahulu!" : "Masukkan nomor tujuan terlebih dahulu!";
 
       $("#bodyCanv").html(
-        '<div class="text-center mb-2">' +
-          '<p class="fw-bold mb-1" style="font-size:14px;">' + p.produk + '</p>' +
-          '<div class="price-real" style="font-size:15px;">' + formatRupiah(p.harga) + '</div>' +
+        '<div class="text-center mb-3">' +
+          '<p class="fw-bold mb-1" style="font-size:14.5px;">' + p.produk + '</p>' +
+          '<div class="price-real" style="font-size:16px;">' + formatRupiah(p.harga) + '</div>' +
         '</div>' +
-        '<div class="p-3 rounded-3 mb-2" style="background:#f8fafc;border:1px solid #e2e8f0;font-size:11.5px;">' +
-          '<div class="d-flex justify-content-between pb-1 mb-1 border-bottom"><span class="text-muted">' + tujuanLabel + ':</span><strong>' + (validTujuan ? tujuanFinal : '<span class="text-danger">' + pesanKurangInput + '</span>') + '</strong></div>' +
-          '<div class="d-flex justify-content-between pb-1 mb-1 border-bottom"><span class="text-muted">Kode Produk:</span><strong>' + p.kode_produk + '</strong></div>' +
-          '<div class="d-flex justify-content-between pb-1 mb-1 border-bottom"><span class="text-muted">Saldo Anda:</span><strong class="' + (saldoCukup ? 'text-success' : 'text-danger') + '">' + formatRupiah(saldoUser) + '</strong></div>' +
+        '<div class="p-3 rounded-4 mb-3" style="background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;">' +
+          '<div class="d-flex justify-content-between pb-2 mb-2 border-bottom"><span class="text-muted">' + tujuanLabel + ':</span><strong>' + (validTujuan ? tujuanFinal : '<span class="text-danger">' + pesanKurangInput + '</span>') + '</strong></div>' +
+          '<div class="d-flex justify-content-between pb-2 mb-2 border-bottom"><span class="text-muted">Kode Produk:</span><strong>' + p.kode_produk + '</strong></div>' +
+          '<div class="d-flex justify-content-between pb-2 mb-2 border-bottom"><span class="text-muted">Saldo Anda:</span><strong class="' + (saldoCukup ? 'text-success' : 'text-danger') + '">' + formatRupiah(saldoUser) + '</strong></div>' +
           '<div class="d-flex justify-content-between"><span class="text-muted">Total Bayar:</span><strong class="text-primary">' + formatRupiah(p.harga) + '</strong></div>' +
         '</div>' +
-        '<div class="p-2 rounded-3 mb-2" style="background:#f1f5f9;font-size:10.5px;color:#475569;">' +
+        '<div class="p-2 rounded-3 mb-3" style="background:#f1f5f9;font-size:11px;color:#475569;">' +
           '<strong>Keterangan:</strong> ' + (p.keterangan || "Proses otomatis 24 jam.") +
         '</div>' +
         '<div class="d-flex gap-2">' +
@@ -2076,7 +2304,7 @@
           Swal.fire({
             icon: "success",
             title: "Transaksi " + (res.status || "Diproses"),
-            html: '<div style="font-size:12px;text-align:left;">ID: <b>' + (res.trx_id || "-") + '</b><br>Tujuan: <b>' + tujuan + '</b><br>Sisa Saldo: <b>' + formatRupiah(res.saldo_terbaru || 0) + '</b></div>'
+            html: '<div style="font-size:12.5px;text-align:left;">ID: <b>' + (res.trx_id || "-") + '</b><br>Tujuan: <b>' + tujuan + '</b><br>Sisa Saldo: <b>' + formatRupiah(res.saldo_terbaru || 0) + '</b></div>'
           });
         } else {
           Swal.fire("Transaksi Gagal", (res && res.error) || "Gagal memproses transaksi.", "error");
@@ -2086,12 +2314,13 @@
       });
     }
 
+    /* ================= DEPOSIT, TRANSFER & AGEN ================= */
     function bukaModalDeposit(metodeDefault) {
       var phone = appState.member ? appState.member.phone : "";
       Swal.fire({
         title: "<strong>Top Up / Deposit Saldo</strong>",
         html:
-          '<div style="text-align:left;font-size:12px;">' +
+          '<div style="text-align:left;font-size:12.5px;">' +
           '<label class="fw-bold mb-1">Nomor HP Member</label>' +
           '<input id="depPhoneInput" class="form-control form-control-sm mb-2" value="' + phone + '">' +
           '<label class="fw-bold mb-1">Nominal Deposit (Rp)</label>' +
@@ -2104,7 +2333,7 @@
         showCancelButton: true,
         confirmButtonText: "Buat Tiket Deposit",
         cancelButtonText: "Batal",
-        confirmButtonColor: "#052d6b"
+        confirmButtonColor: "#2563eb"
       }).then(function(r) {
         if (!r.isConfirmed) return;
         var p = normalizePhone($("#depPhoneInput").val());
@@ -2118,7 +2347,7 @@
           Swal.fire({
             icon: "success",
             title: "Tiket Deposit Dibuat",
-            html: '<div style="text-align:left;font-size:12px;">ID: <b>' + dep.dep_id + '</b><br>Total Transfer: <b>' + formatRupiah(dep.total_bayar) + '</b> (termasuk kode unik ' + dep.kode_unik + ')</div>',
+            html: '<div style="text-align:left;font-size:12.5px;">ID: <b>' + dep.dep_id + '</b><br>Total Transfer: <b>' + formatRupiah(dep.total_bayar) + '</b> (termasuk kode unik ' + dep.kode_unik + ')</div>',
             showCancelButton: true,
             confirmButtonText: "Konfirmasi Lunas",
             cancelButtonText: "Tutup"
@@ -2147,7 +2376,7 @@
       Swal.fire({
         title: "<strong>Transfer Saldo Agen</strong>",
         html:
-          '<div style="text-align:left;font-size:12px;">' +
+          '<div style="text-align:left;font-size:12.5px;">' +
           '<label class="fw-bold mb-1">Nomor HP Penerima</label>' +
           '<input id="trfRecvInput" class="form-control form-control-sm mb-2" placeholder="08xxxxxxxxxx">' +
           '<label class="fw-bold mb-1">Nominal Transfer (Rp)</label>' +
@@ -2156,7 +2385,7 @@
         showCancelButton: true,
         confirmButtonText: "Kirim Saldo",
         cancelButtonText: "Batal",
-        confirmButtonColor: "#052d6b"
+        confirmButtonColor: "#2563eb"
       }).then(function(r) {
         if (!r.isConfirmed) return;
         var recv = normalizePhone($("#trfRecvInput").val());
@@ -2182,7 +2411,7 @@
       Swal.fire({
         title: "<strong>Daftarkan Agen Baru</strong>",
         html:
-          '<div style="text-align:left;font-size:12px;">' +
+          '<div style="text-align:left;font-size:12.5px;">' +
           '<label class="fw-bold mb-1">Nama Agen Baru</label>' +
           '<input id="agNamaInput" class="form-control form-control-sm mb-2" placeholder="Nama lengkap">' +
           '<label class="fw-bold mb-1">Nomor HP Agen</label>' +
@@ -2191,7 +2420,7 @@
         showCancelButton: true,
         confirmButtonText: "Daftarkan",
         cancelButtonText: "Batal",
-        confirmButtonColor: "#052d6b"
+        confirmButtonColor: "#2563eb"
       }).then(function(r) {
         if (!r.isConfirmed) return;
         var n = String($("#agNamaInput").val() || "").trim();
@@ -2208,22 +2437,23 @@
       });
     }
 
+    /* ================= RENDER RIWAYAT, REKAP & NOTIFIKASI ================= */
     function renderHalamanRiwayat() {
       var list = appState.riwayatTrx || [];
       $("#badgeTotalTrx").text(list.length + " Transaksi");
       if (!list.length) {
-        $("#riwayatListContainer").html('<div class="stat-card-white text-center py-4 text-muted" style="font-size:12px;">Belum ada transaksi pada sesi ini.</div>');
+        $("#riwayatListContainer").html('<div class="stat-card-white text-center py-4 text-muted" style="font-size:12.5px;">Belum ada transaksi pada sesi ini.</div>');
         return;
       }
       var html = list.map(function(t) {
         return (
           '<div class="stat-card-white mb-2">' +
             '<div class="d-flex justify-content-between align-items-center mb-1">' +
-              '<strong style="font-size:12px;">' + t.produk + '</strong>' +
+              '<strong style="font-size:12.5px;">' + t.produk + '</strong>' +
               '<span class="badge bg-success">' + t.status + '</span>' +
             '</div>' +
-            '<div style="font-size:11px;color:#64748b;">Tujuan: <b>' + t.tujuan + '</b> • ' + t.waktu + '</div>' +
-            '<div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top" style="font-size:11px;">' +
+            '<div style="font-size:11.5px;color:#64748b;">Tujuan: <b>' + t.tujuan + '</b> • ' + t.waktu + '</div>' +
+            '<div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top" style="font-size:11.5px;">' +
               '<span>ID: ' + t.trx_id + '</span>' +
               '<strong class="text-primary">' + formatRupiah(t.harga) + '</strong>' +
             '</div>' +
@@ -2245,14 +2475,14 @@
     function renderHalamanNotifikasi() {
       var list = appState.notifikasi || [];
       if (!list.length) {
-        $("#notifikasiListContainer").html('<div class="stat-card-white text-center py-4 text-muted" style="font-size:12px;">Belum ada notifikasi baru.</div>');
+        $("#notifikasiListContainer").html('<div class="stat-card-white text-center py-4 text-muted" style="font-size:12.5px;">Belum ada notifikasi baru.</div>');
         return;
       }
       var html = list.map(function(n) {
         return (
           '<div class="stat-card-white mb-2">' +
-            '<div class="d-flex justify-content-between"><strong style="font-size:12px;">' + n.judul + '</strong><small class="text-muted" style="font-size:9.5px;">' + n.waktu + '</small></div>' +
-            '<p class="mt-1 mb-0" style="font-size:11px;color:#475569;">' + n.pesan + '</p>' +
+            '<div class="d-flex justify-content-between"><strong style="font-size:12.5px;">' + n.judul + '</strong><small class="text-muted" style="font-size:10px;">' + n.waktu + '</small></div>' +
+            '<p class="mt-1 mb-0" style="font-size:11.5px;color:#475569;">' + n.pesan + '</p>' +
           '</div>'
         );
       }).join("");
@@ -2265,6 +2495,7 @@
       renderHalamanNotifikasi();
     }
 
+    /* ================= FAVORIT NOMOR & OCR ================= */
     function renderRiwayatNomor() {
       var html = appState.riwayatNomor.map(function(no) {
         return '<div class="pill-button d-inline-flex align-items-center"><span onclick="$(\'#nomoId\').val(\'' + no + '\').trigger(\'input\')">' + no + '</span><i class="fa-solid fa-xmark ms-2 text-danger" onclick="hapusRiwayatNomor(\'' + no + '\')"></i></div>';
@@ -2292,7 +2523,7 @@
     function cekStatusBintang() {
       var no = String($("#nomoId").val() || "").trim();
       if (appState.riwayatNomor.includes(no) && no !== "") {
-        $("#starIcon").removeClass("fa-regular").addClass("fa-solid").css("color", "#052d6b");
+        $("#starIcon").removeClass("fa-regular").addClass("fa-solid").css("color", "#2563eb");
       } else {
         $("#starIcon").removeClass("fa-solid").addClass("fa-regular").css("color", "#64748b");
       }
@@ -2314,12 +2545,13 @@
           var html = nums.map(function(n) {
             return '<button type="button" class="pill-button" onclick="$(\'#nomoId\').val(\'' + n + '\').trigger(\'input\')">' + n + '</button>';
           }).join("");
-          $("#ocrResult").html(html || '<span style="font-size:10.5px;color:#64748b;">Nomor tidak terbaca.</span>');
+          $("#ocrResult").html(html || '<span style="font-size:11px;color:#64748b;">Nomor tidak terbaca.</span>');
         });
       };
       reader.readAsDataURL(file);
     }
 
+    /* ================= UTILITAS HOME ================= */
     function toggleManualLight() {
       var dimmer = document.getElementById("auto-dimmer-overlay");
       var icon = document.getElementById("lightToggleIcon");
@@ -2337,9 +2569,9 @@
       Swal.fire({
         title: "<strong>Info Paket & Level Agen</strong>",
         icon: "info",
-        html: '<div style="text-align:left;font-size:12.5px;line-height:1.6;">Keuntungan Level Agen memberikan harga lebih murah untuk seluruh layanan produk PPOB.</div>',
+        html: '<div style="text-align:left;font-size:13px;line-height:1.6;">Keuntungan Level Agen memberikan harga lebih murah untuk seluruh layanan produk PPOB.</div>',
         confirmButtonText: "Mengerti",
-        confirmButtonColor: "#052d6b"
+        confirmButtonColor: "#2563eb"
       });
     }
 
@@ -2347,12 +2579,13 @@
       Swal.fire({
         title: "<strong>Panduan Poin Agen</strong>",
         icon: "info",
-        html: '<div style="text-align:left;font-size:12.5px;line-height:1.6;">Kumpulkan poin dari setiap transaksi sukses dan pendaftaran agen baru melalui menu <b>+Agen</b>.</div>',
+        html: '<div style="text-align:left;font-size:13px;line-height:1.6;">Kumpulkan poin dari setiap transaksi sukses dan pendaftaran agen baru melalui menu <b>+Agen</b>.</div>',
         confirmButtonText: "Tutup",
-        confirmButtonColor: "#052d6b"
+        confirmButtonColor: "#2563eb"
       });
     }
 
+    /* ================= INISIALISASI AWAL ================= */
     (function initApp() {
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function() {
