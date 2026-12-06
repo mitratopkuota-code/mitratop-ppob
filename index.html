@@ -18,20 +18,24 @@
     :root {
       --my-color: #2563eb;
       --primary: #2563eb;
+      --primary-grad: linear-gradient(135deg, #2563eb, #1d4ed8);
       --bg-main: #dbeafe;
+      --bg-base: #ebeef1;
       --active-banner-bg: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 55%, #93c5fd 100%);
       --active-banner-card: #ffffff;
       --active-banner-chip: #f1f5f9;
       --text-main: #0f172a;
+      --text-muted: #64748b;
       --card-bg: #ffffff;
       --card-text: #1e293b;
       --sub-text: #475569;
+      --border-color: #e2e8f0;
       --box-topup-bg: #f1f5f9;
       --bantuan-bg: #ffffff;
       --bantuan-text: #0f172a;
-      --neo-bg: #e6ecf5;
-      --shadow-out: 6px 6px 12px rgba(163, 177, 198, 0.55), -6px -6px 12px rgba(255, 255, 255, 0.85);
-      --shadow-in: inset 4px 4px 8px rgba(163, 177, 198, 0.55), inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+      --soft-inset: #f8fafc;
+      --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --card-shadow-hover: 0 6px 16px rgba(37, 99, 235, 0.14);
       --transition-smooth: all 0.25s ease;
     }
 
@@ -514,117 +518,245 @@
       border: 1px solid #e2e8f0; background: #ffffff; border-radius: 18px;
       width: 100%; height: 102px; padding: 8px 6px;
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      transition: var(--transition-smooth);
     }
     .subkategori-grid > a:nth-child(4n+1) .subkategori-btn { background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #bfdbfe; }
     .subkategori-grid > a:nth-child(4n+2) .subkategori-btn { background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%); border-color: #bbf7d0; }
     .subkategori-grid > a:nth-child(4n+3) .subkategori-btn { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a; }
     .subkategori-grid > a:nth-child(4n+4) .subkategori-btn { background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; }
     .subkategori-btn img { width: 46px; height: 46px; object-fit: contain; }
-    .subkategori-btn p { font-size: 10.5px; font-weight: 700; text-align: center; color: var(--text-main); }
+    .subkategori-btn p {
+      font-size: 10.5px; font-weight: 700; text-align: center; color: var(--text-main);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
 
-    /* ================= VIEW KATALOG PRODUK (NEUMORPHISM) ================= */
+    /* ================= VIEW KATALOG PRODUK (MODERN FLAT UI + OVERLAP) ================= */
     #viewProductCatalog {
-      background-color: var(--neo-bg);
+      background-color: var(--bg-base);
       min-height: 100vh;
       padding-bottom: 95px;
       font-family: 'Poppins', sans-serif;
     }
 
-    .neo-card {
-      background-color: var(--neo-bg);
-      border-radius: 18px;
-      box-shadow: var(--shadow-out);
-      padding: 15px;
-      color: #2d3436;
+    .catalog-container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
     }
 
-    .neo-input-wrapper {
-      background-color: var(--neo-bg);
-      border-radius: 999px;
-      padding: 11px 18px;
+    .hero-banner {
+      background: var(--primary-grad);
+      height: 112px;
+      border-radius: 0 0 24px 24px;
+      padding: 1rem 1.15rem;
+      color: #ffffff;
+    }
+
+    .app-card {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .overlap-card {
+      margin-top: -46px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .flat-input-wrapper {
+      background-color: var(--soft-inset);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       width: 100%;
-      box-shadow: var(--shadow-in);
+      transition: border-color 0.2s;
+    }
+    .flat-input-wrapper:focus-within {
+      border-color: var(--primary);
     }
 
-    .neo-input {
+    .flat-input {
       background: transparent;
       border: none;
       outline: none;
       width: 100%;
       font-size: 13px;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--text-main);
     }
+    .flat-input::placeholder { font-weight: 400; color: var(--text-muted); }
 
-    .neo-btn-icon {
-      background-color: var(--neo-bg);
+    .flat-btn-icon {
+      background-color: var(--soft-inset);
       border-radius: 12px;
+      border: 1px solid var(--border-color);
       color: var(--primary);
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: var(--shadow-out);
-      border: none;
       flex-shrink: 0;
+      transition: 0.2s;
+    }
+    .flat-btn-icon:active { transform: scale(0.95); background: var(--border-color); }
+
+    .btn-hero-glass {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
-    .neo-img-wrapper {
-      background-color: var(--neo-bg);
+    .flat-img-wrapper {
+      background-color: var(--soft-inset);
       border-radius: 12px;
+      border: 1px solid var(--border-color);
       padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: var(--shadow-in);
     }
-    .neo-img-wrapper img { width: 100%; height: 100%; object-fit: contain; }
+    .flat-img-wrapper img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
 
-    .neo-tab-btn {
-      background-color: var(--neo-bg);
-      border-radius: 14px;
-      color: #636e72;
-      border: none;
-      box-shadow: var(--shadow-out);
+    .header-kategori-container {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .header-kategori-container::-webkit-scrollbar { display: none; }
+
+    .kat-item-btn {
+      background-color: var(--soft-inset);
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
       font-weight: 600;
       font-size: 11.5px;
-      padding: 7px 12px;
+      padding: 6px 14px;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: 0.2s;
     }
-    .neo-tab-btn.active { box-shadow: var(--shadow-in); color: var(--primary); }
+    .kat-item-btn.active, .kat-item-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+    }
 
-    .neo-price {
-      display: inline-block;
-      background-color: var(--neo-bg);
-      box-shadow: var(--shadow-in);
-      padding: 4px 12px;
-      border-radius: 20px;
+    .d-grid-1 { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    .d-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
+      transition: 0.2s;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50px;
+      height: 55%;
+      background-image: radial-gradient(circle, rgba(37, 99, 235, 0.16) 2px, transparent 2px);
+      background-size: 6px 6px;
+      background-repeat: repeat;
+      mask-image: linear-gradient(to left, black, rgba(0, 0, 0, 0.2));
+      -webkit-mask-image: linear-gradient(to left, black, rgba(0, 0, 0, 0.2));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .product-card-top {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: var(--soft-inset);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .product-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .product-price-section {
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .price-real {
+      font-size: 14px;
       font-weight: 700;
-      font-size: 11px;
       color: var(--primary);
     }
 
+    .prod-code-tag {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
     .pill-button {
-      background: var(--neo-bg);
-      box-shadow: var(--shadow-out);
-      color: #475569;
-      border: none;
+      background: var(--soft-inset);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
       border-radius: 20px;
-      padding: 5px 12px;
+      padding: 4px 11px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
     }
-
-    .d-grid-1 { display: flex; flex-direction: column; gap: 0.75rem; }
-    .d-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-    .header-kategori-container { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
-    .header-kategori-container::-webkit-scrollbar { display: none; }
 
     .bottom-sheet-content {
       background-color: #ffffff;
@@ -696,7 +828,7 @@
 <body>
   <div id="auto-dimmer-overlay"></div>
 
-  <!-- ================= 0. GERBANG DAFTAR & LOGIN (MUNCUL PERTAMA KALI) ================= -->
+  <!-- ================= 0. GERBANG DAFTAR & LOGIN ================= -->
   <div id="authGateScreen">
     <div class="auth-card animate__animated animate__fadeInUp">
       <div class="auth-logo-wrap">
@@ -867,8 +999,8 @@
             <p>Pulsa</p>
           </button>
 
-          <!-- Paket Data (Auto Operator seperti Pulsa) -->
-          <button type="button" class="button2" onclick="openServiceView({ mode: 'data', title: 'Paket Data All Operator', keyword: 'data', icon: 'https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png' })">
+          <!-- Paket Data (Sub Kategori Lengkap + Auto Operator) -->
+          <button type="button" class="button2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasPaketData">
             <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png" alt="Paket Data"></div>
             <p>Paket Data</p>
           </button>
@@ -994,60 +1126,70 @@
     </div>
   </div>
 
-  <!-- ================= 2. HALAMAN PRODUK (PULSA / PAKET DATA / ML 2 INPUT / TAGIHAN / UMUM) ================= -->
+  <!-- ================= 2. HALAMAN PRODUK (MODERN FLAT UI + OVERLAP) ================= -->
   <div id="viewProductCatalog" class="app-view d-none">
-    <div class="px-3 pt-3 pb-2" style="max-width:500px;margin:0 auto;">
-      <div class="neo-card pb-3">
-        <!-- Header Produk + Tombol Kembali -->
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <div class="d-flex align-items-center min-w-0">
-            <button type="button" class="neo-btn-icon me-2" onclick="switchBottomTab('home')" title="Kembali ke Beranda">
-              <i class="fa-solid fa-arrow-left" style="font-size:14px;"></i>
-            </button>
-            <div class="neo-img-wrapper flex-shrink-0" style="width: 42px; height: 42px;">
+    <div class="catalog-container">
+      <!-- HERO BANNER -->
+      <div class="hero-banner d-flex align-items-start justify-content-between">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <button type="button" class="btn-hero-glass flex-shrink-0" onclick="switchBottomTab('home')" title="Kembali ke Beranda">
+            <i class="fa-solid fa-arrow-left" style="font-size:14px;"></i>
+          </button>
+          <div class="min-w-0">
+            <p class="mb-0 opacity-75" style="font-size:11px;font-weight:500;" id="subTitleTop">Layanan PPOB</p>
+            <p class="mb-0 fw-bold text-truncate" style="font-size:15.5px;" id="textTop">Pulsa All Operator</p>
+          </div>
+        </div>
+        <button type="button" class="btn-hero-glass flex-shrink-0" onclick="reloadCatalogFromServer()" title="Segarkan Katalog">
+          <i class="fa-solid fa-rotate" style="font-size:13px;"></i>
+        </button>
+      </div>
+
+      <!-- SECTION: HEADER CARD OVERLAP -->
+      <section class="px-3">
+        <div class="app-card overlap-card mb-3">
+          <div class="d-flex align-items-center mb-3">
+            <div class="flat-img-wrapper flex-shrink-0" style="width: 42px; height: 42px;">
               <img src="https://ppobqita.my.id/assets/icon/home/pulsa.png" id="imgTop" alt="ikon">
             </div>
             <div class="ms-2 min-w-0">
-              <p class="op-7 fw-bold mb-0" style="font-size:10.5px;" id="subTitleTop">Layanan PPOB</p>
-              <p class="fw-bold text-dark mb-0 text-truncate" style="font-size:14px;" id="textTop">Pulsa All Operator</p>
+              <p class="fw-bold text-dark mb-0 text-truncate" style="font-size:13.5px;" id="cardBannerTitle">Pulsa All Operator</p>
+              <p class="text-muted mb-0" style="font-size:11px;" id="cardBannerSub">Masukkan nomor tujuan untuk melanjutkan</p>
             </div>
           </div>
-          <button type="button" class="neo-btn-icon" onclick="reloadCatalogFromServer()" title="Segarkan Katalog">
-            <i class="fa-solid fa-rotate" style="font-size:13px;"></i>
-          </button>
-        </div>
 
-        <!-- INPUT 1: NOMOR HP / USER ID / ID PELANGGAN -->
-        <p class="fw-bold mb-1 ms-1" style="font-size:11px;color:#475569;" id="labelInput1">Nomor HP / Tujuan</p>
-        <div class="d-flex align-items-center" style="gap: 8px;">
-          <div class="neo-input-wrapper flex-grow-1">
-            <input type="text" class="neo-input" id="nomoId" placeholder="08xxxxxxxxxxx" autocomplete="off">
-            <i id="starIcon" class="fa-regular fa-star ms-2" style="font-size: 15px; color: #64748b; cursor:pointer;" onclick="toggleSimpanNomor()"></i>
+          <!-- INPUT 1: NOMOR HP / USER ID / ID PELANGGAN -->
+          <p class="fw-bold mb-1 ms-1" style="font-size:11px;color:#64748b;" id="labelInput1">Nomor HP / Tujuan</p>
+          <div class="d-flex align-items-center" style="gap: 8px;">
+            <div class="flat-input-wrapper flex-grow-1">
+              <input type="text" class="flat-input" id="nomoId" placeholder="08xxxxxxxxxxx" autocomplete="off">
+              <i id="starIcon" class="fa-regular fa-star ms-2" style="font-size: 15px; color: #64748b; cursor:pointer;" onclick="toggleSimpanNomor()"></i>
+            </div>
+            <input type="file" id="fileInput" style="display:none" accept="image/*" onchange="previewImage(event)">
+            <button type="button" class="flat-btn-icon" id="btnScanOcr" onclick="getGaleri()" title="Pindai dari Gambar">
+              <i class="fa-solid fa-camera" style="font-size:14px;"></i>
+            </button>
           </div>
-          <input type="file" id="fileInput" style="display:none" accept="image/*" onchange="previewImage(event)">
-          <button type="button" class="neo-btn-icon" id="btnScanOcr" onclick="getGaleri()" title="Pindai dari Gambar">
-            <i class="fa-solid fa-camera" style="font-size:14px;"></i>
-          </button>
-        </div>
 
-        <!-- INPUT 2: KHUSUS GAME MOBILE LEGENDS (ZONE / SERVER ID) -->
-        <div id="mlZoneBox" class="mt-2 d-none">
-          <label class="fw-bold mb-1 ms-1" style="font-size:11px;color:#475569;">Zone / Server ID Mobile Legends</label>
-          <div class="neo-input-wrapper">
-            <input type="tel" class="neo-input" id="mlZoneId" placeholder="Contoh: 2145 (4-5 digit)" autocomplete="off">
+          <!-- INPUT 2: KHUSUS GAME MOBILE LEGENDS (ZONE / SERVER ID) -->
+          <div id="mlZoneBox" class="mt-2 d-none">
+            <label class="fw-bold mb-1 ms-1" style="font-size:11px;color:#64748b;">Zone / Server ID Mobile Legends</label>
+            <div class="flat-input-wrapper">
+              <input type="tel" class="flat-input" id="mlZoneId" placeholder="Contoh: 2145 (4-5 digit)" autocomplete="off">
+            </div>
           </div>
+
+          <!-- Riwayat Favorit & Hasil OCR -->
+          <div id="riwayatNomor" class="mt-2 d-flex flex-wrap" style="gap: 6px;"></div>
+          <div id="ocrResult" class="d-flex flex-wrap mt-2" style="gap:6px;"></div>
+          <p id="ocrInfo" class="text-primary fw-bold mt-2 mb-0 d-none" style="font-size:11px;">Memeriksa gambar...</p>
         </div>
+      </section>
 
-        <!-- Riwayat Favorit & Hasil OCR -->
-        <div id="riwayatNomor" class="mt-2 d-flex flex-wrap" style="gap: 6px;"></div>
-        <div id="ocrResult" class="d-flex flex-wrap mt-2" style="gap:6px;"></div>
-        <p id="ocrInfo" class="text-primary fw-bold mt-2 mb-0 d-none" style="font-size:11px;">Memeriksa gambar...</p>
-      </div>
-
-      <!-- FILTER & URUTAN PRODUK -->
-      <section class="mt-2 d-none" id="boxPilihan">
-        <div class="neo-card py-2 px-3">
-          <div class="header-kategori-container mb-2" id="isiPilihan"></div>
+      <!-- SECTION: FILTER & URUTAN PRODUK (STICKY TAB HEADER) -->
+      <section class="px-3 sticky-top d-none" id="boxPilihan" style="top: 0; z-index: 98; background: var(--bg-base); padding-top: 4px; padding-bottom: 4px;">
+        <div class="app-card py-2 px-3 mb-2">
+          <div class="header-kategori-container" id="isiPilihan"></div>
 
           <div class="d-flex align-items-center justify-content-between pt-1">
             <div class="dropdown">
@@ -1063,22 +1205,22 @@
               </ul>
             </div>
             <div class="d-flex align-items-center" style="gap: 14px;">
-              <i class="fa-solid fa-border-all text-primary" style="font-size:14px;cursor:pointer;" id="imgTampilan" onclick="rubahTampilan()"></i>
+              <i class="fa-solid fa-list text-primary" style="font-size:14px;cursor:pointer;" id="imgTampilan" onclick="rubahTampilan()"></i>
               <i class="fa-regular fa-image text-primary" style="font-size:14px;cursor:pointer;" id="imgGambar" onclick="rubahGambar()"></i>
               <i class="fa-solid fa-magnifying-glass text-primary" style="font-size:14px;cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne"></i>
             </div>
           </div>
 
           <div class="collapse mt-2" id="flush-collapseOne">
-            <div class="neo-input-wrapper mt-1" style="padding: 8px 16px;">
-              <input type="search" class="neo-input" style="font-size:12px;" placeholder="Cari Produk / Nominal..." id="search">
+            <div class="flat-input-wrapper mt-1" style="padding: 8px 14px;">
+              <input type="search" class="flat-input" style="font-size:12px;" placeholder="Cari Produk / Nominal..." id="search">
             </div>
           </div>
         </div>
       </section>
 
-      <!-- DAFTAR PRODUK -->
-      <main class="mt-2" id="dataProduk"></main>
+      <!-- SECTION: DAFTAR PRODUK -->
+      <main class="px-3 pt-1" id="dataProduk"></main>
     </div>
   </div>
 
@@ -1193,7 +1335,30 @@
     </div>
   </section>
 
-  <!-- ================= OFFCANVAS SUB KATEGORI HOME ================= -->
+  <!-- ================= OFFCANVAS SUB KATEGORI LENGKAP ================= -->
+  <!-- 1. SUB KATEGORI PAKET DATA -->
+  <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasPaketData">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
+        <i class="fa-solid fa-globe me-2"></i> Sub Kategori Paket Data
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="subkategori-grid">
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasPaketData', 'data', 'Paket Data All Operator', 'data', 'https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png"><p>Cek Nomor Otomatis</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasPaketData', 'umum', 'Telkomsel Omni', 'telkomsel', 'https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png"><p>Telkomsel Omni</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasPaketData', 'umum', 'by.u Promo', 'byu', 'https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png"><p>by.u Promo</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasPaketData', 'umum', 'Indosat Only4u', 'indosat', 'https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png"><p>Indosat Only4u</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasPaketData', 'umum', 'XL Axis Cuanku', 'xl', 'https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png"><p>XL Axis Cuanku</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasPaketData', 'umum', 'Tri Promo', 'tri', 'https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png"><p>Tri Promo</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasPaketData', 'umum', 'Smartfren Data', 'smartfren', 'https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png"><p>Smartfren Data</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasPaketData', 'umum', 'XL Axis Regular', 'axis', 'https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png"><p>XL Axis Regular</p></button></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SUB KATEGORI E-WALLET (12 LENGKAP) -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvase-mony">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1203,16 +1368,23 @@
     </div>
     <div class="offcanvas-body">
       <div class="subkategori-grid">
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up DANA', 'dana')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/fc643c0e5f48568904.png"><p>Dana</p></button></a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up OVO', 'ovo')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/b1c4e0a42df6700793.png"><p>Ovo</p></button></a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up GoPay', 'gopay')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/78fe6c7899da864253.png"><p>Gopay</p></button></a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up ShopeePay', 'shopeepay')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/e65bf8d9eaef524000.png"><p>ShopeePay</p></button></a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up LinkAja', 'linkaja')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/36a9bc487ebe190680.png"><p>LinkAja</p></button></a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up Maxim', 'maxim')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/V0nnFzZT/images-17.jpg"><p>Maxim</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up DANA', 'dana', 'https://images.bukaolshop.com/hosting/91460/fc643c0e5f48568904.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/fc643c0e5f48568904.png"><p>Dana</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up OVO', 'ovo', 'https://images.bukaolshop.com/hosting/91460/b1c4e0a42df6700793.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/b1c4e0a42df6700793.png"><p>Ovo</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up GoPay', 'gopay', 'https://images.bukaolshop.com/hosting/91460/78fe6c7899da864253.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/78fe6c7899da864253.png"><p>Gopay</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up ShopeePay', 'shopeepay', 'https://images.bukaolshop.com/hosting/91460/e65bf8d9eaef524000.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/e65bf8d9eaef524000.png"><p>ShopeePay</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up LinkAja', 'linkaja', 'https://images.bukaolshop.com/hosting/91460/36a9bc487ebe190680.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/36a9bc487ebe190680.png"><p>LinkAja</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up AstraPay', 'astrapay', 'https://images.bukaolshop.com/hosting/91460/0073963d0013169295.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/0073963d0013169295.png"><p>AstraPay</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up Doku', 'doku', 'https://i.ibb.co.com/qYcHQhmj/97-Foto-50227.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/qYcHQhmj/97-Foto-50227.jpg"><p>Doku</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up Grab', 'grab', 'https://i.ibb.co.com/j92Y5PSs/images-16.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/j92Y5PSs/images-16.jpg"><p>Grab</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up Indriver', 'indriver', 'https://i.ibb.co.com/Mk1RygP0/download-2.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/Mk1RygP0/download-2.jpg"><p>Indriver</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up Isaku', 'isaku', 'https://images.bukaolshop.com/hosting/91460/f24ca12c97f9765470.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/f24ca12c97f9765470.png"><p>Isaku</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up Kaspro', 'kaspro', 'https://images.bukaolshop.com/hosting/91460/1c65df305ff7625059.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/1c65df305ff7625059.png"><p>Kaspro</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvase-mony', 'umum', 'Top Up Maxim', 'maxim', 'https://i.ibb.co.com/V0nnFzZT/images-17.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/V0nnFzZT/images-17.jpg"><p>Maxim</p></button></a>
       </div>
     </div>
   </div>
 
+  <!-- 3. SUB KATEGORI GAME (29 LENGKAP) -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasGame">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1222,29 +1394,40 @@
     </div>
     <div class="offcanvas-body">
       <div class="subkategori-grid">
-        <!-- Mobile Legends khusus 2 Input -->
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'ml', 'Mobile Legends', 'mobile legends', 'https://i.ibb.co.com/chx7Y2gz/6eb47622-e8ea-4a78-af8b-7852da55fde1.webp')">
-          <button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/chx7Y2gz/6eb47622-e8ea-4a78-af8b-7852da55fde1.webp"><p>Mobile Legends</p></button>
-        </a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Free Fire', 'free fire', 'https://images.bukaolshop.com/hosting/91460/6014fc87aa79717843.png')">
-          <button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/6014fc87aa79717843.png"><p>Free Fire</p></button>
-        </a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'PUBG Mobile', 'pubg', 'https://i.ibb.co.com/N201v0Y0/79266db1-be5b-42ec-ad9b-65cd29ac5d2d.webp')">
-          <button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/N201v0Y0/79266db1-be5b-42ec-ad9b-65cd29ac5d2d.webp"><p>PUBG Mobile</p></button>
-        </a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Valorant', 'valorant', 'https://i.ibb.co.com/2JcdkCy/56be8bec-b23f-450a-b816-ffd63c8568f2.webp')">
-          <button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/2JcdkCy/56be8bec-b23f-450a-b816-ffd63c8568f2.webp"><p>Valorant</p></button>
-        </a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Genshin Impact', 'genshin', 'https://i.ibb.co.com/8FmQGGj/741c8561-a16e-4a4c-be0d-fd9c443d1654.webp')">
-          <button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/8FmQGGj/741c8561-a16e-4a4c-be0d-fd9c443d1654.webp"><p>Genshin Impact</p></button>
-        </a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'VCR Roblox', 'roblox', 'https://i.ibb.co.com/zVp2QGC2/973224e4-bae1-4655-9e07-19bdabf6b65b.webp')">
-          <button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/zVp2QGC2/973224e4-bae1-4655-9e07-19bdabf6b65b.webp"><p>VCR Roblox</p></button>
-        </a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'ml', 'Mobile Legends', 'mobile legends', 'https://i.ibb.co.com/chx7Y2gz/6eb47622-e8ea-4a78-af8b-7852da55fde1.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/chx7Y2gz/6eb47622-e8ea-4a78-af8b-7852da55fde1.webp"><p>Mobile Legends</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Valorant', 'valorant', 'https://i.ibb.co.com/2JcdkCy/56be8bec-b23f-450a-b816-ffd63c8568f2.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/2JcdkCy/56be8bec-b23f-450a-b816-ffd63c8568f2.webp"><p>Valorant</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Genshin Impact', 'genshin', 'https://i.ibb.co.com/8FmQGGj/741c8561-a16e-4a4c-be0d-fd9c443d1654.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/8FmQGGj/741c8561-a16e-4a4c-be0d-fd9c443d1654.webp"><p>Genshin Impact</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'After Credit', 'after credit', 'https://i.ibb.co.com/233D5XbQ/Life-After-89ffe3f7d85ed0f3e57db248467f4c83.png')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/233D5XbQ/Life-After-89ffe3f7d85ed0f3e57db248467f4c83.png"><p>After Credit</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Arena Breakout', 'arena breakout', 'https://i.ibb.co.com/G4R7QVfk/e700ddde-85f0-40b4-b550-85e0622671ab.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/G4R7QVfk/e700ddde-85f0-40b4-b550-85e0622671ab.webp"><p>Arena Breakout</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Arena of Valor', 'arena of valor', 'https://i.ibb.co.com/bgKyVv0B/e60f0ba8-834f-4998-a682-917237cf6392.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/bgKyVv0B/e60f0ba8-834f-4998-a682-917237cf6392.webp"><p>Arena of Valor</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Blood Strike', 'blood strike', 'https://i.ibb.co.com/fzHpm5My/983cb11e-a2fb-40d7-b2e6-1cbcdbaa1b4c.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/fzHpm5My/983cb11e-a2fb-40d7-b2e6-1cbcdbaa1b4c.webp"><p>Blood Strike</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Call of Duty', 'call of duty', 'https://i.ibb.co.com/99mmNCq0/3bffe186-353a-425f-a8f3-7829d56c12bc.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/99mmNCq0/3bffe186-353a-425f-a8f3-7829d56c12bc.webp"><p>Call of Duty</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Clash of Clans', 'clash of clans', 'https://i.ibb.co.com/7dgCp1t2/3700374f-d61d-4203-a1f3-c8d7d6c32e29.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/7dgCp1t2/3700374f-d61d-4203-a1f3-c8d7d6c32e29.webp"><p>Clash of Clans</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Clash Royale', 'clash royale', 'https://i.ibb.co.com/wZRHnfbG/download.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/wZRHnfbG/download.webp"><p>Clash Royale</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Delta Force', 'delta force', 'https://i.ibb.co.com/cST8S277/557dcfde-e44f-4875-ac0c-947687293895.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/cST8S277/557dcfde-e44f-4875-ac0c-947687293895.webp"><p>Delta Force</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'FC Mobile', 'fc mobile', 'https://i.ibb.co.com/F48Gxktn/e2f7545e-471d-4078-892c-6e2f808b81d7.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/F48Gxktn/e2f7545e-471d-4078-892c-6e2f808b81d7.webp"><p>FC Mobile</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Garena / Free Fire', 'free fire', 'https://i.ibb.co.com/TMPQLDWb/596cff40-2b7b-404c-86f6-87175bcb09b6.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/TMPQLDWb/596cff40-2b7b-404c-86f6-87175bcb09b6.webp"><p>Garena</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Gemschool', 'gemschool', 'https://i.ibb.co.com/mgHHN3J/download-1.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/mgHHN3J/download-1.jpg"><p>Gemschool</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Honor of Kings', 'honor of kings', 'https://i.ibb.co.com/jSBFpm7/77fb1b20-dde1-48b2-a004-617eaf530a6a.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/jSBFpm7/77fb1b20-dde1-48b2-a004-617eaf530a6a.webp"><p>Honor of Kings</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Lokapala', 'lokapala', 'https://i.ibb.co.com/B2hJx0kh/3b7114e3-4e68-48e6-98f0-cc2a48d6e200.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/B2hJx0kh/3b7114e3-4e68-48e6-98f0-cc2a48d6e200.webp"><p>Lokapala</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Magic Chess', 'magic chess', 'https://i.ibb.co.com/bgTVmYTh/9a43f07b-13cb-4a3c-9e7d-eec7857d7a84.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/bgTVmYTh/9a43f07b-13cb-4a3c-9e7d-eec7857d7a84.webp"><p>Magic Chess</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Mobile PUBG', 'pubg', 'https://i.ibb.co.com/N201v0Y0/79266db1-be5b-42ec-ad9b-65cd29ac5d2d.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/N201v0Y0/79266db1-be5b-42ec-ad9b-65cd29ac5d2d.webp"><p>Mobile PUBG</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'PUBG Global', 'pubg', 'https://i.ibb.co.com/N201v0Y0/79266db1-be5b-42ec-ad9b-65cd29ac5d2d.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/N201v0Y0/79266db1-be5b-42ec-ad9b-65cd29ac5d2d.webp"><p>PUBG Global</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'PUBG New State', 'pubg', 'https://i.ibb.co.com/Zzb3hxk5/618016e1-0d5a-4f8d-8167-d1ebf5f07b22.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/Zzb3hxk5/618016e1-0d5a-4f8d-8167-d1ebf5f07b22.webp"><p>PUBG New State</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Punch Man', 'punch man', 'https://i.ibb.co.com/wN9pNLWR/0794b34f-e6f5-44bf-b116-84cad409f5df.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/wN9pNLWR/0794b34f-e6f5-44bf-b116-84cad409f5df.webp"><p>Punch Man</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Speed Drifter', 'speed drifter', 'https://i.ibb.co.com/4nD9bJmb/0565aa90-e4f2-4538-872f-244283892a9b.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/4nD9bJmb/0565aa90-e4f2-4538-872f-244283892a9b.webp"><p>Speed Drifter</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'VCR PUBG', 'pubg', 'https://i.ibb.co.com/XfK8QbbY/images-21.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/XfK8QbbY/images-21.jpg"><p>VCR PUBG</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'VCR Point Blank', 'point blank', 'https://i.ibb.co.com/hFjxP3dr/Point-Blank-ID-tile.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/hFjxP3dr/Point-Blank-ID-tile.jpg"><p>VCR Point Blank</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'VCR Roblox', 'roblox', 'https://i.ibb.co.com/zVp2QGC2/973224e4-bae1-4655-9e07-19bdabf6b65b.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/zVp2QGC2/973224e4-bae1-4655-9e07-19bdabf6b65b.webp"><p>VCR Roblox</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'VCR Steam', 'steam', 'https://i.ibb.co.com/hxJmPftK/2231a933-5f9b-42a9-824a-31969922fd35.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/hxJmPftK/2231a933-5f9b-42a9-824a-31969922fd35.webp"><p>VCR Steam</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'VCR Unipin', 'unipin', 'https://i.ibb.co.com/d0hsrrmr/d52e0de2-a9ce-4c69-a807-f06acff33f53.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/d0hsrrmr/d52e0de2-a9ce-4c69-a807-f06acff33f53.webp"><p>VCR Unipin</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Werewolf', 'werewolf', 'https://i.ibb.co.com/x88wbnNS/images-24.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/x88wbnNS/images-24.jpg"><p>Werewolf</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasGame', 'umum', 'Zepeto', 'zepeto', 'https://i.ibb.co.com/8DqZg2Bw/8313a095-4358-44f0-a62f-db7adf86bcb1.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/8DqZg2Bw/8313a095-4358-44f0-a62f-db7adf86bcb1.webp"><p>Zepeto</p></button></a>
       </div>
     </div>
   </div>
 
+  <!-- 4. SUB KATEGORI E-TOLL (4 LENGKAP) -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasEToll">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1254,14 +1437,15 @@
     </div>
     <div class="offcanvas-body">
       <div class="subkategori-grid">
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasEToll', 'umum', 'Brizzi BRI', 'brizzi')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/SDxtf6WL/images-14.jpg"><p>Brizzi BRI</p></button></a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasEToll', 'umum', 'Emoney Mandiri', 'emoney')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/SwX2JSv4/emoney.webp"><p>Emoney Mandiri</p></button></a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasEToll', 'umum', 'Flazz BCA', 'flazz')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/wFfMGpM4/images-15.jpg"><p>Flazz BCA</p></button></a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasEToll', 'umum', 'TapCash BNI', 'tapcash')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/t7T8Ntq/download-4.png"><p>TapCash BNI</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasEToll', 'umum', 'Brizzi BRI', 'brizzi', 'https://i.ibb.co.com/SDxtf6WL/images-14.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/SDxtf6WL/images-14.jpg"><p>Brizzi BRI</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasEToll', 'umum', 'Emoney Mandiri', 'emoney', 'https://i.ibb.co.com/SwX2JSv4/emoney.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/SwX2JSv4/emoney.webp"><p>Emoney Mandiri</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasEToll', 'umum', 'Flazz BCA', 'flazz', 'https://i.ibb.co.com/wFfMGpM4/images-15.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/wFfMGpM4/images-15.jpg"><p>Flazz BCA</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasEToll', 'umum', 'TapCash BNI', 'tapcash', 'https://i.ibb.co.com/t7T8Ntq/download-4.png')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/t7T8Ntq/download-4.png"><p>TapCash BNI</p></button></a>
       </div>
     </div>
   </div>
 
+  <!-- 5. SUB KATEGORI VOUCHER (5 LENGKAP) -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasVoucher">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1271,13 +1455,16 @@
     </div>
     <div class="offcanvas-body">
       <div class="subkategori-grid">
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasVoucher', 'umum', 'Voucher Fisik', 'voucher')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/39de5cea521a541662.png"><p>Voucher Fisik</p></button></a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasVoucher', 'umum', 'Google Play ID', 'google play')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/b5K7hxjW/296f7b1f-6e3c-4095-80f8-52ba71eb25c7-1.webp"><p>Google Play ID</p></button></a>
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasVoucher', 'umum', 'Razer Gold', 'razer')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/wvMbvYN/images-19.jpg"><p>Razer Gold</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasVoucher', 'umum', 'Voucher Fisik', 'voucher', 'https://images.bukaolshop.com/hosting/91460/39de5cea521a541662.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/39de5cea521a541662.png"><p>Voucher Fisik</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasVoucher', 'umum', 'Steam Wallet', 'steam', 'https://images.bukaolshop.com/hosting/91460/39de5cea521a541662.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/39de5cea521a541662.png"><p>Steam Wallet</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasVoucher', 'umum', 'Spotify', 'spotify', 'https://images.bukaolshop.com/hosting/91460/39de5cea521a541662.png')"><button type="button" class="subkategori-btn"><img src="https://images.bukaolshop.com/hosting/91460/39de5cea521a541662.png"><p>Spotify</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasVoucher', 'umum', 'Google Play ID', 'google play', 'https://i.ibb.co.com/b5K7hxjW/296f7b1f-6e3c-4095-80f8-52ba71eb25c7-1.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/b5K7hxjW/296f7b1f-6e3c-4095-80f8-52ba71eb25c7-1.webp"><p>Google Play ID</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasVoucher', 'umum', 'Razer Gold', 'razer', 'https://i.ibb.co.com/wvMbvYN/images-19.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/wvMbvYN/images-19.jpg"><p>Razer Gold</p></button></a>
       </div>
     </div>
   </div>
 
+  <!-- 6. SUB KATEGORI TAGIHAN (7 LENGKAP - WAJIB CEK TAGIHAN) -->
   <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasTagihan">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title fw-bold" style="font-size: 14.5px; color: var(--my-color);">
@@ -1287,9 +1474,11 @@
     </div>
     <div class="offcanvas-body">
       <div class="subkategori-grid">
-        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasTagihan', 'tagihan', 'Tagihan Listrik PLN', 'pln', 'https://i.ibb.co.com/yFH7rfZF/cd6eb949-c18d-4e3a-8b9e-17bf546dfd7f.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/yFH7rfZF/cd6eb949-c18d-4e3a-8b9e-17bf546dfd7f.webp"><p>Tagihan Listrik</p></button></a>
         <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasTagihan', 'tagihan', 'Bayar BPJS', 'bpjs', 'https://i.ibb.co.com/DP7WFsL3/download.png')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/DP7WFsL3/download.png"><p>Bayar BPJS</p></button></a>
         <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasTagihan', 'tagihan', 'Bayar PDAM', 'pdam', 'https://i.ibb.co.com/TBScqMWK/download.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/TBScqMWK/download.jpg"><p>Bayar PDAM</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasTagihan', 'tagihan', 'Tagihan Listrik PLN', 'pln', 'https://i.ibb.co.com/yFH7rfZF/cd6eb949-c18d-4e3a-8b9e-17bf546dfd7f.webp')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/yFH7rfZF/cd6eb949-c18d-4e3a-8b9e-17bf546dfd7f.webp"><p>Tagihan Listrik</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasTagihan', 'tagihan', 'Tagihan PBB', 'pbb', 'https://i.ibb.co.com/v4m7yXZX/images-1.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/v4m7yXZX/images-1.jpg"><p>Tagihan PBB</p></button></a>
+        <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasTagihan', 'tagihan', 'Cek PBB', 'pbb', 'https://i.ibb.co.com/v4m7yXZX/images-1.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/v4m7yXZX/images-1.jpg"><p>Cek PBB</p></button></a>
         <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasTagihan', 'tagihan', 'Multifinance', 'finance', 'https://i.ibb.co.com/DDDnr4MD/images-3.png')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/DDDnr4MD/images-3.png"><p>Finance</p></button></a>
         <a href="javascript:void(0)" onclick="pilihSubKategori('offcanvasTagihan', 'tagihan', 'Internet Pascabayar', 'internet', 'https://i.ibb.co.com/nNghTLfx/images-20.jpg')"><button type="button" class="subkategori-btn"><img src="https://i.ibb.co.com/nNghTLfx/images-20.jpg"><p>Internet Lainnya</p></button></a>
       </div>
@@ -1357,7 +1546,7 @@
       activeOperator: null,
       filteredProducts: [],
       urutan: "Termurah",
-      tampilanGrid: 0,
+      tampilanGrid: 1, // Default Grid 2 Kolom seperti tampilan produk baru
       sembunyiGambar: 0,
       riwayatNomor: JSON.parse(localStorage.getItem("mtq_riwayat_nomor") || "[]"),
       riwayatTrx: JSON.parse(localStorage.getItem("mtq_riwayat_trx") || "[]"),
@@ -1588,7 +1777,7 @@
     }
 
     function reloadCatalogFromServer() {
-      $("#dataProduk").html('<div class="neo-card text-center py-4"><i class="fa-solid fa-spinner fa-spin text-primary me-2"></i>Memperbarui produk dari Spreadsheet...</div>');
+      $("#dataProduk").html('<div class="app-card text-center py-4"><i class="fa-solid fa-spinner fa-spin text-primary me-2"></i>Memperbarui produk dari Spreadsheet...</div>');
       muatKatalogServer(true).then(function() {
         refreshCurrentServiceProducts();
       });
@@ -1621,36 +1810,40 @@
 
       $("#imgTop").attr("src", cfg.icon || OPERATOR_LOGOS.DEFAULT);
       $("#textTop").text(cfg.title);
+      $("#cardBannerTitle").text(cfg.title);
       $("#nomoId").val("");
       $("#mlZoneId").val("");
       $("#search").val("");
       renderRiwayatNomor();
 
-      // Atur tampilan input sesuai mode
       if (cfg.mode === "pulsa" || cfg.mode === "data") {
-        $("#subTitleTop").text("Deteksi Operator Otomatis");
-        $("#labelInput1").text("Nomor HP Tujuan");
+        $("#subTitleTop").text("Aplikasi PPOB Mobile");
+        $("#cardBannerSub").text("Deteksi operator otomatis saat nomor diketik");
+        $("#labelInput1").text("Nomor HP / Tujuan");
         $("#nomoId").attr("type", "tel").attr("placeholder", "08xxxxxxxxxxx");
         $("#mlZoneBox").addClass("d-none");
         $("#btnScanOcr").removeClass("d-none");
         $("#boxPilihan").addClass("d-none");
-        $("#dataProduk").html('<div class="neo-card text-center py-5"><p style="font-size:12px;color:#64748b;font-weight:600;">Masukkan nomor HP tujuan untuk menampilkan pilihan ' + cfg.title + '...</p></div>');
+        $("#dataProduk").html('<div class="app-card text-center py-4"><p style="font-size:12px;color:#64748b;font-weight:600;">Masukkan nomor HP tujuan untuk melihat pilihan ' + cfg.title + '...</p></div>');
       } else if (cfg.mode === "ml") {
         $("#subTitleTop").text("Top Up Game (2 Input ID)");
+        $("#cardBannerSub").text("Masukkan User ID & Zone ID Mobile Legends");
         $("#labelInput1").text("User ID Mobile Legends");
         $("#nomoId").attr("type", "tel").attr("placeholder", "Masukkan User ID (contoh: 12345678)");
         $("#mlZoneBox").removeClass("d-none");
         $("#btnScanOcr").addClass("d-none");
         muatProdukTanpaCekOperator(cfg.keyword);
       } else if (cfg.mode === "tagihan") {
-        $("#subTitleTop").text("Wajib Cek Tagihan Sebelum Bayar");
+        $("#subTitleTop").text("Pembayaran Tagihan PPOB");
+        $("#cardBannerSub").text("Wajib cek tagihan sebelum melakukan pembayaran");
         $("#labelInput1").text("ID Pelanggan / Nomor Tagihan");
         $("#nomoId").attr("type", "text").attr("placeholder", "Masukkan ID Pelanggan");
         $("#mlZoneBox").addClass("d-none");
         $("#btnScanOcr").removeClass("d-none");
         muatProdukTanpaCekOperator(cfg.keyword);
       } else {
-        $("#subTitleTop").text("Layanan Langsung Tanpa Cek Operator");
+        $("#subTitleTop").text("Layanan PPOB Langsung");
+        $("#cardBannerSub").text("Pilih nominal produk di bawah ini");
         $("#labelInput1").text("Nomor Tujuan / ID Akun");
         $("#nomoId").attr("type", "text").attr("placeholder", "Masukkan Nomor Tujuan / ID");
         $("#mlZoneBox").addClass("d-none");
@@ -1677,9 +1870,11 @@
 
     function muatProdukByOperator(op) {
       appState.activeOperator = op;
+      var labelOp = (appState.serviceConfig.mode === "data" ? "Paket Data " : "Pulsa ") + op;
       $("#imgTop").attr("src", OPERATOR_LOGOS[op] || OPERATOR_LOGOS.DEFAULT);
-      $("#textTop").text((appState.serviceConfig.mode === "data" ? "Paket Data " : "Pulsa ") + op);
-      $("#dataProduk").html('<div class="neo-card text-center py-4"><i class="fa-solid fa-spinner fa-spin text-primary me-2"></i>Memuat produk ' + op + '...</div>');
+      $("#textTop").text(labelOp);
+      $("#cardBannerTitle").text(labelOp);
+      $("#dataProduk").html('<div class="app-card text-center py-4"><i class="fa-solid fa-spinner fa-spin text-primary me-2"></i>Memuat produk ' + op + '...</div>');
 
       muatKatalogServer(false).then(function(all) {
         var mode = appState.serviceConfig.mode;
@@ -1703,7 +1898,7 @@
     }
 
     function muatProdukTanpaCekOperator(keyword) {
-      $("#dataProduk").html('<div class="neo-card text-center py-4"><i class="fa-solid fa-spinner fa-spin text-primary me-2"></i>Memuat daftar produk...</div>');
+      $("#dataProduk").html('<div class="app-card text-center py-4"><i class="fa-solid fa-spinner fa-spin text-primary me-2"></i>Memuat daftar produk...</div>');
       muatKatalogServer(false).then(function(all) {
         var kw = String(keyword || "").toLowerCase().trim();
         var filtered = (all || []).filter(function(p) {
@@ -1735,15 +1930,15 @@
         if (k) cats[k] = true;
       });
       var keys = Object.keys(cats);
-      var html = '<button type="button" class="neo-tab-btn active" onclick="filterBySubChip(this, \'\')">Semua (' + products.length + ')</button>';
+      var html = '<button type="button" class="kat-item-btn active" onclick="filterBySubChip(this, \'\')">Semua (' + products.length + ')</button>';
       keys.forEach(function(k) {
-        html += '<button type="button" class="neo-tab-btn" onclick="filterBySubChip(this, \'' + k.replace(/'/g, "") + '\')">' + k + '</button>';
+        html += '<button type="button" class="kat-item-btn" onclick="filterBySubChip(this, \'' + k.replace(/'/g, "") + '\')">' + k + '</button>';
       });
       $("#isiPilihan").html(html);
     }
 
     function filterBySubChip(btnEl, catName) {
-      $(".neo-tab-btn").removeClass("active");
+      $(".kat-item-btn").removeClass("active");
       $(btnEl).addClass("active");
       if (!catName) {
         renderProductCards(appState.filteredProducts);
@@ -1763,7 +1958,7 @@
       else if (appState.urutan === "Z-A") items.sort(function(a, b) { return String(b.produk).localeCompare(String(a.produk)); });
 
       if (!items.length) {
-        $("#dataProduk").html('<div class="neo-card text-center py-4"><p style="font-size:12.5px;color:#64748b;font-weight:600;">Produk belum tersedia di kategori ini. Coba tekan tombol Segarkan di kanan atas.</p></div>');
+        $("#dataProduk").html('<div class="app-card text-center py-4"><p style="font-size:12.5px;color:#64748b;font-weight:600;">Produk belum tersedia di kategori ini. Coba tekan tombol Segarkan di kanan atas.</p></div>');
         return;
       }
 
@@ -1772,21 +1967,17 @@
       var iconSrc = appState.activeOperator ? (OPERATOR_LOGOS[appState.activeOperator] || appState.serviceConfig.icon) : appState.serviceConfig.icon;
 
       var html = '<div class="' + layoutClass + '">';
-      items.forEach(function(p, idx) {
+      items.forEach(function(p) {
         var encoded = encodeURIComponent(JSON.stringify(p));
         html +=
-          '<div class="neo-card" style="padding:12px;cursor:pointer;" onclick="bukaCheckoutSheet(\'' + encoded + '\')" data-bs-toggle="offcanvas" data-bs-target="#detailCanv">' +
-            '<div class="d-flex align-items-center w-100">' +
-              '<div class="neo-img-wrapper me-2 flex-shrink-0 ' + hideImgClass + '" style="width:40px;height:40px;">' +
-                '<img src="' + iconSrc + '" alt="prod">' +
-              '</div>' +
-              '<div class="min-w-0 w-100">' +
-                '<p class="fw-bold mb-1" style="font-size:12.5px;color:#0f172a;line-height:1.25;">' + p.produk + '</p>' +
-                '<div class="d-flex justify-content-between align-items-center">' +
-                  '<span class="neo-price">' + formatRupiah(p.harga) + '</span>' +
-                  '<span style="font-size:10px;color:#64748b;">' + p.kode_produk + '</span>' +
-                '</div>' +
-              '</div>' +
+          '<div class="product-card animate__animated animate__fadeIn" onclick="bukaCheckoutSheet(\'' + encoded + '\')" data-bs-toggle="offcanvas" data-bs-target="#detailCanv">' +
+            '<div class="product-card-top">' +
+              '<img class="product-img ' + hideImgClass + '" src="' + iconSrc + '" loading="lazy" alt="prod">' +
+              '<div class="product-title">' + p.produk + '</div>' +
+            '</div>' +
+            '<div class="product-price-section">' +
+              '<div class="price-real">' + formatRupiah(p.harga) + '</div>' +
+              '<div class="prod-code-tag">' + p.kode_produk + '</div>' +
             '</div>' +
           '</div>';
       });
@@ -1831,7 +2022,10 @@
         } else if (!op || norm.length < 4) {
           appState.activeOperator = null;
           $("#boxPilihan").addClass("d-none");
-          $("#dataProduk").html('<div class="neo-card text-center py-5"><p style="font-size:12px;color:#64748b;font-weight:600;">Masukkan nomor HP tujuan untuk melihat pilihan produk...</p></div>');
+          $("#textTop").text(appState.serviceConfig.title);
+          $("#cardBannerTitle").text(appState.serviceConfig.title);
+          $("#imgTop").attr("src", appState.serviceConfig.icon || OPERATOR_LOGOS.DEFAULT);
+          $("#dataProduk").html('<div class="app-card text-center py-4"><p style="font-size:12px;color:#64748b;font-weight:600;">Masukkan nomor HP tujuan untuk melihat pilihan produk...</p></div>');
         }
       }
       cekStatusBintang();
@@ -1850,7 +2044,6 @@
       appState.billCheckedData = null;
 
       if (mode === "tagihan") {
-        // MODE TAGIHAN: WAJIB CEK TAGIHAN SEBELUM MEMBELI
         $("#checkoutModalTitle").text("Cek & Bayar Tagihan");
         $("#bodyCanv").html(
           '<div class="mb-3">' +
@@ -1876,8 +2069,7 @@
         return;
       }
 
-      // MODE REGULER (PULSA, PAKET DATA, GAME ML 2 INPUT, PRODUK UMUM)
-      $("#checkoutModalTitle").text("Konfirmasi Pembelian");
+      $("#checkoutModalTitle").text("Detail Transaksi");
       var tujuanLabel = mode === "ml" ? "User ID & Zone ML" : "Nomor / ID Tujuan";
       var validTujuan = mode === "ml" ? (input1 !== "" && input2 !== "") : (input1 !== "");
       var pesanKurangInput = mode === "ml" ? "Isi User ID dan Zone ID Mobile Legends terlebih dahulu!" : "Masukkan nomor tujuan terlebih dahulu!";
@@ -1885,7 +2077,7 @@
       $("#bodyCanv").html(
         '<div class="text-center mb-3">' +
           '<p class="fw-bold mb-1" style="font-size:14.5px;">' + p.produk + '</p>' +
-          '<span class="neo-price" style="font-size:13px;">' + formatRupiah(p.harga) + '</span>' +
+          '<div class="price-real" style="font-size:16px;">' + formatRupiah(p.harga) + '</div>' +
         '</div>' +
         '<div class="p-3 rounded-4 mb-3" style="background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;">' +
           '<div class="d-flex justify-content-between pb-2 mb-2 border-bottom"><span class="text-muted">' + tujuanLabel + ':</span><strong>' + (validTujuan ? tujuanFinal : '<span class="text-danger">' + pesanKurangInput + '</span>') + '</strong></div>' +
@@ -2261,7 +2453,6 @@
 
     /* ================= INISIALISASI AWAL ================= */
     (function initApp() {
-      // Banner slider
       var slides = document.querySelectorAll(".referral-banner-slide");
       var cur = 0;
       if (slides.length > 1) {
@@ -2272,7 +2463,6 @@
         }, 4000);
       }
 
-      // Cek sesi login/daftar
       try {
         var savedMember = JSON.parse(localStorage.getItem("mtq_active_member") || "null");
         if (savedMember && savedMember.phone) {
