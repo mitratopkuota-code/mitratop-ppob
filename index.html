@@ -45,7 +45,7 @@
       --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
       --card-shadow-hover: 0 6px 16px rgba(37, 99, 235, 0.14);
       --transition-smooth: all 0.25s ease;
-      --app-max-width: 100%;
+      --app-max-width: 100vw;
     }
 
     * {
@@ -54,32 +54,49 @@
     }
 
     html {
-      max-width: 100%;
-      overflow-x: clip;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      overflow-y: scroll;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
     }
 
     body {
       font-family: 'Lexend Deca', sans-serif;
-      background: #dbeafe;
+      background: var(--active-banner-bg);
       color: var(--text-main);
       user-select: none;
       -webkit-user-select: none;
       -webkit-font-smoothing: antialiased;
-      padding: 0 0 88px 0;
-      margin: 0 auto;
-      min-height: 100dvh;
-      max-width: 100%;
-      overflow-x: clip;
+      padding: 0 0 68px 0;
+      margin: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
     }
 
     .app-view {
       width: 100%;
-      max-width: var(--app-max-width);
-      margin: 0 auto;
+      max-width: 100%;
+      margin: 0;
       background: var(--active-banner-bg);
-      min-height: 100dvh;
-      overflow-x: clip;
+      min-height: auto;
+      overflow-x: hidden;
+      overflow-y: visible;
       position: relative;
+      touch-action: pan-y;
+    }
+
+    .container, .container-fluid {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
     }
 
     a { text-decoration: none; color: inherit; }
@@ -104,6 +121,7 @@
       justify-content: center;
       padding: 18px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .auth-card {
@@ -186,10 +204,8 @@
     .fixed-header {
       position: fixed;
       top: 0;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 0;
       width: 100%;
-      max-width: var(--app-max-width);
       background: var(--my-color);
       z-index: 10000;
       padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 14px 14px;
@@ -538,12 +554,12 @@
       background: #ffffff !important;
       color: var(--text-main) !important;
       width: 100% !important;
-      max-width: var(--app-max-width) !important;
-      left: 50% !important;
-      right: auto !important;
+      max-width: 100% !important;
+      left: 0 !important;
+      right: 0 !important;
     }
     .offcanvas.offcanvas-bottom {
-      transform: translate(-50%, 100%) !important;
+      transform: translateY(100%) !important;
       transition: transform 0.28s ease-out, visibility 0.28s ease-out !important;
       border-top-left-radius: 32px;
       border-top-right-radius: 32px;
@@ -553,10 +569,10 @@
     }
     .offcanvas.offcanvas-bottom.show,
     .offcanvas.offcanvas-bottom.showing {
-      transform: translate(-50%, 0) !important;
+      transform: translateY(0) !important;
     }
 
-    .offcanvas-body { overflow-y: auto !important; max-height: calc(85vh - 65px); padding: 12px 14px 28px 14px; }
+    .offcanvas-body { overflow-y: auto !important; -webkit-overflow-scrolling: touch; max-height: calc(85vh - 65px); padding: 12px 14px 28px 14px; }
     .subkategori-grid { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
     .subkategori-grid > a { width: calc(33.333% - 7px); }
     .subkategori-btn {
@@ -577,15 +593,15 @@
 
     #viewProductCatalog {
       background-color: var(--bg-base);
-      min-height: 100dvh;
+      min-height: auto;
       padding-bottom: 95px;
       font-family: 'Poppins', sans-serif;
     }
 
     .catalog-container {
       width: 100%;
-      max-width: var(--app-max-width);
-      margin: 0 auto;
+      max-width: 100%;
+      margin: 0;
     }
 
     .hero-banner {
@@ -678,6 +694,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       padding-bottom: 4px;
       margin-bottom: 8px;
       scrollbar-width: none;
@@ -811,10 +828,8 @@
     .bottom-nav-5 {
       position: fixed;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 0;
       width: 100%;
-      max-width: var(--app-max-width);
       z-index: 10050;
       background: #ffffff;
       border-top: 1px solid #e2e8f0;
@@ -854,8 +869,8 @@
 
     .tab-page-wrapper {
       padding: calc(16px + env(safe-area-inset-top, 0px)) 14px 30px 14px;
-      max-width: var(--app-max-width);
-      margin: 0 auto;
+      width: 100%;
+      margin: 0;
     }
 
     .stat-card-white {
@@ -913,7 +928,7 @@
           <input type="password" id="regPinInput" class="auth-input" placeholder="Minimal 4 digit" required>
         </div>
         <button type="submit" class="btn-auth-submit" id="btnRegisterSubmit">
-          <i class="fa-solid fa-user-plus me-1"></i> Daftar & Masuk Beranda
+          <i class="fa-solid fa-user-plus me-1"></i> Daftar &amp; Masuk Beranda
         </button>
       </form>
     </div>
@@ -940,7 +955,7 @@
     </div>
 
     <div class="header-kobodeveloper-x1">
-      <div class="container-fluid px-3 pt-1">
+      <div class="container-fluid pt-1">
         <div class="kobodeveloper-box-topup" style="margin-top: 0;">
           <div class="saldo-poin-grid">
             <div onclick="bukaModalDeposit('QRIS')" class="kobodeveloper-sal">
@@ -1001,7 +1016,7 @@
       </div>
     </div>
 
-    <div class="container-fluid px-3">
+    <div class="container-fluid">
       <div class="section-shell">
         <div class="section-shell-inner">
           <div class="kobodeveloper-grid3">
@@ -1016,7 +1031,7 @@
     </div>
 
     <div class="large-banner-shell">
-      <div class="container-fluid px-3 large-banner-content">
+      <div class="container-fluid large-banner-content">
         <div class="referral-banner-stage">
           <img src="https://i.ibb.co.com/rK84ZpMM/1796118982412.jpg" alt="Banner 1" class="referral-banner-slide active">
           <img src="https://i.ibb.co.com/XHJS6X5/1796119079923.jpg" alt="Banner 2" class="referral-banner-slide">
@@ -1026,7 +1041,7 @@
     </div>
 
     <div class="large-banner-shell">
-      <div class="container-fluid px-3 large-banner-content">
+      <div class="container-fluid large-banner-content">
         <p class="kobodeveloper-capt">Isi Ulang &amp; Pembayaran</p>
         <div class="kobodeveloper-list2">
           <button type="button" class="button2" onclick="openServiceView({ mode: 'pulsa', title: 'PULSA', keyword: 'pulsa', icon: 'https://images.bukaolshop.com/hosting/91460/522d4840ae76458342.png' })">
@@ -1092,7 +1107,7 @@
       </div>
     </div>
 
-    <div class="container-fluid px-3">
+    <div class="container-fluid">
       <div class="section-shell">
         <div class="section-shell-inner">
           <div class="kobodeveloper-bantuan">
@@ -1106,7 +1121,7 @@
     </div>
 
     <div class="bottom-banner-cover">
-      <div class="container-fluid px-3 bottom-banner-content">
+      <div class="container-fluid bottom-banner-content">
         <div class="bottom-layer-shell">
           <div class="secure">
             <div class="header-scure">
@@ -1734,7 +1749,7 @@
 
       callGasApi({ action: "register", nama: nama, phone: phone, pin: pin })
         .then(function(res) {
-          btn.prop("disabled", false).html('<i class="fa-solid fa-user-plus me-1"></i> Daftar & Masuk Beranda');
+          btn.prop("disabled", false).html('<i class="fa-solid fa-user-plus me-1"></i> Daftar &amp; Masuk Beranda');
           if (res && res.ok && res.member) {
             applyMemberSession(res.member);
             tambahNotifikasi("Pendaftaran Berhasil", "Akun " + res.member.nama + " aktif.");
@@ -1745,7 +1760,7 @@
           }
         })
         .catch(function(err) {
-          btn.prop("disabled", false).html('<i class="fa-solid fa-user-plus me-1"></i> Daftar & Masuk Beranda');
+          btn.prop("disabled", false).html('<i class="fa-solid fa-user-plus me-1"></i> Daftar &amp; Masuk Beranda');
           Swal.fire("Gagal", err.message, "error");
         });
     }
@@ -1792,7 +1807,7 @@
         $("#bnav-akun").addClass("active");
         syncMemberProfile(false);
       }
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     /* ================= KATALOG PRODUK & PENYARINGAN KATEGORI ================= */
@@ -1868,7 +1883,7 @@
       $("#viewProductCatalog").removeClass("d-none");
       $(".bnav-item").removeClass("active");
       $("#bnav-home").addClass("active");
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "smooth" });
 
       $("#imgTop").attr("src", cfg.icon || OPERATOR_LOGOS.DEFAULT);
       $("#textTop").text(cfg.title);
